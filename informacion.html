@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avisos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #f8f9fa 0%, #f0f8ff 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background: linear-gradient(90deg, #6a9fb5, #8b60a0);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+    
+    .logo img {
+      height: 45px;
+      transition: transform 0.3s ease;
+    }
+    
+    .logo img:hover {
+      transform: scale(1.05);
+    }
+    
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+    
+    nav a:hover, nav a.active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    
+    .hamburger div {
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      transition: all 0.3s ease;
+    }
+    
+    .main-container {
+      flex: 1;
+      padding: 2rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .page-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2c3e50;
+    }
+    
+    .legal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+    
+    .legal-tab {
+      padding: 12px 20px;
+      background: #6a9fb5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .legal-tab:hover, .legal-tab.active {
+      background: #8b60a0;
+    }
+    
+    .legal-content {
+      display: none;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    
+    .legal-content.active {
+      display: block;
+    }
+    
+    .legal-content h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .legal-content h3 {
+      color: #8b60a0;
+      margin: 20px 0 15px;
+    }
+    
+    .legal-content p, .legal-content ul {
+      margin-bottom: 15px;
+      line-height: 1.7;
+    }
+    
+    .legal-content ul {
+      padding-left: 20px;
+    }
+    
+    .legal-content li {
+      margin-bottom: 10px;
+    }
+    
+    .legal-date {
+      font-style: italic;
+      color: #666;
+      text-align: right;
+      margin-top: 30px;
+    }
+    
+    /* Formulario de Contacto */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 25px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 1em;
+    }
+    
+    .submit-btn {
+      background: #6a9fb5;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+      width: 100%;
+    }
+    
+    .submit-btn:hover {
+      background: #5a8fa5;
+    }
+    
+    .contact-alternatives {
+      margin-top: 30px;
+      text-align: center;
+      color: #666;
+    }
+    
+    .contact-alternatives a {
+      color: #6a9fb5;
+      text-decoration: none;
+    }
+    
+    footer {
+      background-color: #2c3e50;
+      color: #ecf0f1;
+      padding: 40px 5%;
+      margin-top: auto;
+      width: 100%;
+    }
+    
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-section h3 {
+      font-size: 1.25rem;
+      margin-bottom: 15px;
+      color: #f39c12;
+    }
+    
+    .footer-section p, .footer-section ul {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    
+    .footer-section ul {
+      list-style: none;
+    }
+    
+    .footer-section li {
+      margin-bottom: 8px;
+    }
+    
+    .footer-section a {
+      text-decoration: none;
+      color: #ecf0f1;
+      transition: color 0.3s;
+    }
+    
+    .footer-section a:hover {
+      color: #f39c12;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .social-links a {
+      font-size: 1.5rem;
+      color: #ecf0f1;
+      transition: color 0.3s;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.875rem;
+      color: #bdc3c7;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      max-width: 1200px;
+      margin: 30px auto 0;
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        flex-direction: row;
+        padding: 10px 5%;
+      }
+      
+      .hamburger {
+        display: flex;
+      }
+      
+      nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #6a9fb5, #8b60a0);
+        display: none;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+      
+      nav.open {
+        display: block;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .legal-tabs {
+        flex-direction: column;
+      }
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHBhdGggZD0iTTUwIDBDMjIuNCAwIDAgMjIuNCAwIDUwczIyLjQgNTAgNTAgNTAgNTAtMjIuNCA1MC01MFM3Ny42IDAgNTAgMHptMCA5MGMtMjIuMSAwLTQwLTE3LjktNDAtNDBzMTcuOS00MCA0MC00MCA0MCAxNy45IDQwIDQwLTE3LjkgNDAtNDAgNDB6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTYzLjUgNDguN2wtMTMtMTNjLTEuMi0xLjItMy4xLTEuMi00LjIgMGwtMTMgMTNjLTEuMiAxLjItMS4yIDMuMSAwIDQuMiAxLjIgMS4yIDMuMSAxLjIgNC4yIDBsMTAuOS0xMC45IDEwLjkgMTAuOWMxLjIgMS4yIDMuMSAxLjIgNC4yIDAgMS4yLTEuMSAxLjItMy4xIDAtNC4yeiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" alt="Logo Sarys">
+    </div>
+    
+    <nav id="nav">
+      <ul>
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="Liquidos.html">Líquidos y Electrolitos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+  
+  <main class="main-container">
+    <h1 class="page-title">Información Legal</h1>
+    
+    <div class="legal-tabs">
+      <button class="legal-tab active" data-tab="aviso-legal">Aviso Legal</button>
+      <button class="legal-tab" data-tab="politica-privacidad">Privacidad</button>
+      <button class="legal-tab" data-tab="terminos-uso">Términos</button>
+      <button class="legal-tab" data-tab="contacto">Contacto</button>
+    </div>
+    
+    <section id="aviso-legal" class="legal-content active">
+      <h2>Aviso Legal</h2>
+      <h3>1. Identificación</h3>
+      <p>Sitio web propiedad del Dr. Cristhian Martin Ponce Cruz, León, Guanajuato, México.</p>
+      
+      <h3>2. Finalidad</h3>
+      <p>Herramienta informativa para profesionales de salud neonatal. No sustituye el juicio clínico.</p>
+      
+      <h3>3. Limitaciones</h3>
+      <p>El titular no se hace responsable de:</p>
+      <ul>
+        <li>Consecuencias del uso de la información</li>
+        <li>Errores u omisiones en los contenidos</li>
+        <li>Daños por uso no autorizado</li>
+      </ul>
+      
+      <h3>4. Propiedad Intelectual</h3>
+      <p>Contenido original protegido. Uso de bibliografía pública debidamente referenciada.</p>
+      
+      <p class="legal-date">Última actualización: Agosto 2025</p>
+    </section>
+    
+    <section id="politica-privacidad" class="legal-content">
+      <h2>Política de Privacidad</h2>
+      <h3>1. Protección de Datos</h3>
+      <p>No almacenamos datos personales. Toda información ingresada:</p>
+      <ul>
+        <li>Se borra al ingresar nuevos valores</li>
+        <li>No se guarda en bases de datos</li>
+        <li>Los cálculos son locales en tu dispositivo</li>
+      </ul>
+      
+      <h3>2. Datos Técnicos</h3>
+      <p>Recopilamos anónimamente:</p>
+      <ul>
+        <li>Tipo de navegador y dispositivo</li>
+        <li>Páginas visitadas</li>
+        <li>Tiempo de uso</li>
+      </ul>
+      
+      <h3>3. Contacto</h3>
+      <p>Para consultas sobre privacidad:</p>
+      <ul>
+        <li>Email: kristhian.chonche@gmail.com</li>
+        <li>Redes: @pediatraluchon</li>
+      </ul>
+      
+      <p class="legal-date">Última actualización: Agosto 2025</p>
+    </section>
+    
+    <section id="terminos-uso" class="legal-content">
+      <h2>Términos de Uso</h2>
+      <h3>1. Aceptación</h3>
+      <p>El uso del sitio implica aceptar estos términos.</p>
+      
+      <h3>2. Uso Adecuado</h3>
+      <p>Destinado exclusivamente a profesionales de salud.</p>
+      
+      <h3>3. Colaboraciones</h3>
+      <p>Abierto a contribuciones de:</p>
+      <ul>
+        <li>Correcciones de contenido</li>
+        <li>Nuevas herramientas</li>
+        <li>Actualizaciones de protocolos</li>
+      </ul>
+      <p>Contacto: kristhian.chonche@gmail.com o redes sociales.</p>
+      
+      <p class="legal-date">Última actualización: Agosto 2025</p>
+    </section>
+    
+    <section id="contacto" class="legal-content">
+      <h2>Contacto y Sugerencias</h2>
+      <div class="contact-form">
+        <form action="https://formspree.io/f/xanbpony" method="POST">
+          <div class="form-group">
+            <label for="name">Nombre (opcional)</label>
+            <input type="text" id="name" name="name">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Correo electrónico (opcional)</label>
+            <input type="email" id="email" name="email">
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Asunto</label>
+            <select id="subject" name="_subject" required>
+              <option value="" disabled selected>Selecciona una opción</option>
+              <option value="Corrección">Corrección de contenido</option>
+              <option value="Sugerencia">Sugerencia de mejora</option>
+              <option value="Colaboración">Propuesta de colaboración</option>
+              <option value="Consulta">Consulta general</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Mensaje *</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          
+          <input type="hidden" name="_language" value="es">
+          <input type="text" name="_gotcha" style="display:none">
+          
+          <button type="submit" class="submit-btn">Enviar Mensaje</button>
+        </form>
+        
+        <div class="contact-alternatives">
+          <p>También puedes contactarme directamente:</p>
+          <p>
+            <a href="mailto:kristhian.chonche@gmail.com">
+              <i class="fas fa-envelope"></i> pediatraluchon@gmail.com
+            </a>
+          </p>
+          <p>
+            <a href="https://www.facebook.com/pediatraluchon/" target="_blank">
+              <i class="fab fa-facebook"></i> Facebook @pediatraluchon
+            </a> | 
+            <a href="https://www.instagram.com/pediatraluchon/" target="_blank">
+              <i class="fab fa-instagram"></i> Instagram @pediatraluchon
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Sarys</h3>
+        <p>Asistente clínico neonatal</p>
+        <p>Desarrollado por:</p>
+        <p>Dr. Cristhian Martin Ponce Cruz</p>
+        <p>Pediatra Neonatólogo</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contacto</h3>
+        <p><i class="fas fa-envelope"></i> kristhian.chonche@gmail.com</p>
+        <p><i class="fas fa-phone"></i> 44 42 15 34 89</p>
+        <p><i class="fas fa-map-marker-alt"></i> León, Guanajuato, México</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Redes Sociales</h3>
+        <div class="social-links">          
+ <a href="https://wa.me/524442152489" target="_blank" title="WhatsApp">
+<i class="fab fa-whatsapp"></i>
+</a>
+<a href="https://web.facebook.com/pediatraluchon/?_rdc=1&_rdr#" target="_blank" title="Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a href="https://www.instagram.com/pediatraluchon/" target="_blank" title="Instagram">
+<i class="fab fa-instagram"></i>
+</a>
+<a href="https://open.spotify.com/show/694QNIcKmEar9Py7cRxQXI" target="_blank" title="Spotify">
+<i class="fab fa-spotify"></i>
+</a>
+                </div>
+        <p>Colaboraciones profesionales bienvenidas</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2025 Sarys - Herramienta para UCIN. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Menú hamburguesa
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    
+    hamburger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      hamburger.classList.toggle('open');
+    });
+    
+    // Pestañas legales
+    document.querySelectorAll('.legal-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remover activo de todos
+        document.querySelectorAll('.legal-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.legal-content').forEach(c => c.classList.remove('active'));
+        
+        // Activar el seleccionado
+        tab.classList.add('active');
+        const tabId = tab.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+    
+    // Cerrar menú al hacer clic en enlace
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        hamburger.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

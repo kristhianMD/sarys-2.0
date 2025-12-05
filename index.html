@@ -1,0 +1,5128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarys</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  
+  
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+width: 100%;
+min-height: 100vh;
+margin: 0;
+padding: 0;
+overflow-x: hidden;
+}
+
+body {
+background: linear-gradient(135deg, #f8f9fa 0%, #f0f8ff 100%);
+color: #333;
+line-height: 1.6;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 5%;
+background: linear-gradient(90deg, #6a9fb5, #8b60a0);
+color: #fff;
+position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+width: 100%;
+}
+
+.logo img {
+height: 45px;
+transition: transform 0.3s ease;
+}
+
+nav ul {
+list-style: none;
+display: flex;
+gap: 25px;
+margin: 0;
+padding: 0;
+}
+
+nav a {
+color: #fff;
+text-decoration: none;
+font-weight: 500;
+padding: 8px 12px;
+border-radius: 4px;
+transition: background 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+background: rgba(255, 255, 255, 0.2);
+}
+
+.hamburger {
+display: none;
+flex-direction: column;
+gap: 5px;
+cursor: pointer;
+padding: 8px;
+}
+
+.hamburger div {
+width: 28px;
+height: 3px;
+background: #fff;
+transition: all 0.3s ease;
+}
+
+/* BOTÓN FLOTANTE */
+.floating-btn {
+position: fixed;
+bottom: 30px;
+right: 30px;
+width: 60px;
+height: 60px;
+border-radius: 50%;
+background: linear-gradient(135deg, #4e73df 0%, #8b60a0 100%);
+color: white;
+border: none;
+cursor: pointer;
+box-shadow: 0 4px 15px rgba(78,115,223,0.4);
+z-index: 9999;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+transform: scale(1.1);
+box-shadow: 0 6px 20px rgba(78,115,223,0.5);
+}
+
+/* MODAL CALCULADORA NEONATAL */
+.modal-overlay {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.5);
+z-index: 10000;
+overflow-y: auto;
+padding: 20px;
+}
+
+.modal-overlay.active {
+display: flex;
+justify-content: center;
+align-items: flex-start;
+}
+
+.modal-content {
+background: white;
+border-radius: 15px;
+width: 100%;
+max-width: 900px;
+max-height: 90vh;
+overflow-y: auto;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+margin: auto;
+}
+
+.modal-header {
+background: linear-gradient(90deg, #4e73df, #8b60a0);
+color: white;
+padding: 15px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+position: sticky;
+top: 0;
+z-index: 10;
+}
+
+.modal-header h2 {
+font-size: 1.3rem;
+margin: 0;
+}
+
+.modal-close {
+background: rgba(255,255,255,0.2);
+border: none;
+color: white;
+width: 35px;
+height: 35px;
+border-radius: 50%;
+cursor: pointer;
+font-size: 18px;
+transition: all 0.2s;
+}
+
+.modal-close:hover {
+background: rgba(255,255,255,0.3);
+transform: rotate(90deg);
+}
+
+.modal-body {
+padding: 20px;
+}
+
+.modal-body table {
+margin: 10px 0;
+font-size: 0.8rem;
+border-collapse: collapse;
+}
+
+.modal-body th {
+background-color: #f2f2f2;
+padding: 8px;
+text-align: center;
+font-weight: 600;
+}
+
+.form-row {
+display: flex;
+flex-wrap: wrap;
+gap: 15px;
+margin-bottom: 15px;
+}
+
+.form-group {
+flex: 1;
+min-width: 150px;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 5px;
+font-weight: 500;
+color: #444;
+font-size: 0.85rem;
+}
+
+.form-group input,
+.form-group select {
+width: 100%;
+padding: 10px;
+border: 1px solid #ddd;
+border-radius: 8px;
+font-size: 0.9rem;
+background: #f8f9fa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+outline: none;
+border-color: #4e73df;
+box-shadow: 0 0 0 3px rgba(78,115,223,0.1);
+}
+
+.info-box {
+background: #f1f3f5;
+padding: 15px;
+border-radius: 10px;
+margin-bottom: 15px;
+border: 1px solid #e0e0e0;
+}
+
+.info-items-row {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-bottom: 10px;
+}
+
+.info-item {
+background: white;
+padding: 10px;
+border-radius: 8px;
+text-align: center;
+flex: 1;
+min-width: 100px;
+border: 1px solid #e0e0e0;
+}
+
+.info-item .title {
+font-size: 0.8rem;
+font-weight: 600;
+color: #3a4a6b;
+margin-bottom: 4px;
+}
+
+.info-item .value {
+font-size: 0.95rem;
+font-weight: 700;
+color: #2c3e50;
+}
+
+.section-title {
+text-align: center;
+margin: 15px 0 10px;
+color: #3a4a6b;
+font-weight: 600;
+font-size: 1.1rem;
+}
+
+.justified-text {
+    text-align: justify !important;
+    display: block;
+    width: 100%;
+}
+  
+.percentiles-table {
+width: 100%;
+border-collapse: collapse;
+margin-bottom: 15px;
+font-size: 0.75rem;
+}
+
+.percentiles-table th,
+.percentiles-table td {
+border: 1px solid #ddd;
+padding: 8px;
+text-align: left;
+}
+
+.percentiles-table th {
+background-color: #f2f2f2;
+}
+
+.percentil-95 { background-color: #3498db; color: white; }
+.percentil-50 { background-color: #2ecc71; color: white; }
+.percentil-25 { background-color: #f1c40f; color: black; }
+.percentil-5 { background-color: #e74c3c; color: white; }
+
+.edit-hours-btn {
+padding: 8px 16px;
+background: #3a4a6b;
+color: white;
+border: none;
+border-radius: 6px;
+font-size: 13px;
+cursor: pointer;
+margin: 0 auto;
+display: block;
+}
+
+.edit-hours-container {
+display: none;
+background: #f1f3f5;
+padding: 15px;
+border-radius: 8px;
+margin-bottom: 15px;
+border: 1px solid #e0e0e0;
+}
+
+.edit-hours-container.active {
+display: block;
+}
+
+.modal-actions {
+display: flex;
+gap: 10px;
+margin-top: 15px;
+}
+
+.btn-reset {
+padding: 10px 20px;
+background: #e74c3c;
+color: white;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-size: 0.9rem;
+}
+
+.btn-export {
+padding: 10px 20px;
+background: linear-gradient(135deg, #3a4a6b, #2c3e50);
+color: white;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-size: 0.9rem;
+flex: 1;
+}
+
+/* ESTILOS ORIGINALES DEL PRIMER CÓDIGO */
+.welcome-section {
+padding: 3rem 0;
+width: 100%;
+}
+
+.welcome-container {
+width: 100%;
+margin: 0 auto;
+padding: 0 5%;
+display: flex;
+flex-wrap: wrap;
+gap: 3rem;
+align-items: flex-start;
+}
+
+.image-content {
+flex: 0 0 45%;
+position: relative;
+}
+
+.welcome-image {
+width: 100%;
+border-radius: 12px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+object-fit: cover;
+max-height: 500px;
+}
+
+.text-content {
+flex: 1;
+text-align: center;
+max-width: 600px;
+margin: 0 auto;
+}
+
+.welcome-title {
+color: #2c3e50;
+font-size: 3.5rem;
+margin-bottom: 0.5rem;
+font-weight: 800;
+text-align: center;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.welcome-subtitle {
+color: #2980b9;
+font-size: 1.8rem;
+font-weight: 500;
+margin-bottom: 1.5rem;
+text-align: center;
+}
+
+.main-quote {
+font-style: italic;
+color: #2c3e50;
+border-left: 4px solid #3498db;
+padding-left: 1.2rem;
+margin: 1.8rem 0;
+font-size: 1.2rem;
+}
+
+.welcome-message p {
+font-size: 1.1rem;
+line-height: 1.8;
+margin-bottom: 1.2rem;
+color: #34495e;
+text-align: justify;
+}
+
+.how-to-use h3 {
+color: #2c3e50;
+font-size: 1.5rem;
+margin-bottom: 1.5rem;
+}
+
+.steps {
+padding-left: 1.2rem;
+}
+
+.steps li {
+margin-bottom: 0.8rem;
+font-size: 1.1rem;
+}
+
+.pro-tip {
+background: #fff8e1;
+padding: 1.3rem;
+border-left: 4px solid #ffc107;
+margin: 2rem 0;
+border-radius: 0 8px 8px 0;
+}
+
+.tip-title {
+font-weight: bold;
+color: #2c3e50;
+margin-bottom: 0.5rem;
+}
+
+.buttons-container {
+  display: flex;         /* Activa el modo flexbox */
+  justify-content: center; /* Centra los elementos horizontalmente */
+  align-items: center;     /* Alinea los elementos verticalmente (opcional pero bueno) */
+  gap: 1rem;               /* Añade un espacio consistente de 1rem entre los botones */
+  margin: 2.5rem 0;
+}
+  
+/* Estilos comunes para ambos botones */
+.start-button, .tutorial-button {
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  vertical-align: middle; /* Ayuda a la alineación */
+  line-height: 1.1; /* Normaliza la altura del texto */
+}
+
+/* Color de fondo específico para cada botón */
+.start-button {
+  background: #3498db;
+  box-shadow: 0 4px 8px rgba(52,152,219,0.3);
+}
+
+.tutorial-button {
+  background: #8b60a0;
+  box-shadow: 0 4px 8px rgba(139,96,160,0.3);
+}
+  
+.tutorial-button:hover {
+background: #6a4a7f;
+transform: translateY(-2px);
+}  
+  
+.start-button:hover {
+background: #2980b9;
+transform: translateY(-2px);
+}
+
+#calculator-section {
+display: none;
+width: 100%;
+margin: 0 auto;
+padding: 20px 5%;
+}
+
+.input-section {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 15px;
+margin-bottom: 20px;
+padding-top: 20px;
+}
+
+.input-section input[type="number"],
+.input-section button {
+width: 25vw;
+padding: 12px;
+font-size: 1rem;
+text-align: center;
+border: 1px solid #3498db;
+border-radius: 4px;
+}
+
+.sections {
+display: flex;
+flex-direction: row;
+gap: 20px;
+padding: 0 5%;
+width: 100%;
+}
+
+.section {
+flex: 1;
+border: 1px solid #ccc;
+padding: 15px;
+background-color: white;
+border-radius: 5px;
+box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.section h2 {
+margin-top: 0;
+font-size: 1.3rem;
+text-align: center;
+color: #6a9fb5;
+padding-bottom: 10px;
+border-bottom: 1px solid #e0e0e0;
+margin-bottom: 15px;
+}
+
+.section select {
+display: block;
+margin: 10px auto 20px;
+padding: 8px;
+font-size: 1rem;
+width: 90%;
+border: 1px solid #3498db;
+border-radius: 4px;
+background: #f8f9fa;
+}
+  
+  /* ESTILOS PARA REDUCIR FUENTE EN SECCIONES 2 Y 3 (ESCRITORIO) */
+.sections .section-content {
+  font-size: 0.9rem; /* Tamaño de fuente base para el contenido */
+}
+
+.sections .section-content h3 {
+  font-size: 1rem; /* Tamaño para los títulos de cada medicamento (ej: "Adrenalina") */
+  margin-bottom: 0.5rem;
+}
+
+.sections .section-content table {
+  font-size: 0.7rem; /* Tamaño de fuente para las tablas de dosis */
+  margin-bottom: 10px;
+}
+
+.sections .section-content th,
+.sections .section-content td {
+  font-size: 0.7rem;
+  padding: 3px; /* Un poco menos de padding para una apariencia más compacta */
+}
+
+.sections .section-content ul {
+  padding-left: 20px;
+  margin: 10px 0;
+  list-style-position: inside;
+}
+
+.sections .section-content li {
+  margin-bottom: 5px;
+  padding-left: 5px;
+}
+  
+.sections .section-content select {
+  font-size: 0.9rem; /* Tamaño para los menús desplegables */
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 10px 0;
+font-size: 0.75rem;
+}
+
+th, td {
+border: 1px solid #999;
+padding: 4px 3px;
+text-align: center;
+}
+
+th {
+background-color: #e6f2ff;
+font-weight: 600;
+}
+
+footer {
+background-color: #2c3e50;
+color: #ecf0f1;
+padding: 40px 5%;
+margin-top: 30px;
+width: 100%;
+}
+
+.footer-container {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 30px;
+}
+
+.footer-section h3, .footer-section h4 {
+font-size: 1.25rem;
+margin-bottom: 15px;
+color: #f39c12;
+}
+
+.footer-section ul {
+list-style: none;
+}
+
+.footer-section a {
+text-decoration: none;
+color: #ecf0f1;
+}
+
+.footer-section a:hover {
+color: #f39c12;
+}
+
+.footer-bottom {
+text-align: center;
+margin-top: 30px;
+font-size: 0.875rem;
+color: #bdc3c7;
+padding-top: 20px;
+border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.export-btn-container {
+text-align: center;
+margin: 30px 0;
+}
+
+#exportPdf {
+background-color: #6a9fb5;
+color: white;
+border: none;
+padding: 12px 24px;
+font-size: 16px;
+border-radius: 4px;
+cursor: pointer;
+}
+
+/* Estilos adicionales para las secciones 2 y 3 */
+.patient-info {
+background: #e8f4fc;
+padding: 15px;
+border-radius: 8px;
+margin: 20px 0;
+}
+
+.patient-info input {
+padding: 8px;
+border: 1px solid #3498db;
+border-radius: 4px;
+width: 100%;
+margin-bottom: 10px;
+}
+
+.n_info_infusiones, .n_info_neofax {
+margin-bottom: 20px;
+}
+
+.n_info_infusiones h3, .n_info_neofax h3 {
+color: #2c3e50;
+margin-bottom: 10px;
+}
+
+.n_info_infusiones .subtitle, .n_info_neofax .subtitle {
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+.n_info_infusiones .steps, .n_info_neofax .steps {
+margin-bottom: 15px;
+}
+
+.n_info_infusiones .important-notice, .n_info_neofax .important-notice {
+background: #fff8e1;
+padding: 10px;
+border-radius: 5px;
+margin-bottom: 15px;
+}
+
+.n_info_infusiones .features, .n_info_neofax .features {
+padding-left: 20px;
+margin-bottom: 15px;
+}
+
+.n_info_neofax .results-header {
+color: #2980b9;
+margin-top: 20px;
+}
+
+/* ESTILOS PARA EL EDITOR DE TEXTO EN EL MODAL */
+.word-like-editor {
+width: 100%;
+min-height: 200px;
+border: 0.5px solid #ddd;
+padding: 14px;
+margin-top: 10px;
+background: white;
+border-radius: 8px;
+color: #333;
+line-height: 1.3;
+font-size: 10pt;
+font-family: Arial, sans-serif;
+}
+.word-like-editor p, .word-like-editor div, .word-like-editor li {
+line-height: 1.3;
+font-size: 10pt;
+margin-bottom: 4px;
+}
+
+/* ESTILOS ADICIONALES PARA MEJORAR LA SANGRÍA */
+.word-like-editor ol,
+.word-like-editor ul {
+padding-left: 30px; /* Aumenta este valor si necesitas más sangría */
+margin-top: 10px;
+margin-bottom: 10px;
+}
+
+.word-like-editor li {
+margin-bottom: 8px; /* Añade más espacio entre cada elemento de la lista */
+}
+
+.pdf-export-container {
+width: 100%;
+background: white;
+border: 0.5px solid #ddd;
+border-radius: 8px;
+padding: 10px;
+font-size: 10pt !important;
+line-height: 1.3 !important;
+font-family: Arial, sans-serif !important;
+}
+
+.pdf-export-container * {
+font-size: 10pt !important;
+line-height: 1.3 !important;
+max-width: 100% !important;
+}
+
+.toolbar {
+display: flex;
+gap: 8px;
+margin-bottom: 12px;
+flex-wrap: wrap;
+padding: 10px;
+background: #f1f3f5;
+border-radius: 8px;
+}
+
+.toolbar button {
+padding: 8px 12px;
+background: white;
+border: 1px solid #ddd;
+border-radius: 6px;
+cursor: pointer;
+font-size: 14px;
+color: #3a4a6b;
+display: flex;
+align-items: center;
+gap: 6px;
+transition: all 0.2s;
+}
+
+.toolbar button:hover {
+background: #e0e5ec;
+color: #2c3e50;
+}
+
+/* Estilos compactos para los resultados */
+.edit-hours-row {
+display: flex;
+gap: 12px;
+align-items: center;
+}
+
+.edit-hours-input {
+flex: 1;
+max-width: 200px;
+}
+
+.edit-hours-buttons {
+display: flex;
+gap: 8px;
+margin-top: 8px;
+justify-content: center;
+}
+
+.edit-hours-buttons button {
+padding: 8px 16px;
+border-radius: 6px;
+border: none;
+cursor: pointer;
+font-size: 14px;
+transition: all 0.2s;
+}
+
+.save-hours-btn {
+background: #3a4a6b;
+color: white;
+}
+
+.save-hours-btn:hover {
+background: #2c3e50;
+}
+
+.cancel-hours-btn {
+background: #e0e0e0;
+color: #333;
+}
+
+.cancel-hours-btn:hover {
+background: #d0d0d0;
+}
+
+/* Botones de acciones */
+.action-btn {
+padding: 8px 12px;
+border-radius: 6px;
+border: none;
+cursor: pointer;
+font-size: 14px;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.reset-btn {
+background: #e74c3c;
+color: white;
+}
+
+.reset-btn:hover {
+background: #c0392b;
+}
+
+.export-btn {
+padding: 14px;
+background: linear-gradient(135deg, #3a4a6b 0%, #2c3e50 100%);
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 11px;
+font-weight: 500;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin-top: 20px;
+transition: all 0.3s;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+width: 100%;
+}
+
+.export-btn:hover {
+background: linear-gradient(135deg, #2c3e50 0%, #1e2b38 100%);
+transform: translateY(-2px);
+box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Estilos para el contador de visitas */
+.visit-counter {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-top: 15px;
+font-size: 1.1rem;
+color: #ecf0f1;
+}
+
+.visit-counter i {
+color: #f39c12;
+}
+  
+/* Estilos para iconos de redes sociales */
+.social-icons {
+display: flex;
+gap: 15px;
+margin-top: 15px;
+}
+
+.social-icons a {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.1);
+color: #ecf0f1;
+transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+background: #f39c12;
+transform: translateY(-3px);
+}
+
+/* ACORDEÓN PARA VERSIÓN MÓVIL */
+.accordion-section {
+border: 1px solid #ccc;
+border-radius: 5px;
+margin-bottom: 15px;
+overflow: hidden;
+}
+
+.accordion-header {
+background: linear-gradient(90deg, #6a9fb5, #8b60a0);
+color: white;
+padding: 15px;
+cursor: pointer;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.accordion-header h2 {
+margin: 0;
+font-size: 1.2rem;
+}
+
+.accordion-icon {
+transition: transform 0.3s ease;
+}
+
+.accordion-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.3s ease;
+}
+
+.accordion-section.active .accordion-content {
+max-height: 5000px;
+}
+
+.accordion-section.active .accordion-icon {
+transform: rotate(180deg);
+}
+
+@media (max-width: 992px) {
+.welcome-container {
+flex-direction: column;
+}
+.image-content {
+order: -1;
+width: 100%;
+flex: auto;
+}
+.sections {
+flex-direction: column;
+}
+.footer-container {
+grid-template-columns: repeat(2, 1fr);
+}
+
+/* Estilos para acordeón en móvil */
+.sections {
+display: none;
+}
+
+.accordion-sections {
+display: block;
+}
+}
+
+@media (max-width: 768px) {
+.hamburger {
+display: flex;
+}
+nav {
+position: absolute;
+top: 70px;
+left: 0;
+width: 100%;
+background: linear-gradient(90deg, #6a9fb5, #8b60a0);
+display: none;
+padding: 20px;
+}
+nav.open {
+display: block;
+}
+nav ul {
+flex-direction: column;
+gap: 10px;
+}
+.footer-container {
+grid-template-columns: 1fr;
+}
+.floating-btn {
+bottom: 20px;
+right: 20px;
+width: 50px;
+height: 50px;
+font-size: 20px;
+}
+.input-section input[type="number"],
+.input-section button {
+width: 80%;
+}
+
+.word-like-editor {
+min-height: 130px;
+font-size: 10pt;
+padding: 10px;
+}
+
+.toolbar button {
+padding: 6px 8px;
+font-size: 12px;
+}
+
+/* Estilos para acordeón en móvil */
+.sections {
+display: none;
+}
+
+.accordion-sections {
+display: block;
+}
+
+  .modal-body table[style*="font-size: 0.8rem"] {
+    font-size: 0.6rem !important;
+    padding: 2px !important;
+  }
+  
+  .modal-body table[style*="font-size: 0.8rem"] th,
+  .modal-body table[style*="font-size: 0.8rem"] td {
+    padding: 2px !important;
+  }
+
+  .buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0;
+    flex-wrap: wrap; /* Permitir que los botones se ajusten si es necesario */
+  }
+  
+ .tutorial-button {
+    margin-left: 0;
+    margin-top: 0; /* Cambiado de 1rem a 0 */
+  }
+  
+  .start-button, .tutorial-button {
+    height: auto;
+    min-height: 44px; /* Altura mínima para mejor accesibilidad táctil */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+   .accordion-section table {
+    font-size: 0.65rem !important;
+  }
+  
+  .accordion-section th, 
+  .accordion-section td {
+    font-size: 0.65rem !important;
+    padding: 2px !important;
+  }
+  
+  .accordion-section h3 {
+    font-size: 0.9rem !important;
+  }
+  
+  .accordion-section ul, 
+  .accordion-section li {
+    font-size: 0.7rem !important;
+  }
+  
+  /* Para los selects de las secciones 2 y 3 */
+  #selectSec2Mobile, #selectSec3Mobile {
+    font-size: 0.8rem !important;
+  }
+  
+  }
+
+@media (min-width: 769px) {
+.accordion-sections {
+display: none;
+}
+
+.sections {
+display: flex;
+}
+}
+  
+  /* --- ANIMACIÓN DE CLIC PARA TODOS LOS BOTONES --- */
+button, .start-button, .edit-hours-btn, .modal-close, .btn-reset, .btn-export, .toolbar button, .export-btn-container button, .accordion-header {
+  transition: transform 0.1s ease;
+}
+
+button:active, .start-button:active, .edit-hours-btn:active, .modal-close:active, .btn-reset:active, .btn-export:active, .toolbar button:active, .export-btn-container button:active, .accordion-header:active {
+  transform: scale(0.95);
+}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+<div class="logo">
+  <i class="fas fa-baby" style="font-size: 45px; color: white;"></i>
+</div>
+<nav id="nav">
+<ul>
+<li><a href="index.html" class="active">Inicio</a></li>
+  <li><a href="Liquidos.html">Líquidos y Electrolitos</a></li>
+<li><a href="informacion.html">Contacto</a></li>
+</ul>
+</nav>
+<div class="hamburger" id="hamburger">
+<div></div>
+<div></div>
+<div></div>
+</div>
+</header>
+
+<!-- Sección de Bienvenida -->
+<section class="welcome-section" id="inicio">
+<div class="welcome-container">
+<div class="text-content">
+<h1 class="welcome-title">Sarys</h1>
+<h2 class="welcome-subtitle">Tu asistente en la UCIN</h2>
+<div class="welcome-message">
+<blockquote class="main-quote">"En neonatología cada gramo cuenta y cada decisión marca la diferencia"</blockquote>
+<p>Las guardias en neonatología son intensas. Sarys nació para ser tu compañero en la UCIN.</p>
+</div>
+</div>
+</div>
+<div class="buttons-container">
+  <button class="start-button" id="start-button">Empezar ahora</button>
+<button class="tutorial-button" id="tutorial-button">Tutorial</button>
+  </div>
+
+</section>
+
+<!-- Sección de calculadora principal -->
+<div id="calculator-section">
+<div class="input-section">
+<input type="number" id="peso" placeholder="Ingrese el peso en Kg" />
+<button onclick="calcular()">Calcular</button>
+</div>
+
+<!-- Secciones normales para escritorio -->
+<div class="sections">
+<div class="section active" id="seccion1">
+<h2>Intubación, Sedoanalgesia y Reanimación</h2>
+
+<!-- Información del paciente para PDF - MOVIDA AQUÍ -->
+<div class="patient-info" id="patient-info">
+<h3>Datos del Paciente</h3>
+<input type="text" id="patient-name" placeholder="Nombre del paciente">
+<input type="text" id="cradle-number" placeholder="Número de cuna">
+</div>
+
+<div class="section-content">
+<table>
+<thead><tr><th colspan="3">INTUBACIÓN</th></tr></thead>
+<tbody>
+<tr><td><strong>HOJA</strong></td><td><strong>CÁNULA</strong></td><td><strong>FIJACIÓN</strong></td></tr>
+<tr><td><span id="hoja_intubacion">-</span></td><td><span id="canula_intubacion">-</span></td><td><span id="fijacion_intubacion">-</span></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>SEDOANALGESIA PARA INTUBACIÓN</th></tr></thead>
+<tbody><tr><td>Fentanilo <span id="fentanilo_line">mcg</span> IV</td></tr></tbody>
+</table>
+<table>
+<thead><tr><th colspan="2">SURFACTANTE PULMONAR</th></tr></thead>
+<tbody>
+<tr><td><em>Curosurf</em></td><td><span id="curosurf_dosis"></span></td></tr>
+<tr><td><em>Survanta</em></td><td><span id="survanta_dosis"></span></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th colspan="2">METILXANTINAS</th></tr></thead>
+<tbody>
+<tr>
+<td><em>Citrato de cafeína</em></td>
+<td><span id="metilxantinas_cafeina_dosis"></span></td>
+</tr>
+<tr>
+<td><em>Aminofilina</em></td>
+<td><span id="metilxantinas_aminofilina_dosis"></span></td>
+</tr>
+</tbody>
+</table> <table>
+<thead><th>CATÉTERES</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Arterial:</strong> <span id="cateter_arterial"></span><br><strong>Venoso:</strong> <span id="cateter_venoso"></span></td>
+
+</tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+<th colspan="2">REANIMACIÓN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2"><span id="adrenalina_iv"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="solucion_salinia_iv"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="bicarbonato_iv"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="gluconato_mg"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="adenosina_mg"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="atropina_mg"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="cardioversion_supra"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="cardioversion_vent"></span></td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+<th colspan="3">Umbrales de transfusión sugeridos para neonatos con anemia del prematuro.</th>
+</tr>
+<tr>
+<th style="width: 25%;">Edad</th>
+<th style="width: 37.5%;">Con soporte respiratorio</th>
+<th style="width: 37.5%;">Sin soporte respiratorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RN 0-7 días</td>
+<td>Hb < <span id="transfusion_hb_soporte_0_7">11.5 g/dL</span> o Hto < <span id="transfusion_hto_soporte_0_7">35%</span></td>
+<td>Hb < <span id="transfusion_hb_sin_0_7">10 g/dL</span> o Hto < <span id="transfusion_hto_sin_0_7">30%</span></td>
+</tr>
+<tr>
+<td>RN 8-14 días</td>
+<td>Hb < <span id="transfusion_hb_soporte_8_14">10 g/dL</span> o Hto < <span id="transfusion_hto_soporte_8_14">30%</span></td>
+<td>Hb < <span id="transfusion_hb_sin_8_14">8.5 g/dL</span> o Hto < <span id="transfusion_hto_sin_8_14">25%</span></td>
+</tr>
+<tr>
+<td>RN >14 días</td>
+<td>Hb < <span id="transfusion_hb_soporte_14">8.5 g/dL</span> o Hto < <span id="transfusion_hto_soporte_14">25%</span></td>
+<td>Hb < <span id="transfusion_hb_sin_14">7.5 g/dL</span> o Hto < <span id="transfusion_hto_sin_14">23%</span></td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="3" style="font-size: 0.9em; text-align: justify;">
+*Soporte respiratorio: FiO₂ > 25% o aumento mecánico de presión de vías <br>
+La dosis habitual de glóbulos rojos es de 10 a 20 ml por kg de peso corporal del receptor, dependiendo del producto utilizado y del volumen que el neonato pueda tolerar. En general, se puede esperar que una dosis de 15 ml/kg aumente la concentración de hemoglobina (Hb) del lactante en aproximadamente 2 g/dl.
+</td>
+</tr>
+</tfoot>
+</table>
+
+<!-- TABLA DE PLAQUETAS -->
+<table style="width: 100%;">
+<thead>
+<tr>
+<th style="width: 100%; padding: 8px; background-color: #f2f2f2; text-align: center;">TRANSFUSIÓN DE PLAQUETAS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 12px;">
+<ul style="margin: 0; padding-left: 20px;">
+<li><strong>Estable:</strong> recuento < <span id="plaquetas_estable">20 × 10⁹/L</span></li>
+<li><strong>Inestable:</strong> <span id="plaquetas_inestable_min">30 × 10⁹/L</span> a <span id="plaquetas_inestable_max">50 × 10⁹/L</span></li>
+<li><strong>Con sangrado activo o procedimiento invasivo:</strong> < <span id="plaquetas_sangrado">50 × 10⁹/L</span></li>
+</ul>
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td style="font-size: 0.9em; text-align: justify; padding: 12px; background-color: #f8f8f8;">
+Las plaquetas se administran generalmente en dosis de 5 a 10 ml por kg, lo que puede aumentar el recuento plaquetario de un neonato a término en 50 a 100 x 10⁻¹ / l. Idealmente, se deben administrar plaquetas compatibles con el tipo de plaqueta. Si el plasma del producto plaquetario no es compatible con los glóbulos rojos del neonato, se debe reducir el plasma del producto plaquetario para evitar el riesgo de reacción hemolítica transfusional.
+</td>
+</tr>
+</tfoot>
+</table>
+
+
+<div class="export-btn-container">
+<button id="exportPdf">Exportar a PDF</button>
+</div>
+</div>
+</div>
+<div class="section">
+<h2>Infusiones</h2>
+<div class="section-content">
+<select id="selectSec2" onchange="filtrar('resultado', this.value)">
+<option value="n_info_infusiones" selected>Información</option>
+<option value="todos">Mostrar todos</option>
+<option value="adrenalina">Adrenalina</option>
+<option value="norepinefrina">Norepinefrina</option>
+<option value="dobutamina">Dobutamina</option>
+<option value="dopamina">Dopamina</option>
+<option value="prostaglandinas">Prostaglandinas</option>
+<option value="heparina">Heparina</option>
+<option value="insulina">Insulina</option>
+<option value="midazolam">Midazolam</option>
+<option value="milrrinona">Milrrinona</option>
+<option value="morfina">Morfina</option>
+<option value="vasopresina">Vasopresina</option>
+<option value="fentanilo">Fentanilo </option>
+<option value="dexmedetomidina">Dexmedetomidina </option>
+<option value="levosimendan">Levosimendan </option>
+<option value="furosemida">Furosemida </option>
+</select>
+<div id="resultado"></div>
+</div>
+</div>
+<div class="section">
+<h2>Neofax y otros</h2>
+<div class="section-content">
+<select id="selectSec3" onchange="filtrar('resultado2', this.value)">
+<option value="n_info_neofax" selected>Instrucciones</option>
+<option value="todos">Mostrar todos</option>
+<option value="n_ampicilina">Ampicilina</option>
+<option value="n_amikacina">Amikacina</option>
+<option value="n_cefotaxima">Cefotaxima</option>
+<option value="n_clindamicina">Clindamicina</option>
+<option value="n_cefepime">Cefepime</option>
+<option value="n_dexametasona">Dexametasona</option>
+<option value="n_fluconazol">Fluconazol</option>
+<option value="n_levetiracetam">Levetiracetam</option>
+<option value="n_linezolid">Linezolid </option>
+<option value="n_meropenem">Meropenem</option>
+<option value="n_metronidazol">Metronidazol</option>
+<option value="n_oxido_nitrico">Òxido nítrico</option>
+<option value="n_octreotida">Octreotida</option>
+<option value="n_penicilina_g">Penicilina G</option>
+<option value="n_piperacilina_tazobactam">Piperacilina/tazobactam</option>
+<option value="n_ursodiol">Ácido ursodesoxicólico</option>
+<option value="n_vancomicina">Vancomicina</option>
+</select>
+<div id="resultado2"></div>
+</div>
+</div>
+</div>
+
+<!-- Secciones en acordeón para móvil -->
+<div class="accordion-sections">
+<div class="accordion-section" id="accordion1">
+<div class="accordion-header">
+<h2>Intubación, Sedoanalgesia y Reanimación</h2>
+<i class="fas fa-chevron-down accordion-icon"></i>
+</div>
+<div class="accordion-content">
+<div class="section-content">
+<!-- Información del paciente para PDF - MOVIDA AQUÍ -->
+<div class="patient-info" id="patient-info-mobile">
+<h3>Datos del Paciente</h3>
+<input type="text" id="patient-name-mobile" placeholder="Nombre del paciente">
+<input type="text" id="cradle-number-mobile" placeholder="Número de cuna">
+</div>
+
+<table>
+<thead><tr><th colspan="3">INTUBACIÓN</th></tr></thead>
+<tbody>
+<tr><td><strong>HOJA</strong></td><td><strong>CÁNULA</strong></td><td><strong>FIJACIÓN</strong></td></tr>
+<tr><td><span id="hoja_intubacion_mobile">-</span></td><td><span id="canula_intubacion_mobile">-</span></td><td><span id="fijacion_intubacion_mobile">-</span></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>SEDOANALGESIA PARA INTUBACIÓN</th></tr></thead>
+<tbody><tr><td>Fentanilo <span id="fentanilo_line_mobile">mcg</span> IV</td></tr></tbody>
+</table>
+<table>
+<thead><tr><th colspan="2">SURFACTANTE PULMONAR</th></tr></thead>
+<tbody>
+<tr><td><em>Curosurf</em></td><td><span id="curosurf_dosis_mobile"></span></td></tr>
+<tr><td><em>Survanta</em></td><td><span id="survanta_dosis_mobile"></span></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th colspan="2">METILXANTINAS</th></tr></thead>
+<tbody>
+<tr>
+<td><em>Citrato de cafeína</em></td>
+<td><span id="metilxantinas_cafeina_dosis_mobile"></span></td>
+</tr>
+<tr>
+<td><em>Aminofilina</em></td>
+<td><span id="metilxantinas_aminofilina_dosis_mobile"></span></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th colspan="2">CATÉTERES</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Arterial:</strong> <span id="cateter_arterial_mobile"></span><br><strong>Venoso:</strong> <span id="cateter_venoso_mobile"></span></td>
+
+</tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+<th colspan="2">REANIMACIÓN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2"><span id="adrenalina_iv_mobile"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="solucion_salinia_iv_mobile"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="bicarbonato_iv_mobile"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="gluconato_mg_mobile"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="adenosina_mg_mobile"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="atropina_mg_mobile"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="cardioversion_supra_mobile"></span></td>
+</tr>
+<tr>
+<td colspan="2"><span id="cardioversion_vent_mobile"></span></td>
+</tr>
+</tbody>
+</table>
+
+<!-- NUEVA TABLA: Umbrales de transfusión sugeridos para neonatos con anemia del prematuro -->
+<table>
+<thead>
+<tr>
+<th colspan="3">Umbrales de transfusión sugeridos para neonatos con anemia del prematuro.</th>
+</tr>
+<tr>
+<th style="width: 25%;">Edad</th>
+<th style="width: 37.5%;">Con soporte respiratorio</th>
+<th style="width: 37.5%;">Sin soporte respiratorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RN 0-7 días</td>
+<td>Hb < <span id="transfusion_hb_soporte_0_7">11.5 g/dL</span> o Hto < <span id="transfusion_hto_soporte_0_7">35%</span></td>
+<td>Hb < <span id="transfusion_hb_sin_0_7">10 g/dL</span> o Hto < <span id="transfusion_hto_sin_0_7">30%</span></td>
+</tr>
+<tr>
+<td>RN 8-14 días</td>
+<td>Hb < <span id="transfusion_hb_soporte_8_14">10 g/dL</span> o Hto < <span id="transfusion_hto_soporte_8_14">30%</span></td>
+<td>Hb < <span id="transfusion_hb_sin_8_14">8.5 g/dL</span> o Hto < <span id="transfusion_hto_sin_8_14">25%</span></td>
+</tr>
+<tr>
+<td>RN >14 días</td>
+<td>Hb < <span id="transfusion_hb_soporte_14">8.5 g/dL</span> o Hto < <span id="transfusion_hto_soporte_14">25%</span></td>
+<td>Hb < <span id="transfusion_hb_sin_14">7.5 g/dL</span> o Hto < <span id="transfusion_hto_sin_14">23%</span></td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="3" style="font-size: 0.9em; text-align: justify;">
+*Soporte respiratorio: FiO₂ > 25% o aumento mecánico de presión de vías <br>
+La dosis habitual de glóbulos rojos es de 10 a 20 ml por kg de peso corporal del receptor, dependiendo del producto utilizado y del volumen que el neonato pueda tolerar. En general, se puede esperar que una dosis de 15 ml/kg aumente la concentración de hemoglobina (Hb) del lactante en aproximadamente 2 g/dl.
+</td>
+</tr>
+</tfoot>
+</table>
+
+<!-- TABLA DE PLAQUETAS -->
+<table style="width: 100%;">
+<thead>
+<tr>
+<th style="width: 100%; padding: 8px; background-color: #f2f2f2; text-align: center;">TRANSFUSIÓN DE PLAQUETAS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 12px;">
+<ul style="margin: 0; padding-left: 20px;">
+<li><strong>Estable:</strong> recuento < <span id="plaquetas_estable">20 × 10⁹/L</span></li>
+<li><strong>Inestable:</strong> <span id="plaquetas_inestable_min">30 × 10⁹/L</span> a <span id="plaquetas_inestable_max">50 × 10⁹/L</span></li>
+<li><strong>Con sangrado activo o procedimiento invasivo:</strong> < <span id="plaquetas_sangrado">50 × 10⁹/L</span></li>
+</ul>
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td style="font-size: 0.9em; text-align: justify; padding: 12px; background-color: #f8f8f8;">
+Las plaquetas se administran generalmente en dosis de 5 a 10 ml por kg, lo que puede aumentar el recuento plaquetario de un neonato a término en 50 a 100 x 10⁻¹ / l. Idealmente, se deben administrar plaquetas compatibles con el tipo de plaqueta. Si el plasma del producto plaquetario no es compatible con los glóbulos rojos del neonato, se debe reducir el plasma del producto plaquetario para evitar el riesgo de reacción hemolítica transfusional.
+</td>
+</tr>
+</tfoot>
+</table>
+
+<div class="export-btn-container">
+<button id="exportPdfMobile">Exportar a PDF</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="accordion-section" id="accordion2">
+<div class="accordion-header">
+<h2>Infusiones</h2>
+<i class="fas fa-chevron-down accordion-icon"></i>
+</div>
+<div class="accordion-content">
+<div class="section-content">
+<select id="selectSec2Mobile" onchange="filtrar('resultadoMobile', this.value)">
+<option value="n_info_infusiones" selected>Información</option>
+<option value="todos">Mostrar todos</option>
+<option value="adrenalina">Adrenalina</option>
+<option value="norepinefrina">Norepinefrina</option>
+<option value="dobutamina">Dobutamina</option>
+<option value="dopamina">Dopamina</option>
+<option value="prostaglandinas">Prostaglandinas</option>
+<option value="heparina">Heparina</option>
+<option value="insulina">Insulina</option>
+<option value="midazolam">Midazolam</option>
+<option value="milrrinona">Milrrinona</option>
+<option value="morfina">Morfina</option>
+<option value="vasopresina">Vasopresina</option>
+<option value="fentanilo">Fentanilo </option>
+<option value="dexmedetomidina">Dexmedetomidina </option>
+<option value="levosimendan">Levosimendan </option>
+<option value="furosemida">Furosemida </option>
+</select>
+<div id="resultadoMobile"></div>
+</div>
+</div>
+</div>
+
+<div class="accordion-section" id="accordion3">
+<div class="accordion-header">
+<h2>Neofax y otros</h2>
+<i class="fas fa-chevron-down accordion-icon"></i>
+</div>
+<div class="accordion-content">
+<div class="section-content">
+<select id="selectSec3Mobile" onchange="filtrar('resultado2Mobile', this.value)">
+<option value="n_info_neofax" selected>Instrucciones</option>
+<option value="todos">Mostrar todos</option>
+<option value="n_ampicilina">Ampicilina</option>
+<option value="n_amikacina">Amikacina</option>
+<option value="n_cefotaxima">Cefotaxima</option>
+<option value="n_clindamicina">Clindamicina</option>
+<option value="n_cefepime">Cefepime</option>
+<option value="n_dexametasona">Dexametasona</option>
+<option value="n_fluconazol">Fluconazol</option>
+<option value="n_levetiracetam">Levetiracetam</option>
+<option value="n_linezolid">Linezolid </option>
+<option value="n_meropenem">Meropenem</option>
+<option value="n_metronidazol">Metronidazol</option>
+<option value="n_oxido_nitrico">Òxido nítrico</option>
+<option value="n_octreotida">Octreotida</option>
+<option value="n_penicilina_g">Penicilina G</option>
+<option value="n_piperacilina_tazobactam">Piperacilina/tazobactam</option>
+<option value="n_ursodiol">Ácido ursodesoxicólico</option>
+<option value="n_vancomicina">Vancomicina</option>
+</select>
+<div id="resultado2Mobile"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTÓN FLOTANTE -->
+<button class="floating-btn" id="floatingBtn" title="Hoja de indicaciones">
+<i class="fas fa-book-open"></i>
+</button>
+
+<!-- MODAL CALCULADORA NEONATAL -->
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal-content">
+<div class="modal-header">
+<h2><i class="fas fa-baby"></i> Indicaciones Medicas</h2>
+<button class="modal-close" id="modalClose">&times;</button>
+</div>
+<div class="modal-body">
+<div class="form-row">
+<div class="form-group">
+<label><i class="fas fa-user"></i> Nombre</label>
+<input type="text" id="modal_cama" placeholder="Nombre del paciente">
+</div>
+<div class="form-group">
+<label><i class="fas fa-venus-mars"></i> Sexo</label>
+<select id="modal_sexo">
+<option value="">Seleccione...</option>
+<option value="M">Masculino</option>
+<option value="F">Femenino</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label><i class="fas fa-weight"></i> Peso (kg)</label>
+<input type="number" id="modal_peso" step="0.1" min="0" placeholder="Ej: 3.2">
+</div>
+<div class="form-group">
+<label><i class="fas fa-calendar-week"></i> Edad Gestacional</label>
+<select id="modal_edadGestacional">
+<option value="">Seleccione...</option>
+<option value="23">23 semanas</option>
+<option value="24">24 semanas</option>
+<option value="25">25 semanas</option>
+<option value="26">26 semanas</option>
+<option value="27">27 semanas</option>
+<option value="28">28 semanas</option>
+<option value="29">29 semanas</option>
+<option value="30">30 semanas</option>
+<option value="31">31 semanas</option>
+<option value="32">32 semanas</option>
+<option value="33">33 semanas</option>
+<option value="34">34 semanas</option>
+<option value="35">35 semanas</option>
+<option value="36">36 semanas</option>
+<option value="37">37 semanas</option>
+<option value="38">38 semanas</option>
+<option value="39">39 semanas</option>
+<option value="40">40 semanas</option>
+<option value="41">41 semanas</option>
+<option value="42">42 semanas</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label><i class="fas fa-birthday-cake"></i> Fecha Nacimiento</label>
+<input type="date" id="modal_fechaNacimiento">
+</div>
+<div class="form-group">
+<label><i class="fas fa-clock"></i> Hora Nacimiento</label>
+<input type="time" id="modal_horaNacimiento">
+</div>
+</div>
+
+<div class="info-box" id="modal_horasVidaBox">
+<div class="info-items-row">
+<div class="info-item">
+<div class="title">Días y horas de vida</div>
+<div class="value" id="modal_diasHorasVida">0 días 0 horas</div>
+</div>
+<div class="info-item">
+<div class="title">Horas de vida</div>
+<div class="value" id="modal_horasVida">0</div>
+</div>
+</div>
+<button class="edit-hours-btn" id="modal_editHoursBtn">Modificar horas</button>
+</div>
+
+<div class="edit-hours-container" id="modal_editHoursContainer">
+<div class="form-row">
+<div class="form-group">
+<label>Horas de vida</label>
+<input type="number" id="modal_manualHours" min="0" step="1" value="0">
+</div>
+</div>
+<div class="modal-actions">
+<button class="btn-reset" id="modal_cancelHoursBtn">Cancelar</button>
+<button class="btn-export" id="modal_saveHoursBtn">Guardar</button>
+</div>
+</div>
+
+<div class="section-title">Percentiles de Presión Arterial</div>
+<div id="modal_percentilesContainer"><p style="text-align:center;color:#666;">Complete los datos para ver percentiles</p></div>
+
+<!-- Tabla 1: FC, FR y Temperatura -->
+<div class="section-title">Frecuencia Cardíaca, Respiratoria y Temperatura</div>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; font-family: Arial, sans-serif; text-align: center; margin-bottom: 15px; width: 100%; font-size: 0.8rem;">
+<thead>
+<tr>
+<th>T</th>
+<th>1st</th>
+<th>5th</th>
+<th>10th</th>
+<th>25th</th>
+<th>50th</th>
+<th>75th</th>
+<th>90th</th>
+<th>95th</th>
+<th>99th</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FC</td>
+<td>109</td>
+<td>119</td>
+<td>123</td>
+<td>132</td>
+<td>142</td>
+<td>154</td>
+<td>165</td>
+<td>171</td>
+<td>181</td>
+</tr>
+<tr>
+<td>FR</td>
+<td>20</td>
+<td>25</td>
+<td>27</td>
+<td>30</td>
+<td>35</td>
+<td>40</td>
+<td>47</td>
+<td>51</td>
+<td>60</td>
+</tr>
+<tr>
+<td>T°</td>
+<td colspan="9">36.5°C a 37.5°C</td>
+</tr>
+</tbody>
+</table>
+
+<!-- Tabla 2: Humidificación de incubadora -->
+<div class="section-title">Humidificación de Incubadora</div>
+<table class="humidification-table" border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; font-family: Arial, sans-serif; text-align: center; font-size: 0.8rem;"> <thead>
+<tr>
+<th>SDG</th>
+<th>0–7 días</th>
+<th>8–14 días</th>
+<th>15–21 días</th>
+<th>>22 días</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23–27</td>
+<td>80 %</td>
+<td>70 %</td>
+<td>50 %</td>
+<td>50 %</td>
+</tr>
+<tr>
+<td>28–30</td>
+<td>70 %</td>
+<td>60 %</td>
+<td>50 %</td>
+<td>----</td>
+</tr>
+<tr>
+<td>31–35</td>
+<td>60 %</td>
+<td>50 %</td>
+<td>----</td>
+<td>----</td>
+</tr>
+</tbody>
+</table>
+
+<div class="info-box">
+<div class="section-title">Umbrales de Bilirrubina</div>
+<div class="info-items-row">
+<div class="info-item">
+<div class="title">Fototerapia</div>
+<div class="value" id="modal_fototerapia">-</div>
+</div>
+<div class="info-item">
+<div class="title">Exanguinotransfusión</div>
+<div class="value" id="modal_exanguinotransfusion">-</div>
+</div>
+</div>
+</div>
+
+<!-- EDITOR DE TEXTO INTEGRADO -->
+<div class="section-title">INDICACIONES MÉDICAS</div>
+
+<div class="form-group">
+<div class="toolbar">
+<button onclick="formatText('insertorderedlist')" title="Lista numerada">
+<i class="fas fa-list-ol"></i> 1.
+</button>
+<button onclick="formatText('insertunorderedlist')" title="Lista con viñetas">
+<i class="fas fa-list"></i> •
+</button>
+<button onclick="increaseIndent()" title="Aumentar sangría">
+<i class="fas fa-indent"></i>
+</button>
+<button onclick="decreaseIndent()" title="Disminuir sangría">
+<i class="fas fa-outdent"></i>
+</button>
+<button onclick="formatText('bold')" title="Negrita">
+<i class="fas fa-bold"></i>
+</button>
+<button onclick="formatText('italic')" title="Cursiva">
+<i class="fas fa-italic"></i>
+</button>
+<button onclick="formatText('underline')" title="Subrayado">
+<i class="fas fa-underline"></i>
+</button>
+<button onclick="copyFormatting()" title="Copiar formato">
+<i class="fas fa-copy"></i> Formato
+</button>
+<button onclick="pasteFormatting()" title="Pegar formato">
+<i class="fas fa-paste"></i> Formato
+</button>
+</div>
+<div class="word-like-editor" id="modal_indicacionesMedicas" contenteditable="true" style="text-align: justify;">
+    <ol>
+        <li>Ayuno con SOG a derivación de 8 FR</li>
+        <li>Soluciones IV:</li>
+        <li>Medicamentos:</li>
+        <li>Laboratorios:No</li>
+        <li>Interconsultas: No</li>
+        <li>Estudios de Gabinete: No</li>
+        <li>
+            <strong>Medidas generales:</strong>
+            <p>
+                Signos vitales horarios y cuidados especiales de enfermería; Control estricto de líquidos, uresis y balance hídrico por turno; Vigilar oximetría de pulso y reportar si menor a 90 o mayor a 94%; Oxígeno por flujo libre con FiO2 mínimo necesario para saturaciones meta; Vigilancia estrecha de estado hemodinámico y respiratorio acorde a percentiles para la edad; Mantener eutermia en termocuna 36.5-37.4°C; Peso diario a las 00:00 h, Talla y perímetro cefálico por semana; Perímetro abdominal por turno y reportar si incremento mayor a 2 cms; Aspiración de secreciones por razón necesaria con perilla; Cuidados de drenajes, sondas y accesos vasculares; Glucometría capilar cada 8 hrs, reportar si menor de 50 o mayor de 150 mg/dl; Estimulación mínima; Medidas de contacto estandar; Paciente delicado; Gracias!!!
+            </p>
+        </li>
+    </ol>
+</div>
+</div>
+
+  <!-- CAMPOS PARA FIRMA DEL MÉDICO -->
+<div class="form-row" style="margin-top: 20px;">
+    <div class="form-group">
+        <label><i class="fas fa-user-md"></i> Médico</label>
+        <input type="text" id="modal_nombreMedico" placeholder="Dr./Dra. Nombre Apellido">
+    </div>
+    <div class="form-group">
+        <label><i class="fas fa-id-card"></i> Cédula profesional</label>
+        <input type="text" id="modal_cedulaMedico" placeholder="Número de cédula profesional">
+    </div>
+</div>
+  
+<div class="modal-actions">
+<button class="btn-reset" id="modal_resetBtn"><i class="fas fa-redo"></i> Resetear</button>
+<button class="btn-export" id="modal_exportBtn"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer id="contacto">
+<div class="footer-container">
+<div class="footer-section">
+<h3>Sarys</h3>
+<p>Desarrollado por</p>
+<p>Dr. Cristhian Martin Ponce Cruz</p>
+<p>Pediatra Neonatólogo</p>
+</div>
+<div class="footer-section">
+<h4>Secciones</h4>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h4>Enlaces</h4>
+<ul>
+<li><a href="informacion.html">Aviso Legal</a></li>
+<li><a href="informacion.html">Privacidad</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h4>Contacto</h4>
+<p><i class="fas fa-map-marker-alt"></i> León, Guanajuato, México</p>
+<p><i class="fas fa-phone"></i> 4442152489</p>
+<p><i class="fas fa-envelope"></i> pediatraluchon@gmail.com</p>
+
+<div class="visit-counter">
+    <i class="fas fa-eye"></i>
+    <span id="visit-count">0</span> visitas
+</div>  
+  
+<!-- Iconos de redes sociales -->
+<div class="social-icons">
+<a href="https://wa.me/524442152489" target="_blank" title="WhatsApp">
+<i class="fab fa-whatsapp"></i>
+</a>
+<a href="https://web.facebook.com/pediatraluchon/?_rdc=1&_rdr#" target="_blank" title="Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a href="https://www.instagram.com/pediatraluchon/" target="_blank" title="Instagram">
+<i class="fab fa-instagram"></i>
+</a>
+<a href="https://open.spotify.com/show/694QNIcKmEar9Py7cRxQXI" target="_blank" title="Spotify">
+<i class="fab fa-spotify"></i>
+</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+ <p>© 2025 Sarys - Tu asistente en la UCIN. Todos los derechos reservados.</p>
+      <p>Desarrollado con pasión por la neonatología</p>
+</div>
+</footer>
+
+<script>
+
+// Configuración de Firebase - REEMPLAZA CON TUS DATOS
+const firebaseConfig = {
+  apiKey: "AIzaSyAtCRUFQv9wDIYZlxk4JA9fTVCxKtyUbU8",
+  authDomain: "sarys-website.firebaseapp.com",
+  databaseURL: "https://sarys-website-default-rtdb.firebaseio.com",
+  projectId: "sarys-website",
+  storageBucket: "sarys-website.firebasestorage.app",
+  messagingSenderId: "1080589285164",
+  appId: "1:1080589285164:web:bfd4c50f542598917c1e89",
+  measurementId: "G-W9T426Y1DV"
+};
+
+// Inicializar Firebase
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+// Contador de visitas
+function updateVisitCounter() {
+  const counterRef = database.ref('visitCounter');
+  
+  // Incrementar el contador
+  counterRef.transaction(function(currentCount) {
+    return (currentCount || 0) + 1;
+  });
+  
+  // Escuchar cambios en el contador
+  counterRef.on('value', function(snapshot) {
+    const count = snapshot.val() || 0;
+    document.getElementById('visit-count').textContent = count.toLocaleString();
+  });
+}
+
+// Llamar a la función cuando se carga la página
+document.addEventListener('DOMContentLoaded', function() {
+  updateVisitCounter();
+});
+  
+  // Menú hamburguesa
+const hamb = document.getElementById('hamburger');
+const nav = document.getElementById('nav');
+hamb.addEventListener('click', () => {
+nav.classList.toggle('open');
+hamb.classList.toggle('open');
+});
+
+// Variables globales
+let todasLasInfusiones = '';
+let todosLosMedicamentos = '';
+
+// Función calcular principal
+function calcular() {
+const peso = parseFloat(document.getElementById("peso").value);
+if (!peso || peso <= 0) {
+alert("Por favor ingrese un peso válido.");
+return;
+}
+
+let hojaIntubacion = peso >= 3 ? "1" : peso < 1 ? "00" : "0";
+let canula_intubacion = peso >= 2.2 ? "3.5 Fr" : peso >= 1.21 ? "3 Fr" : peso >= 0.8 ? "2.5 Fr" : "2 Fr";
+
+// Actualizar versión escritorio
+document.getElementById("hoja_intubacion").textContent = hojaIntubacion;
+document.getElementById("canula_intubacion").textContent = canula_intubacion;
+document.getElementById("fijacion_intubacion").textContent = `${(peso + 6).toFixed(1)} cm`;
+document.getElementById("fentanilo_line").textContent = `${(peso * 3).toFixed(2)} mcg IV para pasar en 3 a 5 min`;
+
+// Curosurf
+const curosurfDosis = document.getElementById("curosurf_dosis");
+curosurfDosis.innerHTML = `
+<div class="surfactant-info" style="text-align: justify; padding: 2px; line-height: 1.5">
+Administrar ${(peso * 200).toFixed(2)} mg o ${(((peso * 200)*3)/240).toFixed(2)} ml por tecnica MIST o LISA dosis unica (200mgkgdosis) y continuar con ${(peso * 100).toFixed(2)} mg o ${(((peso * 100)*3)/240).toFixed(2)} ml (100mgkgdosis) cada 12 horas hasta 2 dosis adicionales acorde a evolución clinica.
+</div>
+`;
+curosurfDosis.parentElement.classList.add('justified-text');
+
+// Survanta
+const survantaDosis = document.getElementById("survanta_dosis");
+survantaDosis.innerHTML = `
+<div class="surfactant-info" style="text-align: justify; padding: 2px; line-height: 1.5">
+Administrar ${(peso * 100).toFixed(2)} mg o ${(peso * 4).toFixed(2)} ml (100mgkgdosis) de survanta cada 6 horas hasta maximo 4 dosis por tecnica MIST o LISA acorde a evolución clinica.
+</div>
+`;
+survantaDosis.parentElement.classList.add('justified-text');
+
+// Metilxantinas
+const metilxantinasCafeina = document.getElementById("metilxantinas_cafeina_dosis");
+metilxantinasCafeina.innerHTML = `<strong>Carga:</strong> Citrato de cafeina ${(peso * 20).toFixed(2)} mg IV dosis unica (20mg/kg/dosis), continuar a las 24 horas con <strong>Mantenimiento:</strong> Citrato de cafeina ${(peso * 5).toFixed(2)} mg IV cada 24 hrs (5mg/kg/dosis)`;
+metilxantinasCafeina.parentElement.classList.add('justified-text');
+
+const metilxantinasAminofilina = document.getElementById("metilxantinas_aminofilina_dosis");
+metilxantinasAminofilina.innerHTML = `<strong>Carga:</strong> Aminofilina ${(peso * 5).toFixed(2)} mg IV dosis unica (5mg/kg/dosis) continuar a las 24 horas con <strong>Mantenimiento:</strong> Aminofilina ${(peso * 1).toFixed(2)} mg IV cada 12 hrs (1mg/kg/dosis)`;
+metilxantinasAminofilina.parentElement.classList.add('justified-text');
+
+// Catéteres
+const cateterArterial = document.getElementById("cateter_arterial");
+cateterArterial.textContent = `Insertar cateter de 3.5 Fr a ${((peso * 3)+9).toFixed(2)} cms de profundidad; posteriormente Preparar ${(peso * 0.5 *24).toFixed(0)} UI de heparina aforados en 12 ml de SF 0.9% y pasar a 0.5 mlhr (0.5mlhr = 0.5 UIkghr)`;
+cateterArterial.parentElement.classList.add('justified-text');
+
+const cateterVenoso = document.getElementById("cateter_venoso");
+cateterVenoso.textContent = `Insertar cateter de 5 Fr a ${((((peso * 3)+9)/2)+1).toFixed(2)} cms de profundidad`;
+cateterVenoso.parentElement.classList.add('justified-text');
+
+// Reanimación
+const adrenalinaIv = document.getElementById("adrenalina_iv");
+adrenalinaIv.textContent = `Adrenalina (1:10 000) preparar 1 ámpula (1ml/mg) mas 9 ml de SS 0.9% en una jeringa de 10 ml y administrar ${(peso * 0.2).toFixed(2)} ml IV/Osea (0.2mlkgdosis) seguida de 1 ml de SS 0.9% ó ${(peso * 1).toFixed(2)} ml intratraqueal (1mlkgdosis) repetir cada 5 minutos`;
+adrenalinaIv.parentElement.classList.add('justified-text');
+
+const solucionSalinaIv = document.getElementById("solucion_salinia_iv");
+solucionSalinaIv.textContent = `Expansores de volumen: Preparar una jeringa de 30 a 60 ml con solución fisiológica 0.9% o Glóbulos rojos "O" Rh(-) y administrar ${(peso * 10).toFixed(2)} mL (10 mlkgdosis) de 5 a 10 min ( atención en menores de 30 SDG por riesgo de HIV)`;
+solucionSalinaIv.parentElement.classList.add('justified-text');
+
+const bicarbonatoIv = document.getElementById("bicarbonato_iv");
+bicarbonatoIv.textContent = `Bicarbonato: diluir 10 ml de bicarsol al 8.4% mas 10 ml de agua bidestilada en una jeringa de 20 ml y administrar ${(peso * 4).toFixed(2)} ml IV (4mlkgdosis - 0.5meq/ml) para pasar en 2 minutos; Indicado en paro cardiorespiratorio prolongado más de 5 minutos pese a maniobras adecuadas de reanimación.`;
+bicarbonatoIv.parentElement.classList.add('justified-text');
+
+const gluconatoMg = document.getElementById("gluconato_mg");
+gluconatoMg.textContent = `Gluconato de calcio: ${(peso * 100).toFixed(2)} mg (100mgkgdosis) aforados en ${(((peso * 100)/100)*5).toFixed(2)} ml de SG5% para pasar a 1ml/min (10-15min) NO mezclar con HCO₃, Repetir cada 5 a 10 min; dosis máxima de 20 ml por bolo, indicado cuando la hipocalcemia produce síntomas graves y amenazantes para la vida ( convulsiones, insuficiencia respiratoria, arritmias), no se recomienda su administración por vena periférica por el riesgo de necrosis cutánea, la administración rápida puede producir vasodilatación , hipotensión y arritmias.`;
+gluconatoMg.parentElement.classList.add('justified-text');
+
+const adenosinaMg = document.getElementById("adenosina_mg");
+adenosinaMg.textContent = `Adenosina: administrar ${(peso * 0.1).toFixed(2)} mg (100mcg/kg/dosis) IV con técnica de doble jeringa, si no hay respuesta administrara los 2 minutos una segunda dosis a ${(peso * 0.2).toFixed(2)}(200mcg/kg/dosis), repetir hasta alcanzar una dosis máxima de 0.3mg/kg/dosis o hasta establecer un ritmo sinusal ( máximo 12mg/dosis o 30 mg/total)`;
+adenosinaMg.parentElement.classList.add('justified-text');
+
+const atropinaMg = document.getElementById("atropina_mg");
+atropinaMg.textContent = `Atropina: administrar ${(peso * 0.02).toFixed(2)} (0.02mg/kg/dosis) IV para pasar en 1 min, repetir cada 3 a 5 minutos de ser necesario, hasta una dosis máxima acumulada de 1 mg.`;
+atropinaMg.parentElement.classList.add('justified-text');
+
+const cardioversionSupra = document.getElementById("cardioversion_supra");
+cardioversionSupra.textContent = `Cardioversión (supraventriculares): ${(peso * 0.5).toFixed(2)} joules (0.5 joules/kg), sincronizar con el QRS.`;
+cardioversionSupra.parentElement.classList.add('justified-text');
+
+const cardioversionVent = document.getElementById("cardioversion_vent");
+cardioversionVent.textContent = `Desfibrilación (ventriculares con compromiso hemodinámico): ${(peso * 2).toFixed(2)} joules (2 joules/kg)`;
+cardioversionVent.parentElement.classList.add('justified-text');
+
+// --- INICIO VERSIÓN MÓVIL ---
+document.getElementById("hoja_intubacion_mobile").textContent = hojaIntubacion;
+document.getElementById("canula_intubacion_mobile").textContent = canula_intubacion;
+document.getElementById("fijacion_intubacion_mobile").textContent = `${(peso + 6).toFixed(1)} cm`;
+document.getElementById("fentanilo_line_mobile").textContent = `${(peso * 3).toFixed(2)} mcg IV para pasar en 3 a 5 min`;
+
+// Curosurf Mobile
+const curosurfDosisMobile = document.getElementById("curosurf_dosis_mobile");
+curosurfDosisMobile.innerHTML = `<div class="surfactant-info" style="text-align: justify; padding: 2px; line-height: 1.5">
+Administrar ${(peso * 200).toFixed(2)} mg o ${(((peso * 200)*3)/240).toFixed(2)} ml por tecnica MIST o LISA dosis unica (200mgkgdosis) y continuar con ${(peso * 100).toFixed(2)} mg o ${(((peso * 100)*3)/240).toFixed(2)} ml (100mgkgdosis) cada 12 horas hasta 2 dosis adicionales acorde a evolución clinica.
+</div>
+`;
+curosurfDosisMobile.parentElement.classList.add('justified-text');
+
+// Survanta Mobile
+const survantaDosisMobile = document.getElementById("survanta_dosis_mobile");
+survantaDosisMobile.innerHTML = `
+<div class="surfactant-info" style="text-align: justify; padding: 2px; line-height: 1.5">
+Administrar ${(peso * 100).toFixed(2)} mg o ${(peso * 4).toFixed(2)} ml (100mgkgdosis) de survanta cada 6 horas hasta maximo 4 dosis por tecnica MIST o LISA acorde a evolución clinica.
+</div>
+`;
+survantaDosisMobile.parentElement.classList.add('justified-text');
+
+// Metilxantinas Mobile
+const metilxantinasCafeinaMobile = document.getElementById("metilxantinas_cafeina_dosis_mobile");
+metilxantinasCafeinaMobile.innerHTML = `<strong>Carga:</strong> Citrato de cafeina ${(peso * 20).toFixed(2)} mg IV dosis unica (20mg/kg/dosis), continuar a las 24 horas con <strong>Mantenimiento:</strong> Citrato de cafeina ${(peso * 5).toFixed(2)} mg IV cada 24 hrs (5mg/kg/dosis)`;
+metilxantinasCafeinaMobile.parentElement.classList.add('justified-text');
+
+const metilxantinasAminofilinaMobile = document.getElementById("metilxantinas_aminofilina_dosis_mobile");
+metilxantinasAminofilinaMobile.innerHTML = `<strong>Carga:</strong> Aminofilina ${(peso * 5).toFixed(2)} mg IV dosis unica (5mg/kg/dosis) continuar a las 24 horas con <strong>Mantenimiento:</strong> Aminofilina ${(peso * 1).toFixed(2)} mg IV cada 12 hrs (1mg/kg/dosis)`;
+metilxantinasAminofilinaMobile.parentElement.classList.add('justified-text');
+  
+// Catéteres Mobile
+const cateterArterialMobile = document.getElementById("cateter_arterial_mobile");
+cateterArterialMobile.textContent = `Insertar cateter de 3.5 Fr a ${((peso * 3)+9).toFixed(2)} cms de profundidad; posteriormente Preparar ${(peso * 0.5 *24).toFixed(0)} UI de heparina aforados en 12 ml de SF 0.9% y pasar a 0.5 mlhr (0.5mlhr = 0.5 UIkghr)`;
+cateterArterialMobile.parentElement.classList.add('justified-text');
+
+const cateterVenosoMobile = document.getElementById("cateter_venoso_mobile");
+cateterVenosoMobile.textContent = `Insertar cateter de 5 Fr a ${((((peso * 3)+9)/2)+1).toFixed(2)} cms de profundidad`;
+cateterVenosoMobile.parentElement.classList.add('justified-text');
+
+// Reanimación Mobile
+const adrenalinaIvMobile = document.getElementById("adrenalina_iv_mobile");
+adrenalinaIvMobile.textContent = `Adrenalina (1:10 000) preparar 1 ámpula (1ml/mg) mas 9 ml de SS 0.9% en una jeringa de 10 ml y administrar ${(peso * 0.2).toFixed(2)} ml IV/Osea (0.2mlkgdosis) seguida de 1 ml de SS 0.9% ó ${(peso * 1).toFixed(2)} ml intratraqueal (1mlkgdosis) repetir cada 5 minutos`;
+adrenalinaIvMobile.parentElement.classList.add('justified-text');
+
+const solucionSalinaIvMobile = document.getElementById("solucion_salinia_iv_mobile");
+solucionSalinaIvMobile.textContent = `Expansores de volumen: Preparar una jeringa de 30 a 60 ml con solución fisiológica 0.9% o Glóbulos rojos "O" Rh(-) y administrar ${(peso * 10).toFixed(2)} mL (10 mlkgdosis) de 5 a 10 min ( atención en menores de 30 SDG por riesgo de HIV)`;
+solucionSalinaIvMobile.parentElement.classList.add('justified-text');
+
+const bicarbonatoIvMobile = document.getElementById("bicarbonato_iv_mobile");
+bicarbonatoIvMobile.textContent = `Bicarbonato: diluir 10 ml de bicarsol al 8.4% mas 10 ml de agua bidestilada en una jeringa de 20 ml y administrar ${(peso * 4).toFixed(2)} ml IV (4mlkgdosis - 0.5meq/ml) para pasar en 2 minutos; Indicado en paro cardiorespiratorio prolongado más de 5 minutos pese a maniobras adecuadas de reanimación.`;
+bicarbonatoIvMobile.parentElement.classList.add('justified-text');
+
+const gluconatoMgMobile = document.getElementById("gluconato_mg_mobile");
+gluconatoMgMobile.textContent = `Gluconato de calcio: ${(peso * 100).toFixed(2)} mg (100mgkgdosis) aforados en ${(((peso * 100)/100)*5).toFixed(2)} ml de SG5% para pasar a 1ml/min (10-15min) NO mezclar con HCO₃, Repetir cada 5 a 10 min; dosis máxima de 20 ml por bolo, indicado cuando la hipocalcemia produce síntomas graves y amenazantes para la vida ( convulsiones, insuficiencia respiratoria, arritmias), no se recomienda su administración por vena periférica por el riesgo de necrosis cutánea, la administración rápida puede producir vasodilatación , hipotensión y arritmias.`;
+gluconatoMgMobile.parentElement.classList.add('justified-text');
+
+const adenosinaMgMobile = document.getElementById("adenosina_mg_mobile");
+adenosinaMgMobile.textContent = `Adenosina: administrar ${(peso * 0.1).toFixed(2)} mg (100mcg/kg/dosis) IV con técnica de doble jeringa, si no hay respuesta administrara los 2 minutos una segunda dosis a ${(peso * 0.2).toFixed(2)}(200mcg/kg/dosis), repetir hasta alcanzar una dosis máxima de 0.3mg/kg/dosis o hasta establecer un ritmo sinusal ( máximo 12mg/dosis o 30 mg/total)`;
+adenosinaMgMobile.parentElement.classList.add('justified-text');
+
+const atropinaMgMobile = document.getElementById("atropina_mg_mobile");
+atropinaMgMobile.textContent = `Atropina: administrar ${(peso * 0.02).toFixed(2)} (0.02mg/kg/dosis) IV para pasar en 1 min, repetir cada 3 a 5 minutos de ser necesario, hasta una dosis máxima acumulada de 1 mg.`;
+atropinaMgMobile.parentElement.classList.add('justified-text');
+
+const cardioversionSupraMobile = document.getElementById("cardioversion_supra_mobile");
+cardioversionSupraMobile.textContent = `Cardioversión (supraventriculares): ${(peso * 0.5).toFixed(2)} joules (0.5 joules/kg), sincronizar con el QRS.`;
+cardioversionSupraMobile.parentElement.classList.add('justified-text');
+
+const cardioversionVentMobile = document.getElementById("cardioversion_vent_mobile");
+cardioversionVentMobile.textContent = `Desfibrilación (ventriculares con compromiso hemodinámico): ${(peso * 2).toFixed(2)} joules (2 joules/kg)`;
+cardioversionVentMobile.parentElement.classList.add('justified-text');
+
+// --- FIN VERSIÓN MÓVIL ---
+
+// Sección 2: Infusiones
+const info_infusiones = `
+<div class="n_info_infusiones">
+<h3>💉 Instrucciones</h3>
+<p class="subtitle">Cálculo de infusiones continuas para ${peso} kg</p>
+
+<h4>Recomendaciones de uso:</h4>
+<ol class="steps">
+<li><strong>Selecciona</strong> el medicamento a infundir</li>
+<li><strong>Verifica</strong> la concentración y dilución sugerida</li>
+<li><strong>Al transcribir</strong> verifica bien las unidades (mg,mcg,UI) del medicamento</li>
+</ol>
+
+<p class="important-notice">⚠️ <strong>Nota crítica:</strong> Las infusiones calculan automáticamente:</p>
+<ul class="features">
+<li>Dosis en miligramos, microgramos o unidades internacionales</li>
+<li>Volumen total de preparación a administrar</li>
+<li>Concentracion del medicamento en "mcgkgmin", "UIkghr", etc</li>
+<li>Se muestran distintas opciones de preparación segun medicamento</li>
+</ul>
+</div>
+`;
+
+const adr = `
+        <div class="adrenalina">
+          <h3>Adrenalina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 0.72).toFixed(2)} mg de adrenalina aforados en 12 ml de SG5% (0.1mlhr = 0.1mcgkgmin) </li>
+            <li>Opcion 2: Preparar ${(peso * 1.44).toFixed(2)} mg de adrenalina aforados en 24 ml de SG5% (0.1mlhr = 0.1 mcgkgmin)</li>
+            <li>Opcion 3: Preparar ${(peso * 0.15).toFixed(2)} de adrenalina aforados en 50 ml de SG5% (1 mlhr = 0.05 mcgkgmin)</li>
+            <li>Opcion 4: Preparar ${(peso * 0.3).toFixed(2)} mg de adrenalina aforados en 50 ml de SG5% (1 mlhr = 0.1 mcgkgmin)</li>
+          </ul>
+        </div>`;
+      
+      const norepinefrina = `
+        <div class="norepinefrina">
+          <h3>Norepinefrina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 0.72).toFixed(2)} mg de norepinefrina aforados en 12 ml de SG5% (0.1mlhr = 0.1mcgkgmin) </li>
+            <li>Opcion 2: Preparar ${(peso * 1.44).toFixed(2)} mg de norepinefrina aforados en 24 ml de SG5% (0.1mlhr = 0.1 mcgkgmin)</li>
+            <li>Opcion 3: Preparar ${(peso * 0.15).toFixed(2)} de norepinefrina aforados en 50 ml de SG5% (1 mlhr = 0.05 mcgkgmin</li>
+            <li>Opcion 4: Preparar ${(peso * 0.3).toFixed(2)} mg de norepinefrina aforados en 50 ml de SG5% (1 mlhr = 0.1 mcgkgmin)</li>
+          </ul>
+        </div>`;
+      
+      const dob = `
+        <div class="dobutamina">
+          <h3>Dobutamina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 60).toFixed(2)} mg de dobutamina aforados en 20 ml de SF 0.9% (0.2 mlhr = 10 mcgkgmin) </li>
+            <li>Opcion 2: Preparar ${(peso * 30).toFixed(2)} mg de dobutamina aforados en 50 ml de SF 0.9% (1 mlhr = 10 mcgkgmin)</li>
+            <li>Opcion 3: Preparar ${(peso * 10 *1.44).toFixed(2)} de dobutamina aforados en 24 ml de SF 0.9% (1 mlhr = 10 mcgkgmin</li>
+            </ul>
+        </div>`;
+      
+      const dopamina = `
+        <div class="dopamina">
+          <h3>Dopamina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 60).toFixed(2)} mg de dopamina aforados en 20 ml de SF 0.9% (0.2 mlhr = 10 mcgkgmin) </li>
+            <li>Opcion 2: Preparar ${(peso * 30).toFixed(2)} mg de dopamina aforados en 50 ml de SF 0.9% (1 mlhr = 10 mcgkgmin)</li>
+            <li>Opcion 3: Preparar ${(peso * 10 *1.44).toFixed(2)} de dopamina aforados en 24 ml de SF 0.9% (1 mlhr = 10 mcgkgmin</li>
+            </ul>
+          </ul>
+        </div>`;
+      
+       const prostas = `
+        <div class="prostaglandinas">
+          <h3>Prostaglandinas</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 72).toFixed(0)} mcg de alprostadil (prostaglandinas) aforados en 12 ml de SG5% para pasar en infusor (0.1mlhr = 0.01mcgkgmin) </li>
+            <li>Opcion 2: Preparar ${(peso * 3).toFixed(2)} ml de alprostadil (prostaglandinas) aforados en 50 ml de SG5% (0.1mlhr = 5 nanogramoskgmin)</li>
+            <li>Opcion 3: Preparar 1 ampula de 500 mcg de prostaglandinas (alprostadil) en 50 ml de Solucion glucosada al 5% (1 mlhr = ${(10/(peso * 60)).toFixed(2)} mcgkgmin) 
+          </ul>
+        </div>`;
+      
+       const heparina = `
+        <div class="heparina">
+          <h3>Heparina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 0.5 *24).toFixed(0)} UI de heparina aforados en 12 ml de SF 0.9% para pasar a 0.5 mlhr (0.5mlhr = 0.5 UIkghr) 
+        </div>`;
+      
+       const insulina = `
+        <div class="insulina">
+          <h3>Insulina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 0.24 * 10).toFixed(0)} UI de insulina de accion rapida aforados en 24 ml de SF 0.9% (0.1 mlhr = 0.01 UIkghr) ; cambiar infusion cada 4 a 6 horas </li>
+            <li>Opcion 2: Preparar ${(peso * 0.3).toFixed(0)} UI de insulina de accion rapida aforados en 30 ml de SF0.9% (0.1mlhr = 0.01 UIkghr) ; cambiar infusion cada 4 a 6 horas </li>
+        </ul>
+        </div>`;
+      
+        const midazolam = `
+        <div class="midazolam">
+          <h3>Midazolam</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${((peso * 100 * 24)/1000).toFixed(2)} mg de midazolam aforados en 12 ml de SF 0.9% (0.5 mlhr = 100mcgkghr) </li>
+            </ul>
+        </div>`;
+      
+       const milrri = `
+        <div class="milrrinona">
+          <h3>Milrrinona</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 1.8).toFixed(2)} mg de milrrinona aforados en 12 ml de SF 0.9% (0.1mlhr = 0.25 mcgkgmin) </li>
+            <li>Opcion 2: Preparar ${(peso * 1.5).toFixed(2)} mg de milrrinona aforados en 50 ml de SF 0.9% (1 mlhr = 0.5 mcgkgmin)</li>
+            <li>Opcion 3: Preparar ${(peso * 3).toFixed(2)} de milrrinona aforados en 50 ml de SF 0.9% (1 mlhr = 1 mcgkgmin</li>
+            <li>Opcion 4: Preparar ${(peso * 1 * 1.44).toFixed(2)} mg de milrrinona aforados en 24 ml de SF 0.9% (1 mlhr = 1 mcgkgmin)</li>
+          </ul>
+        </div>`;
+      
+       const morfina = `
+        <div class="morfina">
+          <h3>Morfina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 10 * 24).toFixed(0)} mcg de morfina aforados en 24 ml de SF 0.9% (1 mlhr = 10 mcgkghr) </li>
+            <li>Opcion 2: Preparar ${((peso * 100 * 24/1000)).toFixed(2)} mg de morfina  aforados en 24 ml de SF 0.9% (1 mlhr = 100 mcgkghr)</li>
+          </ul>
+        </div>`;
+      
+       const vaso = `
+        <div class="vasopresina">
+          <h3>Vasopresina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 0.432).toFixed(0)} UI de vasopresina aforados en 12 ml de SF 0.9% (0.5mlhr = 0.0003 UIkgmin) </li>
+            <li>Opcion 2: Preparar ${(peso * 1 * 1.44).toFixed(0)} UI de vasopresina aforados en 24 ml de SF 0.9% (1mlhr = 1 UIkgmin)</li>
+          </ul>
+        </div>`;
+      
+       const fenta = `
+        <div class="fentanilo">
+          <h3>Fentanilo</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 1 * 24).toFixed(0)} mcg de fentanilo aforados en 12 ml de SF 0.9% (0.1mlhr = 0.1mcgkghr) </li>
+            <li>Opcion 2: Preparar ${(peso * 1 * 24 ).toFixed(0)} mcg de fentanilo  aforados en 24 ml de SF 0.9% (1 mlhr = 1 mcgkghr)</li>
+          </ul>
+        </div>`;
+      
+       const dexme = `
+        <div class="dexmedetomidina">
+          <h3>Dexmedetomidina</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 1 * 24).toFixed(0)} mcg de dexmedetomidina  aforados en 24 ml de SF 0.9%% (1 mlhr = 1 mcgkghr) </li>
+          </ul>
+        </div>`;
+      
+      const levosimendan = `
+        <div class="levosimendan">
+          <h3>Levosimendan</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 0.2 * 1440).toFixed(0)} mcg de levosimendan  aforados en 24 ml de SF 0.9% (0.5 mlhr = 0.1mcgkgmin) </li>
+          </ul>
+        </div>`;
+      
+      const furo = `
+        <div class="furosemida">
+          <h3>Furosemida</h3>
+          <ul>
+            <li>Opcion 1: Preparar ${(peso * 100 * 24/ 1000).toFixed(2)} mg de furosemida  aforados en 24 ml de SF 0.9% (1 mlhr = 100 mcgkghr) </li>
+          </ul>
+        </div>`;
+
+todasLasInfusiones = info_infusiones + adr + norepinefrina + dob + dopamina + prostas + heparina + insulina + midazolam + milrri + morfina + vaso + fenta + dexme + levosimendan + furo;
+
+// Cargar TODOS los medicamentos en el DOM pero mostrar solo las instrucciones
+document.getElementById("resultado").innerHTML = todasLasInfusiones;
+document.getElementById("resultadoMobile").innerHTML = todasLasInfusiones;
+filtrar('resultado', 'n_info_infusiones');
+filtrar('resultadoMobile', 'n_info_infusiones');
+
+// Sección 3: Medicamentos
+const neofax = `
+<div class="n_info_neofax">
+<h3>📋 Instrucciones</h3>
+<p class="subtitle">Las dosis se calcularan en base al peso ingresado de ${peso} kg</p>
+
+<h4>¿Cómo usar?</h4>
+<ol class="steps">
+<li><strong>Explora</strong> la lista de medicamentos</li>
+<li><strong>Selecciona</strong> el medicamento deseado</li>
+<li><strong>Consulta</strong> la información del medicamento</li>
+</ol>
+
+<p class="important-notice">⚠️ <strong>Importante:</strong> Sarys calculara automáticamente:</p>
+<ul class="features">
+<li>Dosis y dilución</li>
+<li>Los intervalos de administracion pueden variar acorde a edad gestacional</li>
+<li>Recuerda que puedes redondear las diluciones y algunas dosis de medicamentos</li>
+<li>Proximamente seran agregados nuevos medicamentos</li>
+</ul>
+
+<h4 class="results-header">🧮 Resultados para ${peso} kg</h4>
+<p>Encontrarás los cálculos precisos en una sección similiar a esta</p><br>
+<p>Ej: Administrar ${(peso * 25).toFixed(2)} mg de ampicilina IV cada 12 horas aforados en ${((peso * 25)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (25mg/kg/dosis)</p>
+</div>
+`;
+
+const neofax_ampicilina = `
+<div class="n_ampicilina">
+  <h3>Ampicilina</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Dosificación general:</strong> 25-50 mg/kg/dosis IV lento o IM</li>
+    <li>La función renal y eliminación del fármaco se correlacionan principalmente con la edad postmenstrual (equivalente a edad gestacional más edad posnatal)</li>
+    
+      <!-- Dosing Interval Chart -->
+  
+    <h3>Intervalos de Dosificación</h3>
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+      <thead style="background-color: #e6f2ff;">
+        <tr>
+          <th>PMA (semanas)</th>
+          <th>Edad Postnatal (días)</th>
+          <th>Intervalo (horas)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2">≤29</td>
+          <td>0-28</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <td>>28</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td rowspan="2">30-36</td>
+          <td>0-14</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <td>>14</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td rowspan="2">37-44</td>
+          <td>0-7</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <td>>7</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td>≥45</td>
+          <td>Todas</td>
+          <td>6</td>
+        </tr>
+      </tbody>
+    </table>
+    
+     <!-- Cálculos basados en peso -->
+  
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4> 
+  <ul>
+    <li>Dosis mínima: Administrar ${(peso * 25).toFixed(2)} mg de ampicilina IV cada 12 horas aforados en ${((peso * 25)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (25mg/kg/dosis)<br><br></li>
+    <li>Dosis máxima: Administrar ${(peso * 50).toFixed(2)} mg de ampicilina IV cada 12 horas aforados en ${((peso * 50)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (50mg/kg/dosis)<br><br></li>
+      </ul>
+    
+    <li><strong>Ántrax:</strong>
+      <ul>
+        <li><strong>32-34 semanas de edad gestacional:</strong>
+          <ul>
+            <li>0-1 semana: 50 mg/kg/dosis IV cada 12 horas</li>
+            <li>1-4 semanas: 50 mg/kg/dosis IV cada 8 horas</li>
+          </ul>
+        </li>
+        <li><strong>≥34 semanas de edad gestacional:</strong>
+          <ul>
+            <li>0-1 semana: 50 mg/kg/dosis IV cada 8 horas</li>
+            <li>1-4 semanas: 50 mg/kg/dosis IV cada 6 horas</li>
+          </ul>
+        </li>
+        <li><strong>Duración:</strong> 2-3 semanas o más hasta estabilización. Continuar profilaxis antimicrobiana (usualmente terapia oral) hasta 60 días desde inicio de síntomas</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li>Dosis para ántrax: Administrar ${(peso * 50).toFixed(2)} mg de ampicilina IV en ${((peso * 50)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (50mg/kg/dosis)<br><br></li>
+  </ul>
+  
+   <!-- Bacteremia, Group B Streptococcal Disease -->
+ 
+    <h3>Bacteriemia por Estreptococo Grupo B</h3>
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+      <thead style="background-color: #e6f2ff;">
+        <tr>
+          <th rowspan="2">Edad Gestacional</th>
+          <th colspan="2">Edad Postnatal</th>
+          <th rowspan="2">Duración</th>
+        </tr>
+        <tr>
+          <th>≤7 días</th>
+          <th>>7 días</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>≤34 semanas</td>
+          <td>50 mg/kg/dosis IV cada 12 horas</td>
+          <td>75 mg/kg/dosis IV cada 12 horas</td>
+          <td>10 días para bacteriemia sin foco</td>
+        </tr>
+        <tr>
+          <td>>34 semanas</td>
+          <td>50 mg/kg/dosis IV cada 8 horas</td>
+          <td>50 mg/kg/dosis IV cada 8 horas</td>
+          <td>Duración mayor para cursos prolongados/complicados</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" style="font-size: 0.9em; padding: 8px; border-top: 1px solid #ddd;">
+            † Usar con aminoglucósido para terapia empírica en recién nacidos a término ≤7 días.<br>
+            ‡ Usar con ceftazidima para terapia empírica en infantes previamente sanos, 8-28 días, sin enfermedad crítica/meningitis [4]. Puopolo, 2019
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+
+
+<!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li>Dosis para Bacteriemia por Estreptococo Grupo B: Administrar ${(peso * 50).toFixed(2)} mg de ampicilina IV cada 12 horas aforados en ${((peso * 50)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (50mg/kg/dosis)<br><br></li>
+    <li>Dosis para Bacteriemia por Estreptococo Grupo B: Administrar ${(peso * 75).toFixed(2)} mg de ampicilina IV cada 12 horas aforados en ${((peso * 75)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (75mg/kg/dosis)<br><br></li>
+  </ul>
+  
+
+  <!-- Bacteremia (Septicemia) FDA -->
+  
+    <h3>Bacteriemia (FDA) [5]</h3>
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+      <thead style="background-color: #e6f2ff;">
+        <tr>
+          <th rowspan="2">Edad Gestacional</th>
+          <th colspan="2">Edad Postnatal</th>
+          <th rowspan="2">Duración</th>
+        </tr>
+        <tr>
+          <th>≤7 días</th>
+          <th>8-28 días</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>≤34 semanas</td>
+          <td>50 mg/kg/dosis IV cada 12 horas</td>
+          <td>75 mg/kg/dosis IV cada 12 horas</td>
+          <td rowspan="2">Mínimo 48-72 horas tras estar asintomático. 10+ días para estreptococo grupo A.</td>
+        </tr>
+        <tr>
+          <td>>34 semanas</td>
+          <td colspan="2">50 mg/kg/dosis IV cada 8 horas (≤28 días)</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" style="font-size: 0.9em; padding: 8px; border-top: 1px solid #ddd;">
+            Product Information, 2017
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  
+  <!-- Meningitis, Group B Streptococcal Disease -->
+ 
+    <h3>Meningitis por Estreptococo Grupo B [4]</h3>
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+      <thead style="background-color: #e6f2ff;">
+        <tr>
+          <th>Edad Postnatal</th>
+          <th>Dosificación</th>
+          <th>Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>≤7 días</td>
+          <td>100 mg/kg/dosis IV cada 8 horas</td>
+          <td>14 días (sin complicaciones)</td>
+        </tr>
+        <tr>
+          <td>>7 días</td>
+          <td>75 mg/kg/dosis IV cada 6 horas</td>
+          <td>Duración mayor para casos complicados</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" style="font-size: 0.9em; padding: 8px; border-top: 1px solid #ddd;">
+            † Usar con aminoglucósido en recién nacidos a término ≤7 días.<br>
+            ‡ Usar con ceftazidima y vancomicina en infantes 8-90 días [4]. Puopolo, 2019
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li>Dosis para Meningitis por Estreptococo Grupo B: Administrar ${(peso * 75).toFixed(2)} mg de ampicilina IV en ${((peso * 75)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (75mg/kg/dosis)<br><br></li>
+    <li>Dosis para Meningitis por Estreptococo Grupo B: Administrar ${(peso * 100).toFixed(2)} mg de ampicilina IV en ${((peso * 100)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (100mg/kg/dosis)<br><br></li>
+  </ul>
+
+  <!-- Meningitis, Bacterial FDA -->
+
+    <h3>Meningitis Bacteriana (FDA)</h3>
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+      <thead style="background-color: #e6f2ff;">
+        <tr>
+          <th rowspan="2">Edad Gestacional</th>
+          <th colspan="2">Edad Postnatal</th>
+          <th rowspan="2">Duración</th>
+        </tr>
+        <tr>
+          <th>≤7 días</th>
+          <th>8-28 días</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>≤34 semanas</td>
+          <td>50 mg/kg/dosis IV cada 12 horas</td>
+          <td>75 mg/kg/dosis IV cada 12 horas</td>
+          <td rowspan="2">Mínimo 48-72 horas tras estar asintomático. 10+ días para estreptococo grupo A.</td>
+        </tr>
+        <tr>
+          <td>>34 semanas</td>
+          <td colspan="2">50 mg/kg/dosis IV cada 8 horas (≤28 días)</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" style="font-size: 0.9em; padding: 8px; border-top: 1px solid #ddd;">
+            Product Information, 2017
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li>Dosis para Meningitis Bacteriana: Administrar ${(peso * 50).toFixed(2)} mg de ampicilina IV en ${((peso * 50)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (50mg/kg/dosis)<br><br></li>
+    <li>Dosis para Meningitis Bacteriana: Administrar ${(peso * 75).toFixed(2)} mg de ampicilina IV en ${((peso * 75)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (75mg/kg/dosis)<br><br></li>
+  </ul>  
+  
+  <!-- Preparación y administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Dosis ≤500 mg: administrar lentamente durante 3-5 minutos</li>
+        <li>Dosis ≥1 g: administrar durante al menos 10-15 minutos</li>
+        <li>Concentraciones recomendadas: 30, 40, 50 y 100 mg/mL para IV intermitente</li>
+      </ul>
+    </li>
+    <li><strong>Intramuscular:</strong>
+      <ul>
+        <li>Concentración final: 250 mg/mL</li>
+        <li>Para reducir dolor: mezclar con lidocaína al 1% sin epinefrina</li>
+      </ul>
+    </li>
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5% (D5W), Dextrosa al 5% en cloruro de sodio al 0.45% (D5W en 0.45% NaCl), Solución de Ringer lactato, Solución salina normal (NS), Agua estéril</li>
+    <li><strong>Estabilidad:</strong> La solución reconstituida debe usarse dentro de 1 hora por pérdida de potencia. La estabilidad depende de temperatura, duración y concentración</li>
+  </ul>
+</div>`;
+      
+      const neofax_amikacina = `
+<div class="n_amikacina">
+  <h3>Amikacina</h3>
+  
+  <!-- Información de dosificación -->
+  <h4>Regímenes de dosificación:</h4>
+  <ul>
+    <li><strong>Por peso y edad postnatal:</strong>
+      <ul>
+        <li>Desarrollado basado en farmacocinética poblacional, simulaciones y validaciones prospectivas</li>
+        <li>Concentraciones objetivo: pico (1h post-infusión) >24 mg/L, valle (pre-dosis) <3 mg/L</li>
+      </ul>
+    </li>
+    <li><strong>Por edad postmenstrual y postnatal:</strong>
+      <ul>
+        <li>Desarrollado mediante estudio farmacocinético retrospectivo (n=278)</li>
+        <li>Concentraciones objetivo: pico (30min post-infusión) 20-35 mg/L, valle (30-60min pre-dosis) <8 mg/L</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    Administrar ${(peso * 12).toFixed(2)} mg de amikacina IV aforados en ${((peso * 12)/5).toFixed(2)} ml de solución salina al 0.9% para pasar 60 minutos (12mg/kg/dosis)<br><br>
+    Administrar ${(peso * 14).toFixed(2)} mg de amikacina IV aforados en ${((peso * 14)/5).toFixed(2)} ml de solución salina al 0.9% para pasar 60 minutos (14mg/kg/dosis)<br><br>
+    Administrar ${(peso * 15).toFixed(2)} mg de amikacina IV aforados en ${((peso * 15)/5).toFixed(2)} ml de solución salina al 0.9% para pasar 60 minutos (15mg/kg/dosis)<br><br>Administrar ${(peso * 16).toFixed(2)} mg de amikacina IV aforados en ${((peso * 16)/5).toFixed(2)} ml de solución salina al 0.9% para pasar 60 minutos (16mg/kg/dosis)<br><br>Administrar ${(peso * 18).toFixed(2)} mg de amikacina IV aforados en ${((peso * 18)/5).toFixed(2)} ml de solución salina al 0.9% para pasar 60 minutos (18mg/kg/dosis)<br>
+<br>Administrar ${(peso * 20).toFixed(2)} mg de amikacina IV aforados en ${((peso * 20)/5).toFixed(2)} ml de solución salina al 0.9% para pasar 60 minutos (20mg/kg/dosis)<br><br>    
+  </ul>
+  
+  <!-- Tablas de dosificación -->
+  <h4>Dosis por Peso y Edad Postnatal</h4>
+  <table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+    <thead>
+      <tr>
+        <th rowspan="2">Peso</th>
+        <th colspan="2">Edad Postnatal</th>
+      </tr>
+      <tr>
+        <th>Menos de 14 días</th>
+        <th>14 días o más</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>≤800 g</td>
+        <td>16 mg/kg cada 48h</td>
+        <td>20 mg/kg cada 42h</td>
+      </tr>
+      <tr>
+        <td>801-1200 g</td>
+        <td>16 mg/kg cada 42h</td>
+        <td>20 mg/kg cada 36h</td>
+      </tr>
+      <tr>
+        <td>1201-2000 g</td>
+        <td>15 mg/kg cada 36h</td>
+        <td>18 mg/kg cada 30h</td>
+      </tr>
+      <tr>
+        <td>2001-2800 g</td>
+        <td>15 mg/kg cada 36h</td>
+        <td>18 mg/kg cada 24h</td>
+      </tr>
+      <tr>
+        <td>>2800 g</td>
+        <td>15 mg/kg cada 30h</td>
+        <td>18 mg/kg cada 20h</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Dosis por Edad Postmenstrual y Postnatal</h4>
+  <table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr>
+        <th>Edad Postmenstrual</th>
+        <th>Edad Postnatal</th>
+        <th>Dosis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3">≤29 semanas</td>
+        <td>0-7 días</td>
+        <td>14 mg/kg cada 48h</td>
+      </tr>
+      <tr>
+        <td>8-28 días</td>
+        <td>12 mg/kg cada 36h</td>
+      </tr>
+      <tr>
+        <td>≥29 días</td>
+        <td>12 mg/kg cada 24h</td>
+      </tr>
+      <tr>
+        <td rowspan="2">30-34 semanas</td>
+        <td>0-7 días</td>
+        <td>12 mg/kg cada 36h</td>
+      </tr>
+      <tr>
+        <td>≥8 días</td>
+        <td>12 mg/kg cada 24h</td>
+      </tr>
+      <tr>
+        <td>≥35 semanas</td>
+        <td>Todas</td>
+        <td>12 mg/kg cada 24h</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <!-- Preparación y administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Diluir a concentración final de 2.5-10 mg/mL</li>
+        <li>Administrar como infusión IV mediante bomba de jeringa durante 60-120 minutos</li>
+        <li>En estudios neonatales se ha infundido en 20-30 minutos</li>
+        <li>Administrar como infusión separada de compuestos que contengan penicilina</li>
+      </ul>
+    </li>
+    <li><strong>Intramuscular:</strong>
+      <ul>
+        <li>Absorción variable, especialmente en neonatos muy pequeños</li>
+      </ul>
+    </li>
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5% (D5W), Dextrosa al 10% (D10W), Dextrosa al 20% (D20W), Solución salina normal (NS)</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Disponibilidad:</strong> 250 mg/mL en viales de 2 mL y 4 mL</li>
+    <li><strong>Estabilidad:</strong>
+      <ul>
+        <li>Soluciones (0.25 y 5 mg/mL) estables por 24h a temperatura ambiente</li>
+        <li>Soluciones almacenadas a 4°C por 60 días y luego a 25°C: útiles por 24h</li>
+        <li>Soluciones congeladas (-15°C) por 30 días, descongeladas y almacenadas a 25°C: útiles por 24h</li>
+      </ul>
+    </li>
+  </ul>
+</div>`;
+      
+      const neofax_cefotaxima = `
+<div class="n_cefotaxima">
+  <h3>Cefotaxima</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Infecciones gonocócicas diseminadas y abscesos del cuero cabelludo:</strong>
+      <ul>
+        <li>25 mg/kg/dosis IV o IM cada 12 horas durante 7 días</li>
+        <li>Duración: 10-14 días si hay meningitis confirmada</li>
+      </ul>
+    </li>
+    
+      <!-- Cálculos basados en peso -->
+  <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li><strong>Dosis</strong> Administrar ${(peso * 25).toFixed(2)} mg de cefotaxima IV cada 12 horas aforados en ${((peso * 25)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (25mg/kg/dosis)</li>
+  </ul>
+    
+    <li><strong>Meningitis:</strong>
+      <ul>
+        <li><strong>0-7 días:</strong> 100-150 mg/kg/día IV dividido cada 8-12 horas</li>
+        <li><strong>≥8 días:</strong> 150-200 mg/kg/día IV dividido cada 6-8 horas</li>
+        <li><em>Considerar dosis menores e intervalos más largos en neonatos con peso <2 kg</em></li>
+      </ul>
+    </li>
+    
+      <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li><strong>Dosis</strong> Administrar ${(peso * 100).toFixed(2)} mg de cefotaxima IV cada 12 horas aforados en ${((peso * 100)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (100mg/kg/dosis)</li>
+    <li><strong>Dosis</strong> Administrar ${(peso * 150).toFixed(2)} mg de cefotaxima IV cada 12 horas aforados en ${((peso * 150)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (150mg/kg/dosis)</li>
+    <li><strong>Dosis</strong> Administrar ${(peso * 200).toFixed(2)} mg de cefotaxima IV cada 12 horas aforados en ${((peso * 200)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (200mg/kg/dosis)</li>
+  </ul>
+    
+     <!-- Esquema de dosificación -->
+     
+     <li><strong>Sepsis:</strong> Las siguientes recomendaciones se basan en análisis farmacocinético-farmacodinámico del desarrollo (n=100) para lograr el tiempo por encima de la CMI (2 mg/L para la edad posnatal
+menor de 7 días y 4 mg/L para la edad posnatal de 7 días o más) del 75%:.</li>
+  
+    
+    <h4>Esquema de Dosificación según Edad Gestacional y Postnatal</h4>
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin: 12px 0; font-family: Arial, sans-serif;">
+      <thead style="background-color: #e6f2ff;">
+        <tr>
+          <th style="padding: 8px; text-align: left;">Edad Gestacional (semanas)</th>
+          <th style="padding: 8px; text-align: left;">Edad Postnatal (días)</th>
+          <th style="padding: 8px; text-align: left;">Regimen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;" rowspan="2">Todas las edades</td>
+          <td style="padding: 8px; border: 1px solid #ddd;"><7 días</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">50 mg/kg/dosis IV cada 12 horas</td>
+        </tr>
+        <tr>
+        </tr>
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;"><32 semanas</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">≥7 días</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">50 mg/kg/dosis IV cada 8 horas</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;">≥32 semanas</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">≥7 días</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">50 mg/kg/dosis IV cada 6 horas</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td style="padding: 8px; border-top: 2px solid #ddd; font-size: 0.9em; color: #555;" colspan="3">Fuente: Leroux, 2016</td>
+        </tr>
+      </tfoot>
+    </table>
+    </li>
+    
+    <li><strong>Infecciones óseas, articulares, genitourinarias, intraabdominales, respiratorias o de piel:</strong>
+      <ul>
+        <li><strong>≤7 días (cualquier peso):</strong> 50 mg/kg/dosis IV/IM cada 12 horas</li>
+        <li><strong>8-28 días (≤2 kg):</strong> 50 mg/kg/dosis IV/IM cada 8-12 horas</li>
+        <li><strong>8-28 días (>2 kg):</strong> 50 mg/kg/dosis IV/IM cada 8 horas</li>
+      </ul>
+    </li>
+  </ul>
+  
+    <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li><strong>Dosis</strong> Administrar ${(peso * 50).toFixed(2)} mg de cefotaxima IV cada 12 horas aforados en ${((peso * 50)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 3 a 5 minutos (50mg/kg/dosis)</li>
+  </ul>
+  
+  <!-- Preparación y administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Vías:</strong> IM, IV push (3-5 min) o infusión IV intermitente</li>
+    <li><strong>Concentraciones:</strong>
+      <ul>
+        <li>IV push: 50-100 mg/mL</li>
+        <li>Infusión IV: 10-40 mg/mL durante 10-30 minutos</li>
+      </ul>
+    </li>
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5% (D5W), Dextrosa al 10% (D10W), Solución salina normal (NS)</li>
+  </ul>
+</div>`;
+      
+      const neofax_clindamicina = `
+<div class="n_clindamicina">
+  <h3>Clindamicina</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>FDA para infecciones graves (menores de 1 mes):</strong>
+      <ul>
+        <li>15-20 mg/kg/día IV dividido en 3-4 dosis iguales</li>
+        <li><strong>Edad postmenstrual ≤32 semanas:</strong> 5 mg/kg cada 8 horas</li>
+        <li><strong>Edad postmenstrual 32-40 semanas:</strong> 7 mg/kg cada 8 horas</li>
+      </ul>
+    </li>
+    
+     <!-- Tabla de dosificación (original) -->
+  <h4>Intervalos de dosificación por edad postmenstrual:</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; margin-top: 10px;">
+    <thead style="background-color: #e6f2ff;">
+      <tr>
+        <th style="padding: 8px; text-align: left;">PMA (semanas)</th>
+        <th style="padding: 8px; text-align: left;">Edad Postnatal</th>
+        <th style="padding: 8px; text-align: left;">Intervalo (horas)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;" rowspan="2">≤29</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">0-28 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">12</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;">>28 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">8</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;" rowspan="2">30-36</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">0-14 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">12</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;">>14 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">8</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;" rowspan="2">37-44</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">0-7 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">12</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;">>7 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">8</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;">≥45</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">Todas</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">6</td>
+      </tr>
+    </tbody>
+  </table>
+    
+        <li><strong>Ántrax:</strong>
+      <ul>
+        <li><strong>32-34 semanas gestacionales:</strong>
+          <ul>
+            <li>0-1 semana: 5 mg/kg/dosis IV/oral cada 12 horas</li>
+            <li>1-4 semanas: 5 mg/kg/dosis IV/oral cada 8 horas</li>
+          </ul>
+        </li>
+        <li><strong>≥34 semanas gestacionales:</strong>
+          <ul>
+            <li>0-1 semana: 5 mg/kg/dosis IV/oral cada 8 horas</li>
+            <li>1-4 semanas: 5 mg/kg/dosis IV/oral cada 6 horas</li>
+          </ul>
+        </li>
+        <li><strong>Duración:</strong> 14+ días como terapia combinada, 2-3+ semanas como triple terapia</li>
+      </ul>
+    </li>
+    
+    <li><strong>Toxoplasmosis congénita:</strong>
+      <ul>
+        <li>5-7.5 mg/kg IV/oral cada 6 horas (MÁX 600 mg/dosis)</li>
+        <li>Terapia combinada con pirimetamina y folínico</li>
+        <li>Duración: 12 meses para casos confirmados, 3+ meses para asintomáticos</li>
+      </ul>
+    </li>
+  </ul>
+  
+<!-- Cálculos basados en peso -->
+  <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+  <li><strong>Dosis</strong> Administrar ${(peso * 5).toFixed(2)} mg de clindamicina IV cada 6 horas aforados en ${((peso * 5)/10).toFixed(2)} ml de solución salina al 0.9% para pasar en 10 minutos (5mg/kg/dosis)</li>
+   <li><strong>Dosis</strong> Administrar ${(peso * 7).toFixed(2)} mg de clindamicina IV cada 8 horas aforados en ${((peso * 7)/10).toFixed(2)} ml de solución salina al 0.9% para pasar en 10 minutos (7mg/kg/dosis)</li>
+   <li><strong>Dosis</strong> Administrar ${(peso * 7.5).toFixed(2)} mg de clindamicina IV cada 12 horas aforados en ${((peso * 7.5)/10).toFixed(2)} ml de solución salina al 0.9% para pasar en 10 minutos (7.5mg/kg/dosis)</li>
+  </ul>
+ 
+   <!-- Preparación y administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Infundir IV durante 10-60 minutos</li>
+        <li>No exceder 30 mg/min o concentración >18 mg/mL</li>
+        <li>Concentración estándar neonatal recomendada: 6 mg/mL</li>
+      </ul>
+    </li>
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5% (D5W), Dextrosa al 10% (D10W), Solución salina normal (NS)</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Preparación IV:</strong>
+      <ul>
+        <li>Diluir con D5W o NS a concentración ≤18 mg/mL</li>
+        <li>No inyectar sin diluir como bolo</li>
+        <li>Estabilidad: Soluciones diluidas estables 24h a temperatura ambiente</li>
+      </ul>
+    </li>
+    <li><strong>Formulación oral:</strong>
+      <ul>
+        <li>Granulados para solución 75mg/5mL (15 mg/mL)</li>
+        <li>Estable 2 semanas a temperatura ambiente</li>
+      </ul>
+    </li>
+    <li><strong>Almacenamiento:</strong> Conservar a 20-25°C (68-77°F)</li>
+    <li><strong>Contiene benzalcohol:</strong> 9.45 mg/mL en formulación IV</li>
+  </ul>
+</div>`;
+      
+     const neofax_cefepime = `
+      <div class="n_cefepime">
+  <h3>Cefepime</h3>
+  
+  <!-- Información textual (sin cálculos) -->
+  <h4>Indicaciones:</h4>
+  <ul>
+      <li>Recién nacidos a término/prematuros >28 días: 50 mg/kg/dosis IV cada 12 horas</li>
+      <li>Recién nacidos a término/prematuros ≤28 días: 30 mg/kg/dosis IV cada 12 horas</li>
+      <li>Meningitis e infecciones graves por Pseudomonas aeruginosa o Enterobacter spp: 50 mg/kg/dosis IV cada 12 horas</li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+      <li>Dosis >28 días: Administrar ${(peso * 50).toFixed(2)} mg IV cada 12 horas de cefepime aforados en  ${((peso * 50)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 30 minutos (50mg/kg/dosis)</li>
+      <li>Dosis ≤28 días: Administrar ${(peso * 30).toFixed(2)} mg IV cada 12 horas de cefepime aforados en  ${((peso * 30)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 30 minutos (50mg/kg/dosis)</li>
+      <li>Dosis meningitis/infecciones graves: Administrar ${(peso * 50).toFixed(2)} mg IV cada 12 horas de cefepime aforados en  ${((peso * 50)/100).toFixed(2)} ml de solución salina al 0.9% para pasar en 30 minutos (50mg/kg/dosis)</li>
+  </ul>
+  
+  <!-- Información de administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+      <li>Administrar como infusión IV en solución compatible durante 30 minutos a concentración de 1-100 mg/mL</li>
+      <li><strong>Soluciones compatibles:</strong> Dextrosa al 5% (D5W), Dextrosa al 10% (D10W), Dextrosa al 5% en Ringer Lactato (D5LR), Dextrosa al 5% en solución salina normal (D5NS), Solución salina normal (NS)</li>
+      <li>Concentraciones estándar en sistemas de salud: 40 mg/mL y 100 mg/mL (IV push)</li>
+      <li>Vía IM: concentración de 280 mg/mL</li>
+      <li>Para reducir dolor en inyección IM: mezclar con lidocaína al 1% sin epinefrina</li>
+  </ul>
+</div>`;
+     
+     const neofax_dexametasona = `
+<div class="n_dexametasona">
+  <h3>Dexametasona</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Facilitación de extubación (protocolo DART):</strong>
+      <ul>
+        <li>0.075 mg/kg/dosis cada 12 horas × 3 días</li>
+        <li>0.05 mg/kg/dosis cada 12 horas × 3 días</li>
+        <li>0.025 mg/kg/dosis cada 12 horas × 2 días</li>
+        <li>0.01 mg/kg/dosis cada 12 horas × 2 días</li>
+        <li>Administración: IV lento u oral</li>
+      </ul>
+    </li>
+    
+    <li><strong>Condiciones oftálmicas inflamatorias:</strong>
+      <ul>
+        <li>Instilar 1-2 gotas tópicas en saco conjuntival</li>
+        <li>Enfermedad grave: cada hora</li>
+        <li>Enfermedad leve: 4-6 veces al día</li>
+        <li>Reducir dosis progresivamente al resolver la inflamación</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li><strong>Protocolo DART:</strong>
+      <ul>
+        <li>Días 1-3: Administrar ${(peso * 0.075).toFixed(3)} mg IV cada 12 horas de dexametasona para pasar en bolo (0.075mg/kg/dosis)</li>
+        <li>Días 4-6: Administrar ${(peso * 0.05).toFixed(3)} mg IV cada 12 horas de dexametasona para pasar en bolo (0.05mg/kg/dosis)</li>
+        <li>Días 7-8: Administrar ${(peso * 0.025).toFixed(3)} mg IV cada 12 horas de dexametasona para pasar en bolo (0.025mg/kg/dosis)</li>
+        <li>Días 9-10: Administrar ${(peso * 0.01).toFixed(3)} mg IV cada 12 horas de dexametasona para pasar en bolo (0.01mg/kg/dosis)</li>
+    
+  
+  <!-- Preparación y administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Administrar sin diluir o diluido en NS a concentración 0.1-1 mg/mL</li>
+        <li>Formulación IV se ha usado por vía oral en pediatría</li>
+      </ul>
+    </li>
+    
+    <li><strong>Oftálmico:</strong>
+      <ul>
+        <li>Agitar bien antes de usar</li>
+      </ul>
+    </li>
+    
+    <li><strong>Oral:</strong>
+      <ul>
+        <li>Dosis altas: administrar  con alimentos</li>
+        <li>Indicar antiácidos entre comidas para prevenir úlceras</li>
+        <li>Mezclar solución concentrada con líquido o alimentos semisólidos</li>
+        <li>Consumir inmediatamente (no almacenar)</li>
+      </ul>
+    </li>
+    
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5% (D5W), Dextrosa al 10% (D10W), Solución salina normal (NS)</li>
+    <li><strong>Incompatibilidades:</strong> Glicopirrolato, midazolam, vancomicina</li>
+  </ul>
+  
+  <!-- Contraindicaciones -->
+  <h4>Contraindicaciones:</h4>
+  <ul>
+    <li><strong>Uso sistémico:</strong>
+      <ul>
+        <li>Infecciones fúngicas sistémicas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Uso oftálmico:</strong>
+      <ul>
+        <li>Infecciones bacterianas agudas no tratadas</li>
+        <li>Infecciones oculares micobacterianas</li>
+        <li>Herpes simplex epitelial (queratitis dendrítica)</li>
+        <li>Vaccinia, varicela y otras enfermedades virales de córnea/conjuntiva</li>
+        <li>Enfermedad fúngica de estructuras oculares</li>
+        <li>Hipersensibilidad a componentes de la preparación</li>
+      </ul>
+    </li>
+  </ul>
+</div>`;
+
+const neofax_fluconazol = `
+<div class="n_fluconazol">
+  <h3>Fluconazol</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Coccidioidomicosis:</strong> 6-12 mg/kg/día IV u oral, continuar de forma empirica hasta que la infeccion pueda ser descartada</li>
+    
+    <li><strong>Candidiasis invasiva:</strong>
+      <ul>
+        <li>Dosis de carga: 12-25 mg/kg/dosis</li>
+        <li>Dosis de mantenimiento: 6-12 mg/kg/dosis IV u oral</li>
+        <li>En neonatos: 12 mg/kg/día recomendado</li>
+        <li>Duración: 2 semanas después de eliminar Candida de torrente sanguíneo</li>
+      </ul>
+    </li>
+    
+    <!-- Tabla de dosificación -->
+  <h4>Intervalos para candidiasis invasiva:</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; margin-top: 10px;">
+    <thead style="background-color: #e6f2ff;">
+      <tr>
+        <th style="padding: 8px; text-align: left;">Edad Gestacional (semanas)</th>
+        <th style="padding: 8px; text-align: left;">Edad Postnatal (días)</th>
+        <th style="padding: 8px; text-align: left;">Intervalo (horas)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;" rowspan="2">≤29</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">0-14 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">48</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;">>14 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">24</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;" rowspan="2">≥30</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">0-7 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">48</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;">>7 días</td>
+        <td style="padding: 8px; border: 1px solid #ddd;">24</td>
+      </tr>
+    </tbody>
+  </table>
+    
+    <li><strong>Profilaxis de candidiasis (peso al nacer <1500g):</strong>
+      <ul>
+        <li>3-6 mg/kg/dosis IV u oral dos veces por semana × 6 semanas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Candidemia/ECMO:</strong>
+      <ul>
+        <li><strong>Edad gestacional <30 semanas:</strong>
+          <ul>
+            <li>Carga: 35 mg/kg</li>
+            <li>Mantenimiento: 9 mg/kg/día</li>
+          </ul>
+        </li>
+        <li><strong>Edad gestacional ≥30 semanas:</strong>
+          <ul>
+            <li>Carga: 35 mg/kg</li>
+            <li>Mantenimiento: 12 mg/kg/día</li>
+          </ul>
+        </li>
+        <li>Duración: al menos 3 semanas y suspender hasta despues de ≥2 semanas de resolver síntomas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Candidiasis oral (algodoncillo):</strong>
+      <ul>
+        <li>Día 1: 6 mg/kg</li>
+        <li>Mantenimiento: 3 mg/kg cada 24 horas oral</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li>Dosis estándar: administrar ${(peso * 3).toFixed(2)} mg de fluconazol via oral cada 24 hrs (3 mg/kg/dosis)</li>
+    <li>Dosis estándar: administrar ${(peso * 6).toFixed(2)} mg de fluconazol IV para pasar en 2 horas cada 24 hrs (6 mg/kg/dosis)</li>
+    <li>Dosis de carga: administrar ${(peso * 25).toFixed(2)} mg de fluconazol IV para pasar en 2 horas (25 mg/kg/dosis)</li>
+    <li>Profilaxis: administrar ${(peso * 6).toFixed(2)} mg de fluconazol IV para pasar en 2 horas lunes y jueves(6 mg/kg/dosis)(semana 1/6)</li>
+    <li>Dosis de carga para ECMO : administrar ${(peso * 35).toFixed(2)} mg de fluconazol IV para pasar en 2 horas (35 mg/kg/dosis)</li>
+    <li>Dosis para ECMO <30 semanas: administrar  ${(peso * 9).toFixed(2)} de fluconazol IV para pasar en 2 horas (9 mg/kg/dosis)</li>
+    <li>Dosis para ECMO ≥30 semanas: administrar ${(peso * 12).toFixed(2)} de fluconazol IV para pasar en 2 horas (12 mg/kg/dosis)</li>
+  </ul>
+  
+  <!-- Ajustes de dosis -->
+  <h4>Ajustes por insuficiencia renal:</h4>
+  <ul>
+    <li>Dosis de carga normal</li>
+    <li><strong>CrCl ≤50 mL/min (sin diálisis):</strong> Reducir dosis diaria 50%</li>
+    <li><strong>Pacientes en diálisis:</strong>
+      <ul>
+        <li>Dosis completa después de cada diálisis</li>
+        <li>Dosis reducida en días sin diálisis según CrCl</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Preparación y administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Infundir a concentración de 2 mg/mL durante 1-2 horas</li>
+        <li>Velocidad máxima: 200 mg/hora</li>
+        <li>Precauciones NIOSH: usar doble guante, bata protectora y cabina de seguridad</li>
+      </ul>
+    </li>
+    <li><strong>Formulación:</strong> Solución premixed (200 mg/100 mL o 400 mg/200 mL)</li>
+    <li><strong>Almacenamiento:</strong> Temperatura ambiente. No congelar</li>
+  </ul>
+</div>`;
+
+const neofax_levetiracetam = `
+<div class="n_levetiracetam">
+  <h3>Levetiracetam</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Convulsiones:</strong>
+      <ul>
+        <li><strong>Dosis de carga:</strong> 40 mg/kg IV</li>
+        <li><strong>Segunda carga (si es necesario):</strong> 20 mg/kg IV</li>
+        <li><strong>Dosis de mantenimiento:</strong> 40-60 mg/kg/día IV u oral dividido en 3 dosis</li>
+      </ul>
+    </li>
+    
+    <li><strong>Profilaxis de convulsiones (traumatismo craneoencefálico):</strong>
+      <ul>
+        <li>5-40 mg/kg/día IV (mediana 20 mg/kg/día) durante 7 días</li>
+        <li>Para neonatos ≥5 días de vida</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">Cálculos para ${peso} kg:</h4>
+  <ul>
+    <li><strong>Dosis TCE :</strong> Administrar ${(peso * 10).toFixed(2)} mg de levetiracetam IV cada 12 hrs para pasar en 15 minutos por 7 dias (20 mg/kg/dia)</li>
+    <li><strong>Dosis de carga:</strong> Administrar ${(peso * 40).toFixed(2)} mg de levetiracetam IV para pasar en 15 minutos (40 mg/kg)</li>
+    <li><strong>Segunda Dosis de carga:</strong> Administrar ${(peso * 20).toFixed(2)} mg de levetiracetam IV para pasar en 15 minutos (20 mg/kg)</li>
+    <li><strong>Dosis de mantenimiento:</strong> Administrar ${(peso * 20).toFixed(2)} mg de levetiracetam IV cada 12 hrs para pasar en 15 minutos (20 mg/kg/dosis)</li>
+  </ul>
+  
+  <!-- Ajustes de dosis -->
+  <h4>Ajustes especiales:</h4>
+  <ul>
+    <li><strong>Insuficiencia renal:</strong> No hay recomendaciones específicas para neonatos</li>
+    <li>El levetiracetam se elimina principalmente por vía renal</li>
+  </ul>
+  
+  <!-- Preparación y administración -->
+  <h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Diluir en ≤100 mL de solución compatible</li>
+        <li>Concentración máxima: 15 mg/mL</li>
+        <li>Infundir durante 15 minutos</li>
+        <li>Concentraciones estándar: 5 mg/mL o 15 mg/mL</li>
+      </ul>
+    </li>
+    
+    <li><strong>Oral:</strong>
+      <ul>
+        <li>Puede administrarse sin considerar las comidas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Soluciones compatibles:</strong> Solución salina normal (NS), Ringer lactato (LR), Dextrosa al 5% (D5W)</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Formulación IV:</strong>
+      <ul>
+        <li>Presentación: Keppra® 500 mg/5 mL (100 mg/mL)</li>
+        <li>Diluir a concentración ≤15 mg/mL antes de administrar</li>
+        <li>Estabilidad: La solución diluida debe usarse en 4 horas</li>
+        <li>Almacenamiento: Temperatura ambiente</li>
+      </ul>
+    </li>
+    
+    <li><strong>Solución oral:</strong>
+      <ul>
+        <li>Keppra® solución oral 100 mg/mL</li>
+        <li>Sin colorantes ni alcohol</li>
+        <li>Almacenar a temperatura ambiente</li>
+      </ul>
+    </li>
+  </ul>
+</div>`;
+
+const neofax_linezolid = `
+<div class="n_linezolid">
+  <h3>Linezolid</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Dosis usual:</strong> 10 mg/kg/dosis IV u oral cada 8 horas</li>
+    
+    <li><strong>Recién nacidos prematuros <1 semana:</strong>
+      <ul>
+        <li>10 mg/kg/dosis IV u oral cada 12 horas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Ántrax:</strong>
+      <ul>
+        <li><strong>32-34 semanas gestacionales:</strong>
+          <ul>
+            <li>0-1 semana: 10 mg/kg/dosis cada 12 horas</li>
+            <li>1-4 semanas: 10 mg/kg/dosis cada 8 horas</li>
+          </ul>
+        </li>
+        <li><strong>≥34 semanas gestacionales:</strong>
+          <ul>
+            <li>0-4 semanas: 10 mg/kg/dosis cada 8 horas</li>
+          </ul>
+        </li>
+        <li><strong>Duración:</strong> 2-3+ semanas como terapia IV triple o combinada</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- SECCIÓN DE CÁLCULOS - TÍTULO RESALTADO -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">
+    Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis usual:</strong> Administrar ${(peso * 10).toFixed(2)} mg de Linezolid IV cada 8 hrs para pasar en 30 minutos (10 mg/kg/dosis)</li>
+    
+  <br><p style="font-size: 0.9em; color: #666; margin-top: -8px;">
+    💡 Nota: Todas las dosis se calculan a 10 mg/kg - La frecuencia varía según indicación
+  </p>
+  
+
+  <!-- Preparación y administración -->
+  <br><h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Infundir durante 30-120 minutos</li>
+        <li>Solución lista para usar (2 mg/mL) - No requiere dilución adicional</li>
+      </ul>
+    </li>
+    
+    <li><strong>Oral:</strong>
+      <ul>
+        <li>Administrar sin considerar horarios de alimentación</li>
+        <li>Suspensión: Mezclar suavemente invirtiendo el frasco 3-5 veces (¡NO agitar!)</li>
+      </ul>
+    </li>
+    
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5% (D5W), Solución salina normal (NS), Ringer lactato</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Formulación IV:</strong>
+      <ul>
+        <li>Presentación: Bolsas listas para usar de 100 mL (200 mg) y 300 mL (600 mg)</li>
+        <li>Almacenamiento: Temperatura ambiente (25°C), proteger de luz y congelación</li>
+        <li>Mantener en sobre de aluminio hasta su uso</li>
+      </ul>
+    </li>
+    
+    <li><strong>Suspensión oral:</strong>
+      <ul>
+        <li>Concentración: 100 mg/5 mL (sabor naranja)</li>
+        <li>Reconstitución: Añadir 123 mL de agua destilada en dos porciones</li>
+        <li>Estabilidad: 21 días a temperatura ambiente después de reconstituir</li>
+      </ul>
+    </li>
+    
+    <li><strong>Comprimidos:</strong>
+      <ul>
+        <li>Disponible en tabletas de 600 mg</li>
+        <li>Almacenar en recipiente hermético, protegido de luz y humedad</li>
+      </ul>
+    </li>
+  </ul>
+</div>`;
+
+const neofax_meropenem = `
+<div class="n_meropenem">
+  <h3>Meropenem</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Ántrax con meningitis o infección diseminada:</strong>
+      <ul>
+        <li><strong>32 semanas a término:</strong>
+          <ul>
+            <li>0-1 semana: 20 mg/kg/dosis intravenoso cada 8 horas</li>
+            <li>1-4 semanas: 30 mg/kg/dosis intravenoso cada 8 horas</li>
+          </ul>
+        </li>
+        <li>Duración: 2-3+ semanas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Ántrax sin meningitis:</strong>
+      <ul>
+        <li><strong>32-34 semanas gestacionales:</strong>
+          <ul>
+            <li>0-1 semana: 13 mg/kg/dosis cada 8 horas</li>
+            <li>1-4 semanas: 20 mg/kg/dosis cada 8 horas</li>
+          </ul>
+        </li>
+        <li><strong>≥34 semanas gestacionales:</strong> 20 mg/kg/dosis cada 8 horas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Infecciones intraabdominales sin infeccion del sistema nervioso central:</strong>
+      <ul>
+        <li><strong><32 semanas gestacionales y <14 días posnatales:</strong> 20 mg/kg cada 12 horas</li>
+        <li><strong><32 semanas gestacionales y ≥14 días posnatales:</strong> 20 mg/kg cada 8 horas</li>
+        <li><strong>≥32 semanas gestacionales y <14 días posnatales:</strong> 20 mg/kg cada 8 horas</li>
+        <li><strong>≥32 semanas gestacionales y ≥14 días posnatales:</strong> 30 mg/kg cada 8 horas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Meningitis bacteriana:</strong>
+      <ul>
+        <li>Considerar 40 mg/kg/dosis en intervalos específicos por edad</li>
+        <li><strong><32 semanas gestacionales y <14 días posnatales:</strong> cada 12 horas</li>
+        <li><strong><32 semanas gestacionales y ≥14 días posnatales:</strong> cada 8 horas</li>
+        <li><strong>≥32 semanas gestacionales:</strong> cada 8 horas</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px;">
+    Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis:</strong> Administrar ${(peso * 20).toFixed(2)} mg de meropenem IV cada 8 hrs aforados en ${((peso * 20)/40).toFixed(2)} ml de solucion salina 0,9% para pasar en 30 minutos (20 mg/kg/dosis)</li>
+    <li><strong>Dosis:</strong> Administrar ${(peso * 30).toFixed(2)} mg de meropenem IV cada 8 hrs aforados en ${((peso * 30)/40).toFixed(2)} ml de solucion salina 0,9% para pasar en 30 minutos (30 mg/kg/dosis)</li>
+    <li><strong>Dosis:</strong> Administrar ${(peso * 40).toFixed(2)} mg de meropenem IV cada 8 hrs aforados en ${((peso * 40)/40).toFixed(2)} ml de solucion salina 0,9% para pasar en 30 minutos (40 mg/kg/dosis)</li>
+  </ul>
+  
+    
+  <br><p style="font-size: 0.9em; color: #666; margin-top: -8px;">
+    💡 Nota: La frecuencia puede varía según indicación
+  </p>
+  
+  <!-- Preparación y administración -->
+  <br><h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Infusión intravenosa:</strong> Durante 30 minutos a concentración 1-20 mg/mL</li>
+    <li><strong>Concentraciones estándar:</strong> 20 mg/mL o 50 mg/mL</li>
+    <li><strong>Infusión prolongada:</strong> Algunos estudios sugieren 4 horas para organismos resistentes</li>
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5%, Dextrosa al 10%, Solución salina normal</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <br><h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Disponibilidad:</strong> Polvo para inyección en viales de 500 mg y 1000 mg</li>
+    
+    <li><strong>Reconstitución:</strong>
+      <ul>
+        <li><strong>Bolo intravenoso:</strong> 10 mL de diluyente (vial 500 mg) o 20 mL (vial 1000 mg)</li>
+        <li><strong>Estabilidad bolo:</strong> Hasta 3h a temperatura ambiente o 13h refrigerado</li>
+      </ul>
+    </li>
+    
+    <li><strong>Infusión intravenosa:</strong>
+      <ul>
+        <li><strong>En solución salina normal:</strong> Estable 1h a 25°C o 15h a 5°C</li>
+        <li><strong>En dextrosa al 5%:</strong> Usar inmediatamente</li>
+      </ul>
+    </li>
+    
+    <li><strong>Considerar:</strong> Uso concomitante con aminoglucósido para infecciones intraabdominales</li>
+  </ul>
+</div>`;
+
+const neofax_metronidazol = `
+<div class="n_metronidazol">
+  <h3>Metronidazol</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  
+  <h5>Infecciones anaeróbicas:</h5>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 15px;">
+    <thead style="background-color: #f0f0f0;">
+      <tr>
+        <th>Edad Postmenstrual (semanas)</th>
+        <th>Dosis de carga</th>
+        <th>Dosis de mantenimiento</th>
+        <th>Intervalo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>24-25 semanas</td>
+        <td>15 mg/kg</td>
+        <td>7.5 mg/kg</td>
+        <td>24 horas</td>
+      </tr>
+      <tr>
+        <td>26-27 semanas</td>
+        <td>15 mg/kg</td>
+        <td>10 mg/kg</td>
+        <td>24 horas</td>
+      </tr>
+      <tr>
+        <td>28-33 semanas</td>
+        <td>15 mg/kg</td>
+        <td>7.5 mg/kg</td>
+        <td>12 horas</td>
+      </tr>
+      <tr>
+        <td>34-40 semanas</td>
+        <td>15 mg/kg</td>
+        <td>7.5 mg/kg</td>
+        <td>8 horas</td>
+      </tr>
+      <tr>
+        <td>>40 semanas</td>
+        <td>15 mg/kg</td>
+        <td>7.5 mg/kg</td>
+        <td>6 horas</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p style="font-size: 0.9em; margin-top: -10px; margin-bottom: 15px;">
+    <em>Edad postmenstrual = edad gestacional + edad postnatal<br>
+    Nota: Seguridad y eficacia no establecidas con estos regímenes</em>
+  </p>
+  
+  <h5>Profilaxis quirúrgica:</h5>
+  <ul>
+    <li><strong>&lt;1.2 kg:</strong> Dosis única de 7.5 mg/kg IV 60 min antes de incisión<br>
+        Redosificar si el procedimiento excede 2 vidas medias<br>
+        Duración postoperatoria &lt;24 horas</li>
+    <br>
+    <li><strong>≥1.2 kg:</strong> Dosis única de 15 mg/kg IV 60 min antes de incisión<br>
+        Redosificar si el procedimiento excede 2 vidas medias<br>
+        Duración postoperatoria &lt;24 horas</li>
+  </ul>
+  
+  <h5>Enterocolitis necrotizante (NEC):</h5>
+  <ul>
+    <li>Antibióticos recomendados: ampicilina + gentamicina + metronidazol<br>
+        o ampicilina + cefotaxima + metronidazol<br>
+        o meropenem</li>
+    <li>Vancomicina como alternativa si se sospecha MRSA</li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px; margin-top: 20px;">
+    Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis de carga:</strong> Administrar ${(peso * 15).toFixed(2)} mg de Metronidazol IV dosis unica para pasar en 60 minutos (15 mg/kg/dosis)</li>
+    <li><strong>Dosis de mantenimiento:</strong> Administrar ${(peso * 7.5).toFixed(2)} mg de Metronidazol IV dosis unica para pasar en 60 minutos (7.5 mg/kg/dosis)</li>
+    </ul>
+  
+  <br><p style="font-size: 0.9em; color: #666; margin-top: -8px;">
+    💡 Nota: La frecuencia puede varía según indicación
+  </p>
+  
+  <!-- Preparación y administración -->
+  <br><h4>Preparación y administración:</h4>
+  <ul>
+    <li><strong>Intravenoso:</strong>
+      <ul>
+        <li>Infundir durante 30-60 minutos</li>
+        <li>Concentración máxima: 8 mg/mL</li>
+        <li>No usar equipos que contengan aluminio</li>
+        <li>No añadir aditivos a la inyección</li>
+      </ul>
+    </li>
+    <br>
+    <li><strong>Ajuste por insuficiencia hepática grave:</strong> Reducir dosis 50%</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <br><h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5%, Solución salina normal</li>
+    <li><strong>Incompatibilidades:</strong> Aztreonam, meropenem</li>
+    <br>
+    <li><strong>Notas importantes:</strong>
+      <ul>
+        <li>Si se usa con sistema IV primario, interrumpir solución primaria durante infusión</li>
+        <li>Dosis simuladas predicen concentraciones valle >8 mg/L en ≥28 semanas gestacionales</li>
+      </ul>
+    </li>
+  </ul>
+</div>`;
+
+const neofax_oxido_nitrico = `
+<div class="n_oxido_nitrico">
+  <h3>Óxido Nítrico</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Insuficiencia respiratoria hipóxica asociada a hipertensión pulmonar</strong> (neonatos >34 semanas de gestación)</li>
+  </ul>
+  
+  <!-- Dosificación -->
+  <h4>Dosificación:</h4>
+  <ul>
+    <li><strong>Dosis inicial:</strong> 20 ppm por inhalación continua</li>
+    <li><strong>Duración máxima recomendada:</strong> Hasta 14 días o hasta resolver la desaturación subyacente</li>
+    <li><strong>Dosis máxima:</strong> 20 ppm</li>
+  </ul>
+  
+  <!-- Protocolo de destete -->
+  <h4>Protocolo de destete:</h4>
+  <ul>
+    <li>Si en 4 horas la PaO₂ ≥60 torr: Reducir a 5 ppm</li>
+    <li>Mantener a 5 ppm y reducir FiO₂ según tolerancia</li>
+    <li>Cuando FiO₂ <0.6 y soporte ventilatorio reducido:
+      <ul>
+        <li>Reducir óxido nítrico en incrementos de 1 ppm cada 4 horas</li>
+      </ul>
+    </li>
+    <li>Descontinuar cuando estable en 1 ppm durante 4 horas</li>
+    <li><strong>Duración típica:</strong> Menos de 4 días</li>
+    <li>Si no se puede destetar después de 4 días: Realizar pruebas diagnósticas adicionales</li>
+  </ul>
+  
+  <!-- Contraindicaciones -->
+  <h4>Contraindicaciones:</h4>
+  <ul>
+    <li>Lactantes dependientes de flujo sanguíneo cardíaco derecho-izquierdo</li>
+  </ul>
+  
+  <!-- Mecanismo de acción -->
+  <h4>Mecanismo de acción:</h4>
+  <ul>
+    <li>Vasodilatador pulmonar selectivo que reduce el cortocircuito extrapulmonar derecha-izquierda</li>
+    <li>Activa la guanilato ciclasa → produce GMP cíclico → relaja músculo liso vascular pulmonar</li>
+    <li>Mejora la oxigenación al redirigir sangre a espacios aéreos mejor ventilados</li>
+    <li>Actividades antioxidante y antiinflamatoria</li>
+    <li><strong>Farmacocinética:</strong> Absorbido sistémicamente, metabolizado a nitrato, excretado en orina</li>
+  </ul>
+  
+  <!-- Consideraciones importantes -->
+  <h4>Consideraciones importantes:</h4>
+  <ul>
+    <li>Monitorear continuamente: concentración de NO, NO₂ y oxigenación</li>
+    <li>El destete debe ser gradual para evitar rebote de hipertensión pulmonar</li>
+    <li>Vigilar metahemoglobinemia (especialmente con dosis >20 ppm)</li>
+    <li>El tratamiento prolongado requiere monitoreo de función plaquetaria y coagulación</li>
+  </ul>
+</div>`;
+
+const neofax_octreotida = `
+<div class="n_octreotida">
+  <h3>Octreotida</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Hipoglucemia hiperinsulinémica:</strong>
+      <ul>
+        <li>Dosis inicial: 1 mcg/kg/dosis cada 6 horas</li>
+        <li>Titular según respuesta (efecto inicial en 8 horas)</li>
+        <li>Dosis máxima: 10 mcg/kg/dosis cada 6 horas</li>
+        <li>Posible taquifilaxia tras varios días</li>
+      </ul>
+    </li>
+    
+    <li><strong>Quilotórax:</strong>
+      <ul>
+        <li>Infusión continua IV: Iniciar con 1 mcg/kg/hora</li>
+        <li>Titular aumentando 1 mcg/kg/hora cada 24 horas según reducción de producción de quilo</li>
+        <li>Dosis máxima: 10 mcg/kg/hora</li>
+        <li>Reducción gradual en 2-7 días al finalizar</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px; margin-top: 15px;">
+    Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis inicial hipoglucemia:</strong> Administrar ${(peso * 1).toFixed(2)} mcg de octreotida IV cada 6 horas para pasar en bolo (1 mcg/kg/dosis)</li>
+    <li><strong>Dosis máxima hipoglucemia:</strong> Administrar ${(peso * 10).toFixed(2)} mcg de octreotida IV cada 6 horas para pasar en bolo (10 mcg/kg/dosis)</li>
+    <li><strong>Infusión quilotórax inicial:</strong> ${(peso * 1 * 24).toFixed(2)} mcg aforados en 24 ml de solucion salina 0,9% para pasar a 1 mlhr (1mlhr=1mcgkghora)</li>
+  </ul>
+  
+  <!-- Administración -->
+  <h4>Administración:</h4>
+  <ul>
+    <li><strong>Subcutánea:</strong>
+      <ul>
+        <li>Usar volumen mínimo para reducir dolor</li>
+        <li>Rotar sitios de inyección</li>
+      </ul>
+    </li>
+    
+    <li><strong>Intravenosa:</strong>
+      <ul>
+        <li>Bolo: Administrar en 3 minutos (emergencias)</li>
+        <li>Infusión intermitente: 15-30 minutos en solución compatible</li>
+        <li>Concentración: 10-25 mcg/mL</li>
+        <li>Infusión continua: Diluciones hasta 1 mcg/mL</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Efectos adversos -->
+  <h4>Efectos adversos:</h4>
+  <ul>
+    <li><strong>Gastrointestinales:</strong> Vómitos, diarrea, distensión abdominal, esteatorrea</li>
+    <li><strong>Cardiovasculares:</strong> Hipertensión pulmonar (en ex-prematuros con enfermedad pulmonar crónica)</li>
+    <li><strong>Metabólicos:</strong> Hiperglucemia (especialmente en tratamiento de quilotórax)</li>
+    <li><strong>Graves:</strong> Enterocolitis necrotizante (reportada en neonatos a término)</li>
+  </ul>
+  
+  <!-- Farmacología -->
+  <h4>Farmacología:</h4>
+  <ul>
+    <li>Análogo de acción prolongada de la somatostatina</li>
+    <li>Inhibe potente: hormona de crecimiento, glucagón e insulina</li>
+    <li>Reduce flujo sanguíneo esplácnico</li>
+    <li>Vida media: ~1.7 horas (vs 1-3 min de somatostatina natural)</li>
+    <li>Excreción: Orina sin cambios</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Disponibilidad:</strong> Ampollas de 50, 100, 500 mcg y viales multidosis de 200/1000 mcg/mL</li>
+    
+    <li><strong>Preparación:</strong>
+      <ul>
+        <li>SC: Usar sin diluir (a menos que el volumen sea muy pequeño)</li>
+        <li>IV continua: Diluir a 10-25 mcg/mL en dextrosa 5% o solución salina</li>
+      </ul>
+    </li>
+    
+    <li><strong>Almacenamiento:</strong>
+      <ul>
+        <li>Refrigerar (2-8°C) y proteger de la luz</li>
+        <li>No calentar artificialmente</li>
+        <li>Viales multidosis: Desechar a los 14 días de apertura</li>
+        <li>Ampollas: Usar inmediatamente tras apertura</li>
+      </ul>
+    </li>
+    
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5%, Solución salina normal</li>
+  </ul>
+</div>`;
+
+const neofax_penicilina_g = `
+<div class="n_penicilina_g">
+  <h3>Penicilina G</h3>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Ántrax (terapia combinada):</strong>
+      <ul>
+        <li><strong>32-34 semanas gestacionales:</strong>
+          <ul>
+            <li>0-1 semana: 100,000 UI/kg/dosis IV cada 12 horas</li>
+            <li>1-4 semanas: 100,000 UI/kg/dosis IV cada 8 horas</li>
+          </ul>
+        </li>
+        <li><strong>≥34 semanas gestacionales:</strong>
+          <ul>
+            <li>0-1 semana: 100,000 UI/kg/dosis IV cada 8 horas</li>
+            <li>1-4 semanas: 100,000 UI/kg/dosis IV cada 6 horas</li>
+          </ul>
+        </li>
+        <li>Duración: 2-3+ semanas</li>
+      </ul>
+    </li>
+    
+    <li><strong>Sífilis congénita:</strong>
+      <ul>
+        <li>100,000-150,000 UI/kg/día IV</li>
+        <li>Primeros 7 días: 50,000 UI/kg/dosis cada 12 horas</li>
+        <li>Después: 50,000 UI/kg/dosis cada 8 horas</li>
+        <li>Duración total: 10 días</li>
+      </ul>
+    </li>
+    
+    <li><strong>Bacteriemia por estreptococo grupo B:</strong>
+      <ul>
+        <li><strong>≤7 días:</strong> 50,000 UI/kg/dosis IV cada 12 horas × 10 días</li>
+        <li><strong>≥8 días:</strong> 50,000 UI/kg/dosis IV cada 8 horas × 10 días</li>
+      </ul>
+    </li>
+    
+    <li><strong>Meningitis por estreptococo grupo B:</strong>
+      <ul>
+        <li><strong>≤7 días:</strong> 150,000 UI/kg/dosis IV cada 8 horas × 14 días</li>
+        <li><strong>≥8 días:</strong> 125,000 UI/kg/dosis IV cada 6 horas × 14 días</li>
+      </ul>
+    </li>
+    
+    <li><strong>Otros organismos susceptibles:</strong>
+      <ul>
+        <li><strong>Bacteriemia:</strong> 25,000-50,000 UI/kg/dosis IV/IM</li>
+        <li><strong>Meningitis:</strong> 75,000-100,000 UI/kg/dosis IV/IM</li>
+      </ul>
+    </li>
+  </ul>
+  
+    <!-- Tabla de intervalos -->
+  <h4>Intervalos de dosificación por edad postmenstrual:</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 15px;">
+    <thead style="background-color: #f0f0f0;">
+      <tr>
+        <th>Edad Postmenstrual (semanas)</th>
+        <th>Edad Postnatal (días)</th>
+        <th>Intervalo (horas)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2">≤29</td>
+        <td>0-28 días</td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <td>>28 días</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td rowspan="2">30-36</td>
+        <td>0-14 días</td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <td>>14 días</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td rowspan="2">37-44</td>
+        <td>0-7 días</td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <td>>7 días</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>≥45</td>
+        <td>Todas</td>
+        <td>6</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px; margin-top: 15px;">
+    Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis estándar:</strong> Administrar ${(peso * 50000).toFixed(2)} UI de PGSC IV cada 12 horas para pasar en 15 minutos (50 000 UI/kg/dosis)</li>
+    <li><strong>Meningitis GBS:</strong> Administrar ${(peso * 150000).toFixed(2)} UI de PGSC IV cada 8 horas para pasar en 15 minutos (150 000 UI/kg/dosis)</li>
+   </ul>
+  
+  <br><p style="font-size: 0.9em; color: #666; margin-top: -8px;">
+    💡 Nota: La frecuencia y dosis puede varía según la patologia y la edad
+  </p> <br>
+ 
+  <!-- Administración -->
+  <h4>Administración:</h4>
+  <ul>
+    <li><strong>Intravenosa:</strong>
+      <ul>
+        <li>Infundir durante 15-60 minutos</li>
+        <li>Concentración: 100,000-500,000 UI/mL</li>
+        <li><em>Usar solo penicilina G cristalina acuosa para IV</em></li>
+      </ul>
+    </li>
+    <li><strong>Intramuscular:</strong> Alternativa para bacteriemia y meningitis</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <br><h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Formulaciones:</strong>
+      <ul>
+        <li>Penicilina G potásica: 1.68 mEq K⁺/millón UI + 0.3 mEq Na⁺/millón UI</li>
+        <li>Penicilina G sódica: 1.68 mEq Na⁺/millón UI</li>
+        <li>También disponible en solución premixed congelada (1-3 millones UI en 50 mL)</li>
+      </ul>
+    </li>
+    
+    <li><strong>Notas importantes:</strong>
+      <ul>
+        <li>1 millón UI = 600 mg</li>
+        <li>No confundir con penicilina benzatínica (solo IM)</li>
+        <li>Monitorear electrolitos (especialmente K⁺ y Na⁺) en altas dosis</li>
+      </ul>
+    </li>
+    
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5%, Dextrosa al 10%, Solución salina normal</li>
+  </ul>
+  
+  <!-- Advertencia -->
+   <p style="margin: 0;"><strong>Advertencia:</strong> La función renal y eliminación del fármaco se correlacionan principalmente con la edad postmenstrual (edad gestacional + edad postnatal).</p>
+</div>`;
+
+      const neofax_piperacilina_tazobactam = `
+<div class="n_piperacilina_tazobactam">
+  <h3>Piperacilina/tazobactam</h3>
+  
+  <!-- Dosificación -->
+  <h4>Dosificación:</h4>
+  <p>Basada en estudios farmacocinéticos limitados. Todas las dosis se refieren al componente piperacilina (100 mg/kg/dosis).</p>
+  
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 15px;">
+    <thead style="background-color: #f0f0f0;">
+      <tr>
+        <th>Edad Postmenstrual (semanas)</th>
+        <th>Edad Postnatal (días)</th>
+        <th>Dosis</th>
+        <th>Intervalo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2">≤29</td>
+        <td>0-28</td>
+        <td>100 mg/kg</td>
+        <td>12 horas</td>
+      </tr>
+      <tr>
+        <td>>28</td>
+        <td>100 mg/kg</td>
+        <td>8 horas</td>
+      </tr>
+      <tr>
+        <td rowspan="2">30-36</td>
+        <td>0-14</td>
+        <td>100 mg/kg</td>
+        <td>12 horas</td>
+      </tr>
+      <tr>
+        <td>>14</td>
+        <td>100 mg/kg</td>
+        <td>8 horas</td>
+      </tr>
+      <tr>
+        <td rowspan="2">37-44</td>
+        <td>0-7</td>
+        <td>100 mg/kg</td>
+        <td>12 horas</td>
+      </tr>
+      <tr>
+        <td>>7</td>
+        <td>100 mg/kg</td>
+        <td>8 horas</td>
+      </tr>
+      <tr>
+        <td>≥45</td>
+        <td>Todas</td>
+        <td>100 mg/kg</td>
+        <td>8 horas</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p style="font-size: 0.9em; margin-top: -10px; margin-bottom: 15px;">
+    <em>Edad postmenstrual = edad gestacional + edad postnatal. Es el principal determinante del intervalo de dosificación.</em>
+  </p>
+  
+  <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px; margin-top: 15px;">
+    Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis:</strong> Administrar ${(peso * 100).toFixed(2)} mg de piperacilina/tazobactam IV cada 12 horas para pasar en 30 min (100 mg/kg/dosis)</li>
+    </ul>
+    
+     <br><p style="font-size: 0.9em; color: #666; margin-top: -8px;">
+    💡 Nota: La frecuencia puede varía según la edad
+  </p> <br>
+  
+  <!-- Administración -->
+  <h4>Administración:</h4>
+  <ul>
+    <li><strong>Intravenosa:</strong>
+      <ul>
+        <li>Infundir durante al menos 30 minutos</li>
+        <li>Interrumpir solución de infusión primaria durante la administración</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+   <br><h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Ajuste por insuficiencia renal:</strong>
+      <ul>
+        <li>Se recomienda ajuste de dosis</li>
+        <li>No hay datos específicos para neonatos</li>
+      </ul>
+    </li>
+        
+    <li><strong>Nota importante:</strong>
+      <ul>
+        <li>Esta combinación contiene 8 partes de piperacilina y 1 parte de tazobactam</li>
+        <li>La dosis siempre se calcula en base al componente piperacilina</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Advertencia -->
+      <p style="margin: 0;"><strong>Precaución:</strong> La dosificación en neonatos se basa en estudios farmacocinéticos limitados. Monitorear respuesta clínica cuidadosamente.</p>
+  </div>`;
+
+const neofax_ursodiol = `
+<div class="n_ursodiol">
+  <h3>Ácido ursodesoxicólico</h3>
+  
+  <h4>Dosificaciòn</h4>
+  <ul>
+    <li>10 to 15 mg/kg/dosis via oral cada 12 horas.
+    </li>
+  </ul>
+  
+  <!-- Indicaciones -->
+  <h4>Indicaciones:</h4>
+  <ul>
+    <li><strong>Colestasis:</strong> Asociada a nutrición parenteral, atresia biliar y fibrosis quística</li>
+    <li><strong>Disolución de cálculos biliares de colesterol</strong></li>
+    <li><strong>Hiperbilirrubinemia directa:</strong> En neonatos con bilirrubina directa >3 mg/dL</li>
+  </ul>
+  
+    <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px; margin-top: 15px;">
+    Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis:</strong> Dar ${(peso * 15).toFixed(2)} mg de Ácido ursodesoxicólico via oral cada 12 horas (15 mg/kg/dosis)</li>
+  </ul>
+  
+  <!-- Administración -->
+  <h4>Administración:</h4>
+  <ul>
+    <li><strong>Vía oral:</strong>
+      <ul>
+        <li>Puede mezclarse con leche materna o fórmula</li>
+        <li>Administrar con alimentos para mejorar tolerancia</li>
+      </ul>
+    </li>
+    <li><strong>Evitar:</strong> Administrar con antiácidos que contengan aluminio (disminuyen absorción)</li>
+  </ul>
+  
+  <!-- Efectos adversos -->
+  <h4>Efectos adversos:</h4>
+  <ul>
+    <li><strong>Gastrointestinales:</strong> Náuseas/vómitos, dolor abdominal, estreñimiento, flatulencia</li>
+    <li><strong>Hepáticos:</strong> Raros casos de empeoramiento de enfermedad hepática</li>
+  </ul>
+  
+  <!-- Farmacología -->
+  <h4>Farmacología:</h4>
+  <ul>
+    <li>Ácido biliar hidrofílico que disminuye secreción hepática y absorción intestinal de colesterol</li>
+    <li><strong>Absorción:</strong> Bien absorbido por vía oral</li>
+    <li><strong>Metabolismo:</strong> Se conjuga con taurina o glicina → circulación enterohepática</li>
+    <li><strong>Eliminación:</strong> Hidrolizado a forma no conjugada o convertido a ácido litocólico → excretado en heces</li>
+    <li><strong>Vida media:</strong> 3-4 días en adultos</li>
+    <li><strong>Duración tratamiento:</strong> Disolución de cálculos puede tardar varios meses</li>
+  </ul>
+  
+  <!-- Consideraciones especiales -->
+  <h4>Consideraciones especiales:</h4>
+  <ul>
+    <li><strong>Monitoreo:</strong> 
+      <ul>
+        <li>Función hepática (AST, ALT, bilirrubinas)</li>
+        <li>Perfil lipídico en tratamientos prolongados</li>
+      </ul>
+    </li>
+    <li><strong>Interacciones:</strong>
+      <ul>
+        <li>Antiácidos con aluminio: Disminuyen absorción (administrar con 2 horas de diferencia)</li>
+        <li>Colestiramina y colestipol: Reducen eficacia</li>
+      </ul>
+    </li>
+    <li><strong>Efectividad:</strong> Requiere función vesicular preservada para disolución de cálculos</li>
+  </ul>
+</div>`;
+
+const neofax_vancomicina = `
+<div class="n_vancomicina">
+  <h3>Vancomicina</h3>
+  
+  <!-- Dosificación general -->
+  <h4>Dosificación general:</h4>
+  <ul>
+    <li><strong>Dosis inicial:</strong> 10-15 mg/kg/dosis IV cada 6-18 horas</li>
+    <li><strong>Infecciones graves por MRSA:</strong> 10-20 mg/kg IV cada 8-48 horas (ajustar para AUC/MIC ≥400)</li>
+    <li><strong>Dosis máxima:</strong> 3600 mg/día (generalmente no >3000 mg/día)</li>
+  </ul>
+   
+  <!-- Tabla de dosificación neonatal -->
+  <h4>Esquema de dosificación por edad postmenstrual:</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 15px;">
+    <thead style="background-color: #e6f2ff;">
+      <tr>
+        <th>PMA (semanas)</th>
+        <th>Edad Postnatal</th>
+        <th>Intervalo</th>
+        <th>Dosis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2">≤29</td>
+        <td>0-14 días</td>
+        <td>18 horas</td>
+        <td rowspan="2">10-15 mg/kg</td>
+      </tr>
+      <tr>
+        <td>>14 días</td>
+        <td>12 horas</td>
+      </tr>
+      <tr>
+        <td rowspan="2">30-36</td>
+        <td>0-14 días</td>
+        <td>12 horas</td>
+        <td rowspan="2">10-15 mg/kg</td>
+      </tr>
+      <tr>
+        <td>>14 días</td>
+        <td>8 horas</td>
+      </tr>
+      <tr>
+        <td rowspan="2">37-44</td>
+        <td>0-7 días</td>
+        <td>12 horas</td>
+        <td rowspan="2">10-15 mg/kg</td>
+      </tr>
+      <tr>
+        <td>>7 días</td>
+        <td>8 horas</td>
+      </tr>
+      <tr>
+        <td>≥45</td>
+        <td>Todas</td>
+        <td>6 horas</td>
+        <td>10-15 mg/kg</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <!-- Dosificación para ántrax -->
+  <h4>Dosificación para ántrax (≥32 semanas gestacionales):</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 15px;">
+    <thead style="background-color: #f0f0f0;">
+      <tr>
+        <th>Creatinina sérica (mg/dL)</th>
+        <th>Dosis de carga</th>
+        <th>Dosis de mantenimiento</th>
+        <th>Intervalo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>&lt;0.7</td>
+        <td>20 mg/kg</td>
+        <td>15 mg/kg</td>
+        <td>12 horas</td>
+      </tr>
+      <tr>
+        <td>0.7-0.9</td>
+        <td>20 mg/kg</td>
+        <td>20 mg/kg</td>
+        <td>24 horas</td>
+      </tr>
+      <tr>
+        <td>1.0-1.2</td>
+        <td>20 mg/kg</td>
+        <td>15 mg/kg</td>
+        <td>24 horas</td>
+      </tr>
+      <tr>
+        <td>1.3-1.6</td>
+        <td>20 mg/kg</td>
+        <td>10 mg/kg</td>
+        <td>24 horas</td>
+      </tr>
+      <tr>
+        <td>>1.6</td>
+        <td>20 mg/kg</td>
+        <td>15 mg/kg</td>
+        <td>48 horas</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Duración:</strong> 2-3+ semanas como parte de terapia combinada</p>
+  
+   <!-- Cálculos basados en peso -->
+  <h4 style="color: #1890ff; font-weight: bold; border-bottom: 2px solid #1890ff; padding-bottom: 5px; margin-top: 15px;">
+  Cálculos para ${peso} kg
+  </h4>
+  <ul>
+    <li><strong>Dosis:</strong> Administrar ${(peso * 10).toFixed(2)} mg de vancomicina IV aforados en ${((peso * 10)/5).toFixed(2)} ml de solucion salina 0,9% cada 12 horas para pasar en 1 hora </li>
+  </ul>
+  
+  
+  <!-- Ajustes especiales -->
+  <h4>Ajustes especiales:</h4>
+  <ul>
+    <li><strong>ECMO (oxigenación por membrana extracorpórea):</strong>
+      <ul>
+        <li>Dosis inicial: 25 mg/kg/dosis cada 18 horas</li>
+        <li>Objetivo: AUC 0-24 >400 mg × h/L</li>
+        <li>Valle objetivo: &lt;15 mg/L</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Administración -->
+  <h4>Administración:</h4>
+  <ul>
+    <li><strong>Intravenosa:</strong>
+      <ul>
+        <li>Infundir durante 60-120 minutos</li>
+        <li>Velocidad máxima: 10 mg/minuto</li>
+        <li>Concentración: ≤5 mg/mL (hasta 10 mg/mL en restricción de líquidos)</li>
+        <li>Concentraciones estándar: 5 mg/mL o 10 mg/mL</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- Monitoreo -->
+  <h4>Monitoreo:</h4>
+  <ul>
+    <li><strong>Niveles séricos:</strong>
+      <ul>
+        <li>Valle objetivo: 10-20 mg/L (general)</li>
+        <li>Valle objetivo para infecciones graves: 15-20 mg/L</li>
+        <li>Valle para ECMO: &lt;15 mg/L</li>
+      </ul>
+    </li>
+    <li><strong>Parámetros renales:</strong> Creatinina sérica, BUN</li>
+    <li><strong>Otros:</strong> Función auditiva en tratamientos prolongados</li>
+  </ul>
+  
+  <!-- Consideraciones finales -->
+  <h4>Consideraciones finales:</h4>
+  <ul>
+    <li><strong>Soluciones compatibles:</strong> Dextrosa al 5%, Dextrosa al 10%, Solución salina normal</li>
+    <li><strong>PMA (Edad Postmenstrual):</strong> = Edad Gestacional + Edad Postnatal</li>
+    <li><strong>Precaución:</strong> Red Slash Syndrome (reacción por infusión rápida)</li>
+  </ul>
+</div>`;
+
+todosLosMedicamentos = neofax + neofax_ampicilina + neofax_amikacina + neofax_cefotaxima +
+neofax_clindamicina + neofax_cefepime + neofax_dexametasona +
+neofax_fluconazol + neofax_levetiracetam + neofax_linezolid +
+neofax_meropenem + neofax_metronidazol + neofax_oxido_nitrico +
+neofax_octreotida + neofax_penicilina_g + neofax_piperacilina_tazobactam +
+neofax_ursodiol + neofax_vancomicina;
+
+// Cargar TODOS los medicamentos en el DOM pero mostrar solo las instrucciones
+document.getElementById("resultado2").innerHTML = todosLosMedicamentos;
+document.getElementById("resultado2Mobile").innerHTML = todosLosMedicamentos;
+filtrar('resultado2', 'n_info_neofax');
+filtrar('resultado2Mobile', 'n_info_neofax');
+}
+  
+// Función corregida para filtrar
+function filtrar(id, valor) {
+const contenedor = document.getElementById(id);
+const divs = contenedor.querySelectorAll("div");
+
+divs.forEach(div => {
+if (valor === "todos") {
+div.style.display = "block";
+} else if (div.classList.contains(valor)) {
+div.style.display = "block";
+} else {
+div.style.display = "none";
+}
+});
+}
+
+// Botón de inicio
+document.getElementById('start-button').addEventListener('click', function() {
+document.getElementById('calculator-section').style.display = 'block';
+window.scrollTo({
+top: document.getElementById('calculator-section').offsetTop - 70,
+behavior: 'smooth'
+});
+});
+
+// MODAL CALCULADORA NEONATAL
+const floatingBtn = document.getElementById('floatingBtn');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+
+floatingBtn.addEventListener('click', () => modalOverlay.classList.add('active'));
+modalClose.addEventListener('click', () => modalOverlay.classList.remove('active'));
+modalOverlay.addEventListener('click', (e) => {
+if (e.target === modalOverlay) modalOverlay.classList.remove('active');
+});
+
+// Datos de percentiles
+const percentilesData = {
+"A": {"95": "Sistolica:56, Diastolica:32, Media:40", "50": "S:40, D:24, M:29", "25": "S:32, D:20, M:24", "5": "S:23, D:15, M:18"},
+"B": {"95": "S:57, D:33, M:41", "50": "S:42, D:25, M:31", "25": "S:34, D:21, M:25", "5": "S:25, D:16, M:19"},
+"C": {"95": "S:68, D:46, M:53", "50": "S:49, D:29, M:36", "25": "S:41, D:22, M:28", "5": "S:33, D:14, M:20"},
+"D": {"95": "S:69, D:47, M:54", "50": "S:51, D:30, M:37", "25": "S:44, D:23, M:30", "5": "S:36, D:15, M:22"},
+"E": {"95": "S:70, D:48, M:55", "50": "S:52, D:31, M:38", "25": "S:45, D:24, M:31", "5": "S:38, D:17, M:24"},
+"F": {"95": "S:71, D:49, M:56", "50": "S:54, D:32, M:39", "25": "S:47, D:25, M:32", "5": "S:40, D:18, M:25"},
+"G": {"95": "S:72, D:50, M:57", "50": "S:55, D:33, M:40", "25": "S:48, D:26, M:33", "5": "S:41, D:19, M:26"},
+"H": {"95": "S:73, D:51, M:58", "50": "S:56, D:34, M:41", "25": "S:49, D:27, M:34", "5": "S:42, D:20, M:27"},
+"I": {"95": "S:75, D:52, M:60", "50": "S:59, D:35, M:43", "25": "S:51, D:28, M:36", "5": "S:43, D:21, M:28"},
+"J": {"95": "S:78, D:53, M:61", "50": "S:61, D:36, M:44", "25": "S:54, D:29, M:37", "5": "S:46, D:22, M:30"},
+"K": {"95": "S:80, D:54, M:63", "50": "S:62, D:37, M:45", "25": "S:55, D:30, M:38", "5": "S:48, D:23, M:31"},
+"L": {"95": "S:81, D:55, M:64", "50": "S:63, D:38, M:46", "25": "S:57, D:31, M:40", "5": "S:50, D:24, M:33"},
+"M": {"95": "S:83, D:56, M:65", "50": "S:66, D:39, M:48", "25": "S:59, D:32, M:41", "5": "S:51, D:25, M:34"},
+"N": {"95": "S:84, D:57, M:66", "50": "S:69, D:40, M:50", "25": "S:61, D:33, M:43", "5": "S:52, D:26, M:35"},
+"O": {"95": "S:89, D:59, M:69", "50": "S:72, D:42, M:52", "25": "S:65, D:35, M:45", "5": "S:57, D:28, M:38"},
+"P": {"95": "S:90, D:60, M:70", "50": "S:75, D:43, M:54", "25": "S:67, D:36, M:47", "5": "S:59, D:29, M:39"},
+"Q": {"95": "S:91, D:60, M:70", "50": "S:78, D:44, M:55", "25": "S:69, D:37, M:48", "5": "S:60, D:30, M:40"},
+"R": {"95": "S:92, D:61, M:71", "50": "S:80, D:45, M:56", "25": "S:71, D:38, M:48", "5": "S:61, D:30, M:40"},
+"S": {"95": "S:93, D:62, M:72", "50": "S:81, D:46, M:58", "25": "S:72, D:39, M:50", "5": "S:62, D:31, M:41"},
+"T": {"95": "S:95, D:63, M:74", "50": "S:82, D:47, M:59", "25": "S:73, D:40, M:51", "5": "S:63, D:32, M:42"},
+"U": {"95": "S:97, D:64, M:75", "50": "S:83, D:48, M:60", "25": "S:74, D:41, M:52", "5": "S:65, D:33, M:44"},
+"V": {"95": "S:98, D:65, M:76", "50": "S:86, D:49, M:61", "25": "S:77, D:42, M:53", "5": "S:67, D:34, M:45"},
+"W": {"95": "S:100, D:66, M:77", "50": "S:88, D:50, M:63", "25": "S:79, D:43, M:55", "5": "S:69, D:35, M:46"},
+"X": {"95": "S:102, D:66, M:78", "50": "S:89, D:51, M:64", "25": "S:80, D:44, M:56", "5": "S:71, D:36, M:48"}
+};
+
+function obtenerCodigo(semanas, dias) {
+const s = parseInt(semanas);
+if (s >= 38) {
+if (dias <= 1) return dias === 0 ? "O" : "P";
+if (dias <= 7) return "Q";
+if (dias <= 14) return "R";
+return "X";
+}
+if (s >= 35 && s < 38) {
+if (dias <= 7) return "N";
+if (dias <= 14) return "O";
+return "P";
+}
+if (s >= 32 && s < 35) {
+if (dias <= 7) return "K";
+if (dias <= 14) return "L";
+return "M";
+}
+if (s >= 28 && s < 32) {
+if (dias <= 7) return "G";
+if (dias <= 14) return "H";
+return "I";
+}
+if (s >= 24 && s < 28) {
+if (dias <= 1) return dias === 0 ? "A" : "B";
+if (dias <= 7) return "C";
+if (dias <= 14) return "D";
+return "E";
+}
+return "A";
+}
+
+function actualizarPercentiles() {
+const semanas = document.getElementById('modal_edadGestacional').value;
+const horasVida = parseInt(document.getElementById('modal_horasVida').textContent);
+const diasVida = Math.floor(horasVida / 24);
+
+if (!semanas || isNaN(horasVida)) {
+document.getElementById('modal_percentilesContainer').innerHTML = '<p style="text-align:center;color:#666;">Complete los datos para ver percentiles</p>';
+return;
+}
+
+const codigo = obtenerCodigo(semanas, diasVida);
+const datos = percentilesData[codigo];
+
+if (!datos) {
+document.getElementById('modal_percentilesContainer').innerHTML = '<p>Sin datos</p>';
+return;
+}
+
+let html = `<table class="percentiles-table">
+<tr><th>Percentil</th><th>Valores (mmHg)</th></tr>
+<tr class="percentil-95"><td>95</td><td>${datos["95"]}</td></tr>
+<tr class="percentil-50"><td>50</td><td>${datos["50"]}</td></tr>
+<tr class="percentil-25"><td>25</td><td>${datos["25"]}</td></tr>
+<tr class="percentil-5"><td>5</td><td>${datos["5"]}</td></tr>
+</table>`;
+document.getElementById('modal_percentilesContainer').innerHTML = html;
+}
+
+function calcularValoresTerapia(horas) {
+const semanas = parseInt(document.getElementById('modal_edadGestacional').value);
+if (isNaN(semanas)) {
+document.getElementById('modal_fototerapia').textContent = '-';
+document.getElementById('modal_exanguinotransfusion').textContent = '-';
+return;
+}
+
+let foto, exang;
+const s = semanas >= 38 ? 38 : semanas;
+
+if (s === 38) {
+foto = horas <= 24 ? 100 + (200-100)/24*horas : horas <= 96 ? 200 + (350-200)/(96-24)*(horas-24) : 350;
+exang = horas <= 42 ? 100 + (450-100)/42*horas : 450;
+} else {
+const valF = {23:130,24:140,25:150,26:160,27:170,28:180,29:190,30:200,31:210,32:220,33:230,34:240,35:250,36:270,37:270};
+const valE = {23:230,24:240,25:250,26:260,27:270,28:280,29:290,30:300,31:310,32:320,33:330,34:340,35:350,36:360,37:370};
+foto = horas <= 72 ? ((valF[s]-40)/72)*horas+40 : valF[s];
+exang = horas <= 72 ? ((valE[s]-80)/72)*horas+80 : valE[s];
+}
+
+document.getElementById('modal_fototerapia').textContent = '> ' + foto.toFixed(0);
+document.getElementById('modal_exanguinotransfusion').textContent = '> ' + exang.toFixed(0);
+}
+
+function actualizarDiasHorasVida(horas) {
+const dias = Math.floor(horas / 24);
+const horasRest = horas % 24;
+document.getElementById('modal_diasHorasVida').textContent = `${dias} días ${horasRest} horas`;
+}
+
+function calcularHorasVidaModal() {
+const fecha = document.getElementById('modal_fechaNacimiento').value;
+const hora = document.getElementById('modal_horaNacimiento').value;
+if (fecha && hora) {
+const nacimiento = new Date(`${fecha}T${hora}`);
+const ahora = Date.now();
+const horasVida = Math.floor((ahora - nacimiento.getTime()) / (1000*60*60));
+document.getElementById('modal_horasVida').textContent = horasVida;
+actualizarDiasHorasVida(horasVida);
+calcularValoresTerapia(horasVida);
+actualizarPercentiles();
+}
+}
+
+// Event listeners del modal
+document.getElementById('modal_fechaNacimiento').addEventListener('change', calcularHorasVidaModal);
+document.getElementById('modal_horaNacimiento').addEventListener('change', calcularHorasVidaModal);
+document.getElementById('modal_edadGestacional').addEventListener('change', () => {
+calcularHorasVidaModal();
+actualizarPercentiles();
+});
+
+document.getElementById('modal_editHoursBtn').addEventListener('click', () => {
+document.getElementById('modal_horasVidaBox').style.display = 'none';
+document.getElementById('modal_editHoursContainer').classList.add('active');
+document.getElementById('modal_manualHours').value = document.getElementById('modal_horasVida').textContent;
+});
+
+document.getElementById('modal_saveHoursBtn').addEventListener('click', () => {
+const h = parseInt(document.getElementById('modal_manualHours').value);
+if (!isNaN(h) && h >= 0) {
+document.getElementById('modal_horasVida').textContent = h;
+actualizarDiasHorasVida(h);
+calcularValoresTerapia(h);
+actualizarPercentiles();
+}
+document.getElementById('modal_editHoursContainer').classList.remove('active');
+document.getElementById('modal_horasVidaBox').style.display = 'block';
+});
+
+document.getElementById('modal_cancelHoursBtn').addEventListener('click', () => {
+document.getElementById('modal_editHoursContainer').classList.remove('active');
+document.getElementById('modal_horasVidaBox').style.display = 'block';
+});
+
+document.getElementById('modal_resetBtn').addEventListener('click', () => {
+if (confirm('¿Restablecer formulario?')) {
+document.getElementById('modal_cama').value = '';
+document.getElementById('modal_sexo').value = '';
+document.getElementById('modal_peso').value = '';
+document.getElementById('modal_edadGestacional').value = '';
+document.getElementById('modal_fechaNacimiento').value = new Date().toISOString().split('T')[0];
+document.getElementById('modal_horaNacimiento').value = '';
+document.getElementById('modal_horasVida').textContent = '0';
+document.getElementById('modal_diasHorasVida').textContent = '0 días 0 horas';
+document.getElementById('modal_fototerapia').textContent = '-';
+document.getElementById('modal_exanguinotransfusion').textContent = '-';
+document.getElementById('modal_percentilesContainer').innerHTML = '<p style="text-align:center;color:#666;">Complete los datos</p>';
+document.getElementById('modal_indicacionesMedicas').innerHTML = '<p>Escriba aquí las indicaciones médicas...</p>';
+}
+});
+
+// FUNCIONES DEL EDITOR DE TEXTO
+let lastCopiedFormat = null;
+
+function formatText(command, value = null) {
+document.execCommand(command, false, value);
+document.getElementById('modal_indicacionesMedicas').focus();
+}
+
+function increaseIndent() {
+const selection = window.getSelection();
+const node = selection.anchorNode.parentNode;
+
+if (node.nodeName === 'LI') {
+const list = node.parentNode;
+const newList = document.createElement(node.parentNode.nodeName);
+newList.appendChild(node);
+list.parentNode.insertBefore(newList, list.nextSibling);
+} else {
+formatText('indent');
+}
+}
+
+function decreaseIndent() {
+const selection = window.getSelection();
+const node = selection.anchorNode.parentNode;
+
+if (node.nodeName === 'LI' && node.parentNode.parentNode.nodeName === 'LI') {
+const parentLi = node.parentNode.parentNode;
+const list = node.parentNode;
+
+while (list.firstChild) {
+parentLi.parentNode.insertBefore(list.firstChild, parentLi.nextSibling);
+}
+
+list.parentNode.removeChild(list);
+} else {
+formatText('outdent');
+}
+}
+
+function copyFormatting() {
+const selection = window.getSelection();
+if (!selection.rangeCount) return;
+
+const range = selection.getRangeAt(0);
+const selectedContent = range.cloneContents();
+
+// Crear un div temporal para almacenar el formato
+const tempDiv = document.createElement('div');
+tempDiv.appendChild(selectedContent.cloneNode(true));
+
+// Guardar el HTML con formato
+lastCopiedFormat = tempDiv.innerHTML;
+
+alert('Formato copiado. Seleccione el texto donde desea aplicar este formato y haga clic en "Pegar formato".');
+}
+
+function pasteFormatting() {
+if (!lastCopiedFormat) {
+alert('No hay formato copiado. Primero copie el formato de algún texto.');
+return;
+}
+
+const selection = window.getSelection();
+if (!selection.rangeCount) return;
+
+const range = selection.getRangeAt(0);
+if (range.collapsed) {
+alert('Seleccione algún texto para aplicar el formato.');
+return;
+}
+
+// Crear un elemento temporal con el formato copiado
+const tempDiv = document.createElement('div');
+tempDiv.innerHTML = lastCopiedFormat;
+
+// Aplicar el formato al texto seleccionado
+document.execCommand('insertHTML', false, tempDiv.innerHTML);
+}
+
+// Función para manejar el pegado de texto
+document.getElementById('modal_indicacionesMedicas').addEventListener('paste', function(e) {
+e.preventDefault();
+
+// Obtener texto pegado
+const text = (e.clipboardData || window.clipboardData).getData('text');
+
+// Crear un elemento temporal para aplicar el formato
+const tempDiv = document.createElement('div');
+tempDiv.innerHTML = text;
+
+// Aplicar el tamaño de fuente del editor
+const editor = document.getElementById('modal_indicacionesMedicas');
+const fontSize = window.getComputedStyle(editor).fontSize;
+
+// Recorrer todos los elementos y aplicar el tamaño de fuente
+const allElements = tempDiv.getElementsByTagName('*');
+for (let i = 0; i < allElements.length; i++) {
+allElements[i].style.fontSize = fontSize;
+}
+
+// Insertar el texto con el formato aplicado
+document.execCommand('insertHTML', false, tempDiv.innerHTML);
+});
+
+// Función para exportar a PDF desde el modal - MODIFICADA CON LA SOLUCIÓN DEFINITIVA
+// Función para exportar a PDF desde el modal - VERSIÓN CON TABLAS ANGOSTAS Y ALINEADAS
+// Función para exportar a PDF desde el modal - VERSIÓN CON TÍTULOS ELIMINADOS
+document.getElementById('modal_exportBtn').addEventListener('click', async function() {
+    try {
+        // Obtener datos del formulario
+        const nombre = document.getElementById('modal_cama').value || 'Sin nombre';
+        const sexo = document.getElementById('modal_sexo').value === 'M' ? 'Masculino' : 'Femenino';
+        const peso = document.getElementById('modal_peso').value || 'No especificado';
+        const edadGestacional = document.getElementById('modal_edadGestacional').value || 'No especificada';
+        const fechaNacimiento = document.getElementById('modal_fechaNacimiento').value;
+        const horaNacimiento = document.getElementById('modal_horaNacimiento').value;
+        const diasHorasVida = document.getElementById('modal_diasHorasVida').textContent;
+        const fototerapia = document.getElementById('modal_fototerapia').textContent;
+        const exanguinotransfusion = document.getElementById('modal_exanguinotransfusion').textContent;
+
+        // Obtener datos de percentiles
+        const semanas = document.getElementById('modal_edadGestacional').value;
+        const horasVida = parseInt(document.getElementById('modal_horasVida').textContent);
+        const diasVida = Math.floor(horasVida / 24);
+        const codigo = obtenerCodigo(semanas, diasVida);
+
+        const ahora = new Date();
+        const fechaExportacion = ahora.toLocaleDateString('es-ES');
+        const horaExportacion = ahora.toLocaleTimeString('es-ES');
+
+        // Crear contenedor para el contenido del PDF
+        const exportContainer = document.createElement('div');
+        exportContainer.style.cssText = `
+            position: absolute;
+            top: -5000px;
+            left: -5000px;
+            width: 210mm; /* Ancho de A4 */
+            padding: 10mm;
+            background: #fff;
+            font-family: Arial, sans-serif;
+            color: #000;
+            overflow: hidden;
+        `;
+        document.body.appendChild(exportContainer);
+
+        // Poner el contenido del editor
+        exportContainer.innerHTML = document.getElementById('modal_indicacionesMedicas').innerHTML;
+
+        // Forzar el tamaño de fuente en todos los elementos
+        const allElements = exportContainer.querySelectorAll('*');
+        allElements.forEach(el => {
+            el.style.setProperty('font-size', '10.5pt', 'important');
+            el.style.setProperty('font-family', 'Arial, sans-serif', 'important');
+            el.style.setProperty('line-height', '1.3', 'important');
+            el.style.setProperty('color', '#000000', 'important');
+        });
+
+        // Forzar un reflow para asegurar que los estilos se apliquen
+        exportContainer.offsetHeight;
+
+        // Crear PDF
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+            orientation: 'portrait',
+            unit: 'mm',
+            format: 'a4'
+        });
+
+        // Configurar márgenes y posiciones
+        const marginLeft = 15;
+        const marginRight = 15;
+        const pageWidth = doc.internal.pageSize.width;
+        const usableWidth = pageWidth - marginLeft - marginRight;
+        let yPos = 20;
+
+        // --- ENCABEZADO ---
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(12);
+        doc.setTextColor(51, 51, 51);
+        doc.text(`Paciente: ${nombre}`, marginLeft, yPos);
+        doc.text(`Sexo: ${sexo}`, pageWidth - marginRight - 15, yPos, { align: 'right' });
+        yPos += 6;
+
+        doc.setFontSize(8);
+        doc.text(`Peso: ${peso} kg`, marginLeft, yPos);
+        doc.text(`Edad gestacional: ${edadGestacional} semanas`, marginLeft + 65, yPos);
+        yPos += 6;
+        doc.text(`F. Nac: ${formatDate(fechaNacimiento)}`, marginLeft, yPos);
+        doc.text(`Hora Nac: ${horaNacimiento}`, marginLeft + 65, yPos);
+        yPos += 6;
+        doc.text(`Días y horas de vida: ${diasHorasVida}`, marginLeft, yPos);
+        doc.text(`Fototerapia: > ${fototerapia.replace('> ', '')} mmol`, marginLeft + 65, yPos);
+        doc.text(`Exanguinotransfusión: > ${exanguinotransfusion.replace('> ', '')} mmol`, marginLeft + 130, yPos);
+        yPos += 10;
+
+        // --- TABLAS ---
+        if (codigo && percentilesData[codigo]) {
+            const leftColWidth = 65;
+            const rightColWidth = usableWidth - leftColWidth - 5; // 5mm de espacio entre columnas
+            const rightColX = marginLeft + leftColWidth + 5;
+            
+            // Tabla 1: Presión Arterial (Columna Izquierda)
+            doc.setFontSize(10);
+            doc.text('Percentiles y manejo de humedad ', marginLeft, yPos);
+            yPos += 5;
+            const headersPA = ["Percentil", "Valores"];
+            const rowsPA = [
+                ["95", percentilesData[codigo]["95"]],
+                ["50", percentilesData[codigo]["50"]],
+                ["25", percentilesData[codigo]["25"]],
+                ["5", percentilesData[codigo]["5"]]
+            ];
+            doc.autoTable({
+                startY: yPos,
+                head: [headersPA],
+                body: rowsPA,
+                margin: { left: marginLeft },
+                tableWidth: leftColWidth,
+                styles: { fontSize: 8, cellPadding: 2, halign: 'left' },
+                columnStyles: { 0: { cellWidth: '20%' }, 1: { cellWidth: '80%' } },
+                headStyles: { fillColor: [78, 115, 223], textColor: [255, 255, 255], fontStyle: 'bold' },
+                alternateRowStyles: { fillColor: [240, 240, 240] }
+            });
+            const finalY_PA = doc.lastAutoTable.finalY;
+
+            // Tabla 2: FC, FR y Temperatura (Columna Derecha, Arriba)
+            let yPosRight = yPos; // Mismo Y que la tabla de Presión Arterial
+            // Se eliminó el título y el espacio extra
+            const headersFCFR = ["T", "1st", "5th", "10th", "25th", "50th", "75th", "90th", "95th", "99th"];
+            const rowsFCFR = [
+                ["FC (lpm)", "109", "119", "123", "132", "142", "154", "165", "171", "181"],
+                ["FR (rpm)", "20", "25", "27", "30", "35", "40", "47", "51", "60"],
+                ["T°", { colSpan: 9, content: "36.5°C a 37.5°C", styles: { halign: 'center' } }]
+            ];
+            doc.autoTable({
+                startY: yPosRight,
+                head: [headersFCFR],
+                body: rowsFCFR,
+                margin: { left: rightColX },
+                tableWidth: rightColWidth,
+                styles: { fontSize: 6, cellPadding: 0.8, halign: 'center' },
+                headStyles: { fillColor: [78, 115, 223], textColor: [255, 255, 255], fontStyle: 'bold' },
+                alternateRowStyles: { fillColor: [240, 240, 240] }
+            });
+            const finalY_FCFR = doc.lastAutoTable.finalY;
+
+            // Tabla 3: Humidificación (Columna Derecha, Abajo)
+            // Se elimina el espacio extra entre tablas para que queden juntas
+            yPosRight = finalY_FCFR; 
+            // Se eliminó el título y el espacio extra
+            const headersHumid = ["SDG", "0 – 7 dias", "8 – 14 dias", "15 – 21 dias", ">22 dias"];
+            const rowsHumid = [
+                ["23 – 27", "80%", "70%", "50%", "50%"],
+                ["28 – 30", "70%", "60%", "50%", "----"],
+                ["31 – 35", "60%", "50%", "----", "----"],
+                
+            ];
+            doc.autoTable({
+                startY: yPosRight,
+                head: [headersHumid],
+                body: rowsHumid,
+                margin: { left: rightColX },
+                tableWidth: rightColWidth,
+                styles: { fontSize: 7, cellPadding: 1, halign: 'center' },
+                headStyles: { fillColor: [78, 115, 223], textColor: [255, 255, 255], fontStyle: 'bold' },
+                alternateRowStyles: { fillColor: [240, 240, 240] }
+            });
+            const finalY_Humid = doc.lastAutoTable.finalY;
+            
+            // Calcular la posición Y final para el siguiente contenido
+            yPos = Math.max(finalY_PA, finalY_Humid) + 10;
+
+        } else {
+            doc.setFontSize(8);
+            doc.text('No hay datos de percentiles disponibles', marginLeft, yPos);
+            yPos += 6;
+        }
+
+        // --- PIE DE PÁGINA DE LA SECCIÓN ---
+        doc.setFontSize(8);
+        doc.setTextColor(100, 100, 100);
+        doc.text(`Fecha y hora de elaboración: ${fechaExportacion} ${horaExportacion}`, marginLeft, yPos);
+        yPos += 12;
+
+        // --- SECCIÓN DE INDICACIONES MÉDICAS ---
+        doc.setFontSize(11);
+        doc.setTextColor(51, 51, 51);
+        doc.text('INDICACIONES MÉDICAS', 105, yPos, { align: 'center' });
+        yPos += 8;
+
+        // Generar imagen del contenido del editor
+        html2canvas(exportContainer, {
+            scale: 2,
+            logging: false,
+            useCORS: true,
+            backgroundColor: '#FFFFFF',
+            width: exportContainer.scrollWidth,
+            height: exportContainer.scrollHeight
+        }).then(canvas => {
+            const imgData = canvas.toDataURL('image/png');
+            const imgWidth = doc.internal.pageSize.width - marginLeft - marginRight;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            const pageHeight = doc.internal.pageSize.height;
+            const spaceLeft = pageHeight - yPos - 20;
+
+            if (imgHeight > spaceLeft) {
+                doc.addPage();
+                yPos = 20;
+            }
+
+            doc.addImage(imgData, 'PNG', marginLeft, yPos, imgWidth, imgHeight);
+
+            const pageHeightFinal = doc.internal.pageSize.height;
+
+            // --- SECCIÓN DE FIRMA MÉDICA ---
+const nombreMedico = document.getElementById('modal_nombreMedico').value || '';
+const cedulaMedico = document.getElementById('modal_cedulaMedico').value || '';
+
+if (nombreMedico || cedulaMedico) {
+    // Posición Y para la firma (30mm desde el fondo de la página)
+    let yPosFirma = pageHeightFinal - 35;
+    
+    // Posición X para alinear el bloque más a la derecha
+    let xPosFirma = pageWidth - marginRight - 60; // Reducido para moverlo a la derecha
+    
+    // Dibujar la línea para la firma (50% del ancho original)
+    doc.setDrawColor(0, 0, 0);
+    doc.line(xPosFirma, yPosFirma, xPosFirma + 40, yPosFirma); // Longitud reducida a 40
+    
+    // Centro de la línea de firma
+    let centerXPos = xPosFirma + 20;
+    
+    // Texto "Firma" centrado con la línea
+    doc.setFontSize(9);
+    doc.setTextColor(100, 100, 100);
+    doc.text('Firma', centerXPos, yPosFirma + 5, { align: 'center' });
+    
+    // Nombre del médico centrado
+    if (nombreMedico) {
+        doc.setFontSize(10);
+        doc.setTextColor(50, 50, 50);
+        doc.text(nombreMedico, centerXPos, yPosFirma + 12, { align: 'center' });
+    }
+    
+    // Cédula profesional centrada
+    if (cedulaMedico) {
+        doc.setFontSize(9);
+        doc.setTextColor(100, 100, 100);
+        doc.text(`Cédula: ${cedulaMedico}`, centerXPos, yPosFirma + 18, { align: 'center' });
+    }
+}
+
+// --- PIE DE PÁGINA FINAL ---
+doc.setFontSize(8);
+doc.setTextColor(100, 100, 100);
+doc.text('Sarys', marginLeft, pageHeightFinal - 10);
+doc.text('www.sarys.edu', pageWidth - marginRight - 15, pageHeightFinal - 10, { align: 'right' });          
+            // Eliminar contenedor temporal
+            document.body.removeChild(exportContainer);
+
+            // Guardar PDF
+            doc.save(`Indicaciones_medicas_${nombre.replace(/\s+/g, '_')}.pdf`);
+        }).catch(error => {
+            console.error('Error al generar PDF:', error);
+            if (document.body.contains(exportContainer)) {
+                document.body.removeChild(exportContainer);
+            }
+            alert('Ocurrió un error al generar el PDF. Por favor intente nuevamente.');
+        });
+    } catch (error) {
+        console.error('Error al generar PDF:', error);
+        alert('Error al generar el PDF. Ver consola para detalles.');
+    }
+});
+
+function formatDate(dateString) {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-ES');
+}
+  
+function formatDate(dateString) {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-ES');
+}
+  
+function formatDate(dateString) {
+if (!dateString) return '';
+const date = new Date(dateString);
+return date.toLocaleDateString('es-ES');
+}
+
+// Función para exportar a PDF (del segundo código)
+document.getElementById('exportPdf').addEventListener('click', async function() {
+try {
+// Crear un clon del contenido a exportar
+const element = document.getElementById('seccion1').cloneNode(true);
+  
+   const titleToRemove = element.querySelector('h2');
+        if (titleToRemove) {
+            titleToRemove.remove();
+        }
+  
+  // Eliminar los campos de entrada del paciente del clon para evitar duplicados
+const patientInfoToRemove = element.querySelector('#patient-info');
+if (patientInfoToRemove) {
+    patientInfoToRemove.remove();
+}
+
+// Ocultar el botón de exportar en el PDF
+const exportBtn = element.querySelector('.export-btn-container');
+if (exportBtn) exportBtn.style.display = 'none';
+
+// Obtener datos del paciente
+const patientName = document.getElementById('patient-name').value || 'No especificado';
+const cradleNumber = document.getElementById('cradle-number').value || 'No especificado';
+const pesoValue = document.getElementById("peso").value;
+
+// Crear encabezado compacto en una sola línea
+const header = document.createElement('div');
+header.style.padding = '2px';
+header.style.borderBottom = '1px solid #ccc';
+header.style.marginBottom = '0.5px';
+header.style.fontSize = '9px';
+header.style.display = 'flex';
+header.style.justifyContent = 'space-between';
+header.innerHTML = `
+<div>
+<strong>Paciente:</strong> ${patientName} |
+<strong>Cuna:</strong> ${cradleNumber} |
+<strong>Peso:</strong> ${pesoValue} kg
+</div>
+`;
+
+// Crear mini footer compacto
+const footer = document.createElement('div');
+footer.style.padding = '3px';
+footer.style.borderTop = '1px solid #ccc';
+footer.style.marginTop = '3px';
+footer.style.fontSize = '8px';
+footer.style.textAlign = 'center';
+footer.style.display = 'flex';
+footer.style.justifyContent = 'space-between';
+footer.innerHTML = `
+<div>Dr. Cristhian Ponce - Pediatra Neonatólogo</div>
+<div>www.sarys.edu</div>
+<div>Instagram: @pediatraluchon</div>
+`;
+
+// Crear contenedor para el PDF
+const pdfContainer = document.createElement('div');
+pdfContainer.style.padding = '5px';
+pdfContainer.style.fontSize = '8px';
+pdfContainer.appendChild(header);
+pdfContainer.appendChild(element);
+pdfContainer.appendChild(footer);
+
+// Optimizar tablas para PDF
+const tables = pdfContainer.querySelectorAll('table');
+tables.forEach(table => {
+const cells = table.querySelectorAll('th, td');
+cells.forEach(cell => {
+cell.style.padding = '3px 2px';
+cell.style.fontSize = '9px';
+});
+
+const headers = table.querySelectorAll('th');
+headers.forEach(header => {
+header.style.fontSize = '8px';
+});
+
+    table.style.marginBottom = '0px'; // <-- ESTA ES LA LÍNEA CLAVE
+});
+  
+  
+const h2 = pdfContainer.querySelector('h2');
+if (h2) {
+h2.style.fontSize = '10px';
+h2.style.margin = '5px 0';
+}
+
+const lists = pdfContainer.querySelectorAll('ul');
+lists.forEach(list => {
+list.style.paddingLeft = '10px';
+list.style.margin = '4px 0';
+
+const listItems = list.querySelectorAll('li');
+listItems.forEach(item => {
+item.style.marginBottom = '1px';
+item.style.fontSize = '8px';
+});
+});
+
+const opt = {
+margin: [3, 3, 3, 3],
+filename: 'Sarys - Tu asistente en la UCIN.pdf',
+image: {
+type: 'jpeg',
+quality: 0.98
+},
+html2canvas: {
+scale: 1.5,
+useCORS: true,
+allowTaint: true,
+scrollY: 0
+},
+jsPDF: {
+unit: 'mm',
+format: 'a4',
+orientation: 'portrait',
+compress: true
+}
+};
+
+const surfactantInfos = pdfContainer.querySelectorAll('.surfactant-info');
+surfactantInfos.forEach(info => {
+info.style.fontSize = '10px';
+info.style.padding = '3px';
+info.style.margin = '2px 0';
+});
+
+await html2pdf().set(opt).from(pdfContainer).save();
+
+} catch (error) {
+console.error('Error al generar PDF:', error);
+alert('Error al generar el PDF. Ver consola para detalles.');
+}
+});
+
+// Reemplaza completamente la función del evento click para exportPdfMobile
+document.getElementById('exportPdfMobile').addEventListener('click', async function() {
+    try {
+        // 1. Verificar si se ha calculado el peso
+        const pesoValue = document.getElementById("peso").value;
+        if (!pesoValue || pesoValue <= 0) {
+            alert("Por favor ingrese un peso válido antes de exportar.");
+            return;
+        }
+
+        // 2. Sincronizar los datos del formulario móvil con el de escritorio
+        document.getElementById('patient-name').value = document.getElementById('patient-name-mobile').value;
+        document.getElementById('cradle-number').value = document.getElementById('cradle-number-mobile').value;
+
+        // 3. Llamar a la función de exportación de escritorio
+        await document.getElementById('exportPdf').click();
+
+    } catch (error) {
+        console.error('Error al generar PDF:', error);
+        alert('Error al generar el PDF. Ver consola para detalles.');
+    }
+});
+  
+// Función para manejar el acordeón en móvil
+document.querySelectorAll('.accordion-header').forEach(header => {
+header.addEventListener('click', () => {
+const section = header.parentElement;
+section.classList.toggle('active');
+});
+});
+
+// Inicializar fecha
+document.getElementById('modal_fechaNacimiento').value = new Date().toISOString().split('T')[0];
+  
+// ... (todo el código que ya tenías) ...
+
+// Inicializar fecha
+document.getElementById('modal_fechaNacimiento').value = new Date().toISOString().split('T')[0];
+
+document.getElementById('tutorial-button').addEventListener('click', function() {
+     window.open('https://www.youtube.com/watch?si=431umZ6RwfmbTzKj&v=hbakEWWMiLc&feature=youtu.be');
+});
+
+</script> <!-- <-- Esta es la etiqueta de cierre del script -->
+</body>
+</html>

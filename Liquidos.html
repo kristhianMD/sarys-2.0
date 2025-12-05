@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Líquidos y Electrolitos en Neonatología</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Estilos generales */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+      color: #2c3e50;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Header y navegación */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .logo img {
+      height: 45px;
+      transition: transform 0.3s ease;
+    }
+    
+    .logo img:hover {
+      transform: scale(1.05);
+    }
+    
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+    
+    nav a:hover, nav a.active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    
+    .hamburger div {
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      transition: all 0.3s ease;
+    }
+    
+    .hamburger.open div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .hamburger.open div:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger.open div:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    /* Sección de Bienvenida - Enfoque en Líquidos y Electrolitos */
+    .welcome-section {
+      padding: 3rem 0;
+      background: linear-gradient(to bottom, #f8f9fa, #e6f7ff);
+    }
+    
+    .welcome-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    
+    .welcome-left {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    
+    .welcome-title {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    
+    .welcome-subtitle {
+      color: #2980b9;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .main-quote {
+      font-style: italic;
+      color: #2c3e50;
+      border-left: 4px solid #3498db;
+      padding-left: 1.2rem;
+      margin: 1.8rem 0;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      text-align: left;
+      background: rgba(52, 152, 219, 0.05);
+      padding: 15px;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .welcome-message p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      color: #34495e;
+      text-align: justify;
+    }
+    
+    .call-to-action {
+      text-align: center;
+      margin: 2.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .call-to-action p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+      max-width: 600px;
+    }
+    
+    .start-button {
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+      font-weight: 500;
+      width: 300px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .start-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+    }
+    
+    .signature {
+      margin-top: 2.5rem;
+      text-align: right;
+      font-style: italic;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    .signature-title {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+    
+    /* Nuevo diseño para la introducción */
+    .intro-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .intro-tab {
+      background: #e3f2fd;
+      padding: 10px 20px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+      flex: 1;
+      text-align: center;
+    }
+    
+    .intro-tab.active {
+      background: #3498db;
+      color: white;
+    }
+    
+    .intro-content {
+      background: white;
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+      height: 100%;
+      position: relative;
+      z-index: 5;
+    }
+    
+    .intro-section {
+      display: none;
+    }
+    
+    .intro-section.active {
+      display: block;
+    }
+    
+    .intro-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3498db;
+    }
+    
+    .intro-section p {
+      margin-bottom: 15px;
+      line-height: 1.7;
+    }
+    
+    .physiology-diagram {
+      display: flex;
+      justify-content: space-around;
+      margin: 25px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    
+    .fluid-compartment {
+      text-align: center;
+      min-width: 150px;
+      flex: 1;
+    }
+    
+    .compartment-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 10px;
+    }
+    
+    .intracellular {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+    }
+    
+    .extracellular {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+    
+    .complication-card {
+      background: #fff9e6;
+      border-left: 4px solid #f39c12;
+      padding: 15px;
+      border-radius: 0 8px 8px 0;
+      margin: 15px 0;
+    }
+    
+    .complication-card h4 {
+      color: #d35400;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .complication-card h4 i {
+      color: #f39c12;
+    }
+    
+    .management-strategies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+    
+    .strategy-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      border-top: 4px solid #3498db;
+    }
+    
+    .strategy-card h4 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .strategy-card h4 i {
+      color: #3498db;
+    }
+    
+    /* Tabla de valores normales */
+    .values-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    
+    .values-table th {
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      color: white;
+      padding: 12px 15px;
+      text-align: left;
+    }
+    
+    .values-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .values-table tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+    
+    .values-table tr:hover {
+      background-color: #e6f7ff;
+    }
+    
+    .highlight {
+      background: #e3f2fd !important;
+      font-weight: 600;
+    }
+    
+    .value-comparison {
+      display: flex;
+      gap: 20px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    
+    .term-values, .preterm-values {
+      flex: 1;
+      min-width: 300px;
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    
+    .term-values h4, .preterm-values h4 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3498db;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .term-values h4 i {
+      color: #2ecc71;
+    }
+    
+    .preterm-values h4 i {
+      color: #e74c3c;
+    }
+    
+    .value-item {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .value-item:last-child {
+      border-bottom: none;
+    }
+    
+    /* Sección de calculadora de soluciones */
+   #calculator-section {
+  display: none;
+  max-width: 1200px;
+  margin: 80px auto 0;
+  padding: 20px;
+  position: relative;
+  z-index: 20; /* Mayor que el de las pestañas */
+  background: white; /* Fondo sólido para que cubra lo que está detrás */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+    
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    
+    .card-header {
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      color: white;
+      padding: 15px 20px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .card-body {
+      padding: 25px;
+    }
+    
+    .variables {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .variable {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .variable label {
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .variable input {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border 0.3s, box-shadow 0.3s;
+      background: #f8f9fa;
+    }
+    
+    .variable input:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+    }
+    
+    .required-indicator {
+      color: #e74c3c;
+      margin-left: 4px;
+    }
+    
+    /* Quitar flechas (spinners) de input number */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: none;
+    }
+    
+    /* Button Styles */
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .btn {
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn i {
+      font-size: 1.2rem;
+    }
+    
+    /* Result Styles */
+    #resultado {
+      font-family: 'Courier New', Courier, monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.6;
+      border: 1px solid #ddd;
+      padding: 25px;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      color: #2c3e50;
+      background: #f8f9fa;
+    }
+    
+    .result-title {
+      text-align: center;
+      margin: 30px 0 20px;
+      color: #2c3e50;
+      font-size: 1.4rem;
+      font-weight: 600;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3498db;
+    }
+    
+    /* Footer Styles */
+    footer {
+      background-color: #2c3e50;
+      color: #ecf0f1;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+      color: #f39c12;
+    }
+    
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: #3498db;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #adb5bd;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      transition: background 0.3s;
+    }
+    
+    .social-links a:hover {
+      background: #3498db;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #adb5bd;
+      font-size: 0.9rem;
+    }
+    
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .welcome-container, #calculator-section {
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    /* Scroll suave */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Estilos para la calculadora de hipernatremia */
+    #hypernatremia-calculator {
+      display: none;
+      max-width: 1000px;
+      margin: 50px auto 0;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hypernatremia-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .hypernatremia-title {
+      color: #3498db;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ecf0f1;
+      text-align: center;
+    }
+    
+    .hypernatremia-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .hypernatremia-input-group {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .hypernatremia-input-group label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+    
+    .hypernatremia-input-group input {
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    
+    .hypernatremia-input-group input:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+    
+    .hypernatremia-input-group input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    
+    .hypernatremia-input-group input::-webkit-outer-spin-button,
+    .hypernatremia-input-group input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    
+    .hypernatremia-btn-container {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    
+    .hypernatremia-btn {
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+    
+    .hypernatremia-btn:hover {
+      background: #2980b9;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(52, 152, 219, 0.5);
+    }
+    
+    .hypernatremia-solution-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    .hypernatremia-solution-table th {
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      color: white;
+      padding: 15px;
+      text-align: left;
+    }
+    
+    .hypernatremia-solution-table td {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .hypernatremia-solution-table tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+    
+    .hypernatremia-solution-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .hypernatremia-hidden-vars {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #2c3e50;
+    }
+    
+    .hypernatremia-hidden-vars span {
+      font-weight: 600;
+      color: #e74c3c;
+    }
+    
+    .hypernatremia-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .hypernatremia-info-item {
+      background: #eaf7ff;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+    }
+    
+    .hypernatremia-info-item h4 {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+    
+    .hypernatremia-info-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #3498db;
+    }
+    
+    .hypernatremia-clinical-info {
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding: 25px;
+      margin-top: 30px;
+    }
+    
+    .hypernatremia-clinical-info h2 {
+      color: #e74c3c;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .hypernatremia-accordion {
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .hypernatremia-accordion-header {
+      padding: 15px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    
+    .hypernatremia-accordion-header::after {
+      content: "▼";
+      font-size: 0.8rem;
+      transition: transform 0.3s;
+    }
+    
+    .hypernatremia-accordion.active .hypernatremia-accordion-header::after {
+      transform: rotate(180deg);
+    }
+    
+    .hypernatremia-accordion-content {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    
+    .hypernatremia-accordion.active .hypernatremia-accordion-content {
+      padding: 15px 20px;
+      max-height: 1000px;
+    }
+    
+    .hypernatremia-warning {
+      background: #fff3f3;
+      border-left: 4px solid #e74c3c;
+      padding: 15px;
+      margin: 15px 0;
+    }
+    
+    .hypernatremia-clinical-info ul {
+      padding-left: 20px;
+      margin: 15px 0;
+    }
+    
+    .hypernatremia-clinical-info li {
+      margin-bottom: 10px;
+    }
+    
+    .hypernatremia-abc-section {
+      background: #e8f4ff;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 25px 0;
+    }
+    
+    .hypernatremia-abc-section h2 {
+      color: #3498db;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .hypernatremia-abc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    
+    .hypernatremia-abc-item {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    
+    .hypernatremia-abc-item h3 {
+      color: #3498db;
+      margin-bottom: 10px;
+    }
+    
+    .hypernatremia-result-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #3498db;
+    }
+    
+    .hypernatremia-required:invalid {
+      border-color: #e74c3c;
+      box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+    }
+    
+    .hypernatremia-error-message {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+    
+    .hypernatremia-reference {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-style: italic;
+      color: #2c3e50;
+      text-align: center;
+    }
+    
+    .hypernatremia-bibliografia {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #2c3e50;
+    }
+    
+    /* Estilos responsive para tablas en móviles */
+    @media (max-width: 768px) {
+      .values-table, .values-table thead, .values-table tbody, .values-table th, .values-table td, .values-table tr {
+        display: block;
+      }
+      
+      .values-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+      }
+      
+      .values-table tr {
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+      }
+      
+      .values-table td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%;
+      }
+      
+      .values-table td:before {
+        position: absolute;
+        top: 12px;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+      }
+      
+      .values-table td:nth-of-type(1):before { content: "Parámetro"; }
+      .values-table td:nth-of-type(2):before { content: "A Término"; }
+      .values-table td:nth-of-type(3):before { content: "Prematuros"; }
+      .values-table td:nth-of-type(4):before { content: "Consideraciones"; }
+      
+      /* Ajustes para los círculos en móviles */
+      .physiology-diagram {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 15px;
+        justify-content: flex-start;
+      }
+      
+      .fluid-compartment {
+        min-width: 150px;
+        flex-shrink: 0;
+      }
+      
+      header {
+        flex-direction: row;
+        padding: 10px 20px;
+      }
+      
+      .hamburger {
+        display: flex;
+      }
+      
+      nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #3498db, #2c3e50);
+        display: none;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+      
+      nav.open {
+        display: block;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      nav a {
+        display: block;
+        padding: 12px;
+        border-radius: 4px;
+      }
+      
+      .welcome-container {
+        padding: 0 1rem;
+      }
+      
+      .welcome-title {
+        font-size: 2rem;
+      }
+      
+      .start-button {
+        width: 100%;
+      }
+      
+      .variables {
+        grid-template-columns: 1fr;
+      }
+      
+      /* Ajustes para la calculadora de hipernatremia en móviles */
+      .hypernatremia-form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hypernatremia-info-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hypernatremia-abc-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hypernatremia-title {
+        font-size: 2rem;
+      }
+      
+       /* AÑADE EL CÓDIGO AQUÍ */
+      #resultado {
+        font-size: 0.8rem; /* Reducir el tamaño de fuente */
+        line-height: 1.2; /* Reducir el espacio entre líneas */
+        padding: 11px; /* Reducir el padding */
+        word-break: keep-all; /* Evitar que las palabras se separen */
+      }
+    
+            /* Estilos responsive para la tabla de hipernatremia en móviles */
+      .hypernatremia-solution-table, .hypernatremia-solution-table thead, .hypernatremia-solution-table tbody, .hypernatremia-solution-table th, .hypernatremia-solution-table td, .hypernatremia-solution-table tr {
+        display: block;
+      }
+      
+      .hypernatremia-solution-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+      }
+      
+      .hypernatremia-solution-table tr {
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+      }
+      
+      .hypernatremia-solution-table td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%;
+      }
+      
+      .hypernatremia-solution-table td:before {
+        position: absolute;
+        top: 12px;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+      }
+      
+      .hypernatremia-solution-table td:nth-of-type(1):before { content: "Solución"; }
+      .hypernatremia-solution-table td:nth-of-type(2):before { content: "Cantidad"; }
+      
+    }
+    
+    @media (max-width: 992px) {
+      .welcome-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .value-comparison {
+        flex-direction: column;
+      }
+      /* Agregar estas reglas CSS al final de tu archivo */
+
+@media (max-width: 768px) {
+  /* Asegurar que el footer tenga un z-index alto */
+  footer {
+    position: relative;
+    z-index: 100; /* Mayor que las pestañas */
+  }
+  
+  /* Ajustar posición de las pestañas */
+  .intro-tabs {
+    z-index: 10; /* Menor que el footer */
+    position: sticky;
+    top: 70px; /* Debajo del header */
+    background: white;
+    padding: 10px;
+    margin: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* Aumentar espacio entre contenido y footer */
+  .hydration-section {
+    margin-bottom: 80px;
+  }
+  
+  /* Asegurar que el footer tenga fondo sólido */
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #2c3e50;
+    z-index: -1;
+  }
+}
+        
+  </style>
+</head>
+<body>
+  <!-- Header con navegación -->
+  <header>
+    <div class="logo">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHBhdGggZD0iTTUwIDBDMjIuNCAwIDAgMjIuNCAwIDUwczIyLjQgNTAgNTAgNTAgNTAtMjIuNCA1MC01MFM3Ny42IDAgNTAgMHptMCA5MGMtMjIuMSAwLTQwLTE3LjktNDAtNDBzMTcuOS00MCA0MC00MCA0MCAxNy45IDQwIDQwLTE3LjkgNDAtNDAgNDB6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTYzLjUgNDguN2wtMTMtMTNjLTEuMi0xLjItMy4xLTEuMi00LjIgMGwtMTMgMTNjLTEuMiAxLjItMS4yIDMuMSAwIDQuMiAxLjIgMS4yIDMuMSAxLjIgNC4yIDBsMTAuOS0xMC45IDEwLjkgMTAuOWMxLjIgMS4yIDMuMSAxLjIgNC4yIDAgMS4yLTEuMSAxLjItMy4xIDAtNC4yeiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" alt="Logo Sarys">
+    </div>
+    
+    <nav id="nav">
+      <ul>
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="Líquidos y Electrolitos en Neonatología.html">Líquidos y Electrolitos</a></li>
+        <li><a href="informacion.html">Contacto</a></li>
+      </ul>
+    </nav>
+    
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+  
+  <!-- Sección de Bienvenida - Enfoque en Líquidos y Electrolitos -->
+  <section class="welcome-section" id="inicio">
+    <div class="welcome-container">
+      <h1 class="welcome-title">Manejo de Líquidos y Electrolitos en Neonatología</h1>
+      
+      <!-- Columna izquierda con toda la información actual -->
+      <div class="welcome-left">
+        <div class="welcome-message">
+          <blockquote class="main-quote">
+            "El equilibrio hídrico y electrolítico es la base de la estabilidad neonatal. Un cálculo preciso puede ser la diferencia entre la recuperación y la complicación."
+          </blockquote>
+          
+          <p><strong>Sarys</strong> tambien es una herramienta diseñada para asistir a médicos y residentes en el cálculo preciso de soluciones, facilitando la toma de decisiones y reduciendo el riesgo de complicaciones. En neonatología, el manejo de líquidos y electrolitos es uno de los aspectos más críticos y desafiantes del cuidado del recién nacido. Los neonatos, especialmente los prematuros, tienen una capacidad limitada para mantener la homeostasis debido a su inmadurez renal, mayor superficie corporal y altas tasas metabólicas. </p>
+          
+          <p>Un error en el cálculo de soluciones intravenosas puede llevar rápidamente a complicaciones como: desequilibrios ácido-base e hidroelectroliticos, edema pulmonar, disfunción renal, entre otros.</p>
+         
+        </div>
+
+        <div class="call-to-action">
+          <p>¿Listo para optimizar el manejo de líquidos y electrolitos en tus pacientes?</p>
+          <button class="start-button" id="start-button">
+            <i class="fas fa-calculator"></i> Calculadora de Soluciones
+          </button>
+          <button class="start-button" id="hypernatremia-button" style="margin-top: 15px;">
+            <i class="fas fa-tint"></i> Corrección de Hipernatremia
+          </button>
+        </div>
+        
+       </div>
+    </div>
+  </section>
+  
+  <!-- Sección detallada de líquidos y electrolitos -->
+  <section id="liquidos_electrolitos" class="welcome-section">
+    <div class="welcome-container">
+      <div class="text-content">
+        <h2 class="welcome-title">Datos Clave</h2>
+        
+       <div class="intro-tabs" role="tablist" aria-label="Secciones informativas sobre líquidos y electrolitos">
+  <button class="intro-tab active" role="tab" aria-selected="true" aria-controls="fisiologia-panel" id="fisiologia-tab">Fisiología Neonatal</button>
+  <button class="intro-tab" role="tab" aria-selected="false" aria-controls="valores-panel" id="valores-tab">Valores Normales</button>
+  <button class="intro-tab" role="tab" aria-selected="false" aria-controls="estrategias-panel" id="estrategias-tab">Estrategias de Manejo</button>
+  <button class="intro-tab" role="tab" aria-selected="false" aria-controls="monitoreo-panel" id="monitoreo-tab">Monitoreo</button>
+</div>
+        
+<div class="intro-content">
+  <!-- Fisiología Neonatal -->
+  <div class="intro-section active" role="tabpanel" id="fisiologia-panel" aria-labelledby="fisiologia-tab">
+    <h3>Características Fisiológicas Únicas</h3>
+    <p>Los neonatos presentan una distribución hídrica distintiva, inmadurez renal y respuestas hormonales que los diferencian de los niños mayores y los adultos. El agua corporal total constituye hasta un 75-80% del peso corporal en recién nacidos a término y aún más en prematuros.</p>
+    
+    <div class="physiology-diagram">
+      <div class="fluid-compartment">
+        <div class="compartment-circle intracellular">
+          Líquido Intracelular<br>(LIC) 40%
+        </div>
+        <p>Compartimento intracelular</p>
+      </div>
+      <div class="fluid-compartment">
+        <div class="compartment-circle extracellular">
+          Líquido Extracelular<br>(LEC) 40%
+        </div>
+        <p>Compartimento extracelular</p>
+      </div>
+    </div>
+    
+    <p>Esta distribución predispone a los neonatos a cambios rápidos en el equilibrio hídrico, especialmente ante factores como pérdidas insensibles elevadas, función renal inmadura y factores ambientales estresantes.</p>
+    
+    <h3>Maduración Renal y Regulación Hormonal</h3>
+    <p>El riñón neonatal es funcionalmente inmaduro al nacer con una tasa de filtración glomerular (TFG) baja y funciones tubulares limitadas para concentrar y diluir la orina. Además, los neonatos prematuros presentan resistencia a la aldosterona debido a la baja expresión del receptor de mineralocorticoides.</p>
+    
+    <div class="complication-card">
+      <h4><i class="fas fa-exclamation-circle"></i> Consecuencias Clínicas</h4>
+      <p>Esta inmadurez renal y hormonal hace a los neonatos particularmente vulnerables tanto a la deshidratación como a la sobrecarga de líquidos, requiriendo un manejo preciso de fluidos y electrolitos.</p>
+    </div>
+  </div>
+  
+  <!-- Valores Normales -->
+  <div class="intro-section" role="tabpanel" id="valores-panel" aria-labelledby="valores-tab" hidden>
+    <h3>Valores Normales en Neonatología</h3>
+    <p>La fluidoterapia y la terapia electrolítica desempeñan un papel importante en el manejo médico temprano de los neonatos prematuros, especialmente de los de peso extremadamente bajo al nacer (PEBN). Se ha demostrado que la administración de líquidos durante los primeros días de vida es un factor en el desarrollo de morbilidades como hemorragia intraventricular, enterocolitis necrosante, conducto arterioso persistente sintomático y displasia broncopulmonar (Costarino y Baumgart, 1986). Por lo tanto, es crucial que el profesional clínico preste mucha atención a los detalles relacionados con la fluidoterapia, especialmente durante los primeros días de vida.</p>
+    
+    <h4>Requerimientos de Líquidos</h4>
+    <table class="values-table">
+      <thead>
+        <tr>
+          <th>Parámetro</th>
+          <th>Neonatos a Término</th>
+          <th>Neonatos Prematuros</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Volumen inicial (día 1)</td>
+          <td>60 - 80 mL/kg/día</td>
+          <td>80 - 100 mL/kg/día</td>
+        </tr>
+        <tr>
+          <td>Incremento diario de liquidos</td>
+          <td>10-20 mL/kg/día</td>
+          <td>10-20 mL/kg/día</td>
+        </tr>
+        <tr>
+          <td>Volumen máximo (mantenimiento)</td>
+          <td>150 a 180 mL/kg/día</td>
+          <td>150 a 180 mL/kg/día</td>
+        </tr>
+          <tr class="highlight">
+          <td>Pérdida de peso fisiológica</td>
+          <td>5-10% del peso al nacer</td>
+          <td>10-15% del peso al nacer</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div class="value-comparison">
+      <div class="term-values">
+        <h4><i class="fas fa-baby"></i> Neonatos a Término</h4>
+        <div class="value-item">
+          <h5>Sodio</h5>
+          <p>Aporte en soluciones 2-4 mEq/kg/día<br>Valor Sérico normal: 135-145 mEq/L</p>
+        </div>
+        <div class="value-item">
+          <h5>Potasio</h5>
+          <p>Aporte en soluciones 1-2 mEq/kg/día<br>Valor Sérico normal: 3.5-5.5 mEq/L</p>
+        </div>
+        <div class="value-item">
+          <h5>Calcio</h5>
+          <p>Aporte en soluciones 50-80 mg/kg/día<br>Valor Sérico normal: 8.5-10.5 mg/dL</p>
+        </div>
+      </div>
+      
+      <div class="preterm-values">
+        <h4><i class="fas fa-child"></i> Neonatos Prematuros</h4>
+        <div class="value-item">
+          <h5>Sodio</h5>
+          <p>1.5-3 mEq/kg/día<br>Mayores pérdidas por inmadurez renal</p>
+        </div>
+        <div class="value-item">
+          <h5>Potasio</h5>
+          <p>2-3 mEq/kg/día<br>Suplementación solo tras diuresis adecuada</p>
+        </div>
+        <div class="value-item">
+          <h5>Calcio</h5>
+          <p>Hasta 100 mg/kg/día<br>Mayores necesidades para desarrollo óseo</p>
+        </div>
+      </div>
+    </div>
+    
+    <h4>Otros Minerales Esenciales</h4>
+    <table class="values-table">
+      <thead>
+        <tr>
+          <th>Mineral</th>
+          <th>Requerimiento Diario</th>
+          <th>Valor Sérico Normal</th>
+          <th>Consideraciones Especiales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Magnesio</td>
+          <td>8-15 mg/kg/día<br>(0.33-0.62 mmol/kg/día)</td>
+          <td>1.5-2.5 mg/dL</td>
+          <td>Crítico para función neuromuscular y absorción de calcio</td>
+        </tr>
+        <tr>
+          <td>Fósforo</td>
+          <td>31-62 mg/kg/día<br>(1-2 mmol/kg/día)</td>
+          <td>4.5-8.0 mg/dL</td>
+          <td>Relación calcio:fósforo ideal: 1-1.3:1 para mineralización ósea</td>
+        </tr>
+        <tr class="highlight">
+          <td colspan="4">*Los valores pueden variar según protocolos institucionales y condiciones clínicas específicas</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div class="complication-card">
+      <h4><i class="fas fa-lightbulb"></i> Consideraciones Clínicas</h4>
+      <p>Los prematuros tienen mayores pérdidas insensibles de agua debido a piel delgada y mayor superficie corporal relativa. Requieren ajustes más frecuentes en la fluidoterapia y monitoreo estricto de electrolitos séricos.</p>
+    </div>
+  </div>
+  
+  <!-- Estrategias de Manejo -->
+  <div class="intro-section" role="tabpanel" id="estrategias-panel" aria-labelledby="estrategias-tab" hidden>
+    <h3>Estrategias de Manejo Basadas en Evidencia</h3>
+    
+    <div class="management-strategies">
+      <div class="strategy-card">
+        <h4><i class="fas fa-calculator"></i> Líquidos de Mantenimiento</h4>
+        <p>La fórmula tradicional de Holliday-Segar se complementa con enfoques más restrictivos que imitan la ingesta de lactantes amamantados, especialmente en los primeros días de vida.</p>
+      </div>
+      
+      <div class="strategy-card">
+        <h4><i class="fas fa-tint"></i> Reposición de Déficits</h4>
+        <p>En casos de shock o hipovolemia, se recomienda solución salina isotónica en bolos de 10-20 ml/kg durante 15-20 minutos, evitando cambios bruscos que puedan precipitar edema cerebral.</p>
+      </div>
+      
+      <div class="strategy-card">
+        <h4><i class="fas fa-syringe"></i> Manejo de Electrolitos</h4>
+        <p>La suplementación de sodio se suspende inicialmente en prematuros hasta después de la fase de diuresis. El potasio solo se inicia después de demostrar producción urinaria adecuada.</p>
+      </div>
+      
+      <div class="strategy-card">
+        <h4><i class="fas fa-lungs"></i> Casos Especiales</h4>
+        <p>En dificultad respiratoria (TTN/RDS), regímenes restrictivos (40-60 ml/kg/día inicial) reducen edema pulmonar y mejoran resultados sin aumentar riesgo de deshidratación.</p>
+      </div>
+    </div>
+    
+    <h3>Composición de Soluciones</h3>
+    <p>Se prefieren líquidos isotónicos (NaCl 0.9%) sobre soluciones hipotónicas para evitar hiponatremia. Los cristaloides balanceados (lactato de Ringer) reducen riesgo de acidosis metabólica hiperclorémica.</p>
+  </div>
+  
+  <!-- Monitoreo -->
+  <div class="intro-section" role="tabpanel" id="monitoreo-panel" aria-labelledby="monitoreo-tab" hidden>
+    <h3>Monitoreo y Evaluación Clínica</h3>
+    
+    <div class="management-strategies">
+      <div class="strategy-card">
+        <h4><i class="fas fa-weight"></i> Vigilancia del Peso</h4>
+        <p>Medición diaria del peso corporal es fundamental, considerando la pérdida fisiológica del 5-10% en RN a término y 10-15% en prematuros durante la primera semana.</p>
+      </div>
+      
+      <div class="strategy-card">
+        <h4><i class="fas fa-flask"></i> Monitoreo de Laboratorio</h4>
+        <p>Mediciones seriadas de electrolitos séricos (Na, K, Cl), glucosa y parámetros ácido-base son esenciales para guiar ajustes en la fluidoterapia.</p>
+      </div>
+      
+      <div class="strategy-card">
+        <h4><i class="fas fa-user-md"></i> Evaluación Clínica</h4>
+        <p>Examen para detectar signos de deshidratación: turgencia cutánea, sequedad de mucosas, fontanelas hundidas y tiempo de llenado capilar.</p>
+      </div>
+      
+      <div class="strategy-card">
+        <h4><i class="fas fa-heartbeat"></i> Técnicas Avanzadas</h4>
+        <p>Evaluación ecográfica no invasiva de la vena cava inferior permite medir con precisión la respuesta a fluidos y estado del volumen intravascular.</p>
+      </div>
+    </div>
+    
+    <div class="complication-card">
+      <h4><i class="fas fa-lightbulb"></i> Conclusión</h4>
+      <p>El manejo eficaz requiere comprensión de la fisiología neonatal, aplicación equilibrada de fluidoterapias basadas en evidencia y protocolos rigurosos de monitoreo para optimizar resultados en esta población vulnerable.</p>
+    </div>
+  </div>
+</div>
+  </section>
+  
+  <!-- Sección de calculadora de soluciones -->
+  <div id="calculator-section">
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-calculator"></i> Calculadora de Soluciones Neonatales
+      </div>
+      <div class="card-body">
+        <div class="variables">
+          <div class="variable">
+            <label for="peso">Peso <span class="required-indicator">*</span></label>
+            <input type="number" id="peso" placeholder="Ingresa el peso en Kg" step="any" required>
+          </div>
+          <div class="variable">
+            <label for="liquidos">Líquidos <span class="required-indicator">*</span></label>
+            <input type="number" id="liquidos" placeholder="Volumen en ml/kg/día" step="any" required>
+          </div>
+          <div class="variable">
+            <label for="gkm">GKM</label>
+            <input type="number" id="gkm" placeholder="GKM" step="any">
+          </div>
+          <div class="variable">
+            <label for="sodio">Sodio (mEq/kg/día)</label>
+            <input type="number" id="sodio" placeholder="Sodio" step="any">
+          </div>
+          <div class="variable">
+            <label for="potasio">Potasio (mEq/kg/día)</label>
+            <input type="number" id="potasio" placeholder="Potasio" step="any">
+          </div>
+          <div class="variable">
+            <label for="calcio">Calcio (mg/kg/día)</label>
+            <input type="number" id="calcio" placeholder="Calcio" step="any">
+          </div>
+          <div class="variable">
+            <label for="magnesio">Magnesio (mg/kg/día)</label>
+            <input type="number" id="magnesio" placeholder="Magnesio" step="any">
+          </div>
+          <div class="variable">
+            <label for="bicarbonato">Bicarbonato (mEq/kg/hr)</label>
+            <input type="number" id="bicarbonato" placeholder="Bicarbonato" step="any">
+          </div>
+        </div>
+        
+        <div class="btn-container">
+          <button id="calcular" class="btn">
+            <i class="fas fa-calculator"></i> Calcular Soluciones
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <h3 class="result-title">Resultados del Cálculo</h3>
+    <div id="resultado">Complete los parámetros y haga clic en "Calcular Soluciones" para ver los resultados.</div>
+  </div>
+  
+  <!-- Sección de calculadora de hipernatremia -->
+  <div id="hypernatremia-calculator">
+    <div class="hypernatremia-container">
+      <h2 class="hypernatremia-title">Manejo de Deshidratación Hipernatrémica</h2>
+            
+        
+      <h2 class="hypernatremia-title">Datos del Neonato</h2>
+      <div class="hypernatremia-form-grid">
+        <div class="hypernatremia-input-group">
+          <label for="peso-nacimiento">Peso al Nacimiento (gramos)*</label>
+          <input type="number" id="peso-nacimiento" min="500" step="1" placeholder="Ej: 3500" class="hypernatremia-required" required>
+          <div class="hypernatremia-error-message">Este campo es obligatorio</div>
+        </div>
+        
+        <div class="hypernatremia-input-group">
+          <label for="peso-actual">Peso Actual (gramos)*</label>
+          <input type="number" id="peso-actual" min="500" step="1" placeholder="Ej: 3200" class="hypernatremia-required" required>
+          <div class="hypernatremia-error-message">Este campo es obligatorio</div>
+        </div>
+        
+        <div class="hypernatremia-input-group">
+          <label for="edad-actual">Edad Actual (días, 1-28)*</label>
+          <input type="number" id="edad-actual" min="1" max="28" placeholder="Ej: 5" class="hypernatremia-required" required>
+          <div class="hypernatremia-error-message">Este campo es obligatorio</div>
+        </div>
+        
+        <div class="hypernatremia-input-group">
+          <label for="gkm-deseada">GKM Deseada*</label>
+          <input type="number" id="gkm-deseada" min="0" placeholder="Ej: 5" class="hypernatremia-required" required>
+          <div class="hypernatremia-error-message">Este campo es obligatorio</div>
+        </div>
+        
+        <div class="hypernatremia-input-group">
+          <label for="na-serico">Na Sérico (mEq/L)*</label>
+          <input type="number" id="na-serico" min="0" placeholder="Ej: 175" class="hypernatremia-required" required>
+          <div class="hypernatremia-error-message">Este campo es obligatorio</div>
+        </div>
+        
+        <div class="hypernatremia-input-group">
+          <label for="cargas">Cargas (volumen en ml)*</label>
+          <input type="number" id="cargas" min="0" placeholder="Ej: 20" class="hypernatremia-required" required>
+          <div class="hypernatremia-error-message">Este campo es obligatorio</div>
+        </div>
+      </div>
+      
+      <div class="hypernatremia-btn-container">
+        <button class="hypernatremia-btn" id="calcular-btn">Calcular Esquema</button>
+      </div>
+      
+      <div class="hypernatremia-hidden-vars">
+        <p>Variables de configuración: <span>Proporción de agua corporal: 0.75</span> | <span>meqNa a corregir: 12</span></p>
+      </div>
+      
+      <h2 class="hypernatremia-title">Resultados de Hidratación</h2>
+      
+      <div class="hypernatremia-abc-section">
+        <h2>ABC del Tratamiento</h2>
+        <div class="hypernatremia-abc-grid">
+          <div class="hypernatremia-abc-item">
+            <h3>A. Agua Libre</h3>
+            <p>Necesaria para diluir el sodio 12 mEq/L en 24 horas</p>
+            <div class="hypernatremia-result-value" id="agua-libre">0 ml</div>
+          </div>
+          <div class="hypernatremia-abc-item">
+            <h3>B. Volumen de Líquido</h3>
+            <p>A pasar en las siguientes 24 horas</p>
+            <div class="hypernatremia-result-value" id="liquidos-24h">0 ml</div>
+          </div>
+          <div class="hypernatremia-abc-item">
+            <h3>C. Concentración de Sodio</h3>
+            <p>En las soluciones de rehidratación</p>
+            <div class="hypernatremia-result-value" id="concentracion-na">0 meq/L</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hypernatremia-info-grid">
+        <div class="hypernatremia-info-item">
+          <h4>Líquidos Base</h4>
+          <div class="hypernatremia-info-value" id="liquidos-base">0 ml</div>
+        </div>
+        <div class="hypernatremia-info-item">
+          <h4>Déficit Previo</h4>
+          <div class="hypernatremia-info-value" id="deficit-previo">0 ml</div>
+        </div>
+        <div class="hypernatremia-info-item">
+          <h4>Cargas</h4>
+          <div class="hypernatremia-info-value" id="cargas-value">0 ml</div>
+        </div>
+      </div>
+      
+      <table class="hypernatremia-solution-table">
+        <thead>
+          <tr>
+            <th>Solución</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dextrosa al 50%</td>
+            <td id="dextrosa">0 ml</td>
+          </tr>
+          <tr>
+            <td>Hiperton (NaCl 17.7%)</td>
+            <td id="hiperton">0 ml</td>
+          </tr>
+          <tr>
+            <td>Agua Bidestilada</td>
+            <td id="agua-bidestilada">0 ml</td>
+          </tr>
+          <tr>
+            <td>Volumen Total</td>
+            <td id="volumen-total">0 ml</td>
+          </tr>
+          <tr>
+            <td>Velocidad de Infusión</td>
+            <td id="velocidad-infusion">0 ml/h</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="hypernatremia-clinical-info">
+        <h2>Consideraciones Clínicas Importantes</h2>
+        
+        <div class="hypernatremia-accordion">
+          <div class="hypernatremia-accordion-header">Vía de Hidratación Recomendada</div>
+          <div class="hypernatremia-accordion-content">
+            <p>Todo neonato con sodio sérico menor a 160 mEq/L y en quienes las condiciones abdominales sean adecuadas y sin contraindicación para la ingesta oral, la vía enteral es la adecuada para su corrección.</p>
+            <div class="hypernatremia-warning">
+              <p><strong>Advertencia:</strong> No debe usarse agua estéril oral para la rehidratación por estar asociada a enterocolitis y perforación intestinal en neonatos con hipernatremia.</p>
+            </div>
+            <p>Si no hay choque, la rehidratación puede efectuarse por vía enteral, con leche humana extraída preferentemente o sustituto de leche materna.</p>
+            <p>Este esquema es válido solamente para neonatos que aún mantienen diuresis.</p>
+          </div>
+        </div>
+        
+        <div class="hypernatremia-accordion">
+          <div class="hypernatremia-accordion-header">Objetivos del Tratamiento</div>
+          <div class="hypernatremia-accordion-content">
+            <ul>
+              <li>Mantener el volumen intravascular</li>
+              <li>Tratar el choque si lo hay</li>
+              <li>Recuperar el líquido perdido</li>
+              <li>Restablecer el equilibrio entre compartimientos (deshidratación celular)</li>
+              <li>Establecer una tasa de disminución de sodio que no exceda 0.5 mEq/L/hr</li>
+              <li>Evitar edema cerebral secundario a una rehidratación rápida</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="hypernatremia-accordion">
+          <div class="hypernatremia-accordion-header">Seguimiento y Monitoreo</div>
+          <div class="hypernatremia-accordion-content">
+            <p>Al transcurrir 24 horas debe obtenerse una nueva determinación de sodio sérico, un nuevo peso y se realizará un nuevo cálculo con datos actuales ya sin tomar en cuenta las cargas iniciales de haberse administrado.</p>
+            <div class="hypernatremia-warning">
+              <p><strong>Importante:</strong> No se recomienda la medición de sodio varias veces al día.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hypernatremia-bibliografia">
+        <p><strong>Referencia bibliográfica:</strong> López-Candiani C. Tratamiento individualizado de la deshidratación hipernatrémica en el recién nacido. Acta Pediatr Mex. 2019;40(2):99-106.</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer id="contacto">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Sarys</h3>
+<p>Desarrollado por</p>
+<p>Dr. Cristhian Martin Ponce Cruz</p>
+<p>Pediatra Neonatólogo</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Secciones</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="informacion.html">Informacion Legal</a></li>
+          </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Recursos</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK430685/">Biblioteca Medica</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/">Pubmed</a></li>
+          <li><a href="https://fnn.mx/">Federación Nacional de Neonatología de México A.C.</a></li>
+          <li><a href="https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All">Guias de practica clinica</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <p><i class="fas fa-map-marker-alt"></i> León, Guanajuato, México</p>
+        <p><i class="fas fa-phone"></i> 44 42 15 34 89</p>
+        <p><i class="fas fa-envelope"></i> pediatraluchon@gmail.com</p>
+        
+        <div class="social-links">
+          <a href="https://wa.me/524442152489" target="_blank" title="WhatsApp">
+<i class="fab fa-whatsapp"></i>
+</a>
+<a href="https://web.facebook.com/pediatraluchon/?_rdc=1&_rdr#" target="_blank" title="Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a href="https://www.instagram.com/pediatraluchon/" target="_blank" title="Instagram">
+<i class="fab fa-instagram"></i>
+</a>
+<a href="https://open.spotify.com/show/694QNIcKmEar9Py7cRxQXI" target="_blank" title="Spotify">
+<i class="fab fa-spotify"></i>
+</a>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>© 2025 Sarys - Tu asistente en la UCIN. Todos los derechos reservados.</p>
+      <p>Desarrollado con pasión por la neonatología</p>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+  // --- 1. FUNCIONES DE CONFIGURACIÓN DE LA INTERFAZ ---
+
+  function setupHamburgerMenu() {
+    const hamb = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+
+    if (hamb && nav) {
+      hamb.addEventListener('click', () => {
+        nav.classList.toggle('open');
+        hamb.classList.toggle('open');
+      });
+
+      // Cerrar menú al hacer clic en un enlace
+      document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('open');
+          hamb.classList.remove('open');
+        });
+      });
+    }
+  }
+
+  function setupTabs() {
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.getAttribute('aria-controls');
+        
+        // Remover estado activo y aria-selected de todas las pestañas
+        tabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
+
+        // Ocultar todos los paneles
+        panels.forEach(p => {
+            p.classList.remove('active');
+            p.setAttribute('hidden', '');
+        });
+        
+        // Agregar estado activo y aria-selected a la pestaña seleccionada
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        
+        // Mostrar el panel correspondiente
+        const activePanel = document.getElementById(tabId);
+        if (activePanel) {
+          activePanel.classList.add('active');
+          activePanel.removeAttribute('hidden');
+        }
+      });
+    });
+  }
+  function setupCalculatorButtons() {
+    const startButton = document.getElementById('start-button');
+    const hypernatremiaButton = document.getElementById('hypernatremia-button');
+    const calculatorSection = document.getElementById('calculator-section');
+    const hypernatremiaCalculator = document.getElementById('hypernatremia-calculator');
+    const headerHeight = 70; // Altura del header para el scroll
+
+    if (startButton && calculatorSection) {
+      startButton.addEventListener('click', () => {
+        calculatorSection.style.display = 'block';
+        if (hypernatremiaCalculator) hypernatremiaCalculator.style.display = 'none';
+        window.scrollTo({
+          top: calculatorSection.offsetTop - headerHeight,
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    if (hypernatremiaButton && hypernatremiaCalculator) {
+      hypernatremiaButton.addEventListener('click', () => {
+        hypernatremiaCalculator.style.display = 'block';
+        if (calculatorSection) calculatorSection.style.display = 'none';
+        window.scrollTo({
+          top: hypernatremiaCalculator.offsetTop - headerHeight,
+          behavior: 'smooth'
+        });
+      });
+    }
+  }
+
+  function setupActiveNavLink() {
+    const sections = document.querySelectorAll('section, #calculator-section, #hypernatremia-calculator');
+    const navLinks = document.querySelectorAll('nav a');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  }
+
+
+  // --- 2. LÓGICA DE LA CALCULADORA DE SOLUCIONES NEONATALES ---
+
+  function calcularSolucionesNeonatales() {
+    const get = id => parseFloat(document.getElementById(id).value) || 0;
+    const peso = get('peso');
+    const liquidos = get('liquidos');
+
+    if (!peso || !liquidos) {
+      alert('Peso y Líquidos son obligatorios');
+      document.getElementById('resultado').textContent = 'Por favor complete los campos obligatorios (Peso y Líquidos)';
+      return;
+    }
+
+    const gkm = get('gkm');
+    const sodio = get('sodio');
+    const potasio = get('potasio');
+    const calcio = get('calcio');
+    const magnesio = get('magnesio');
+    const bicarbonato = get('bicarbonato');
+
+    // Cálculos (sin cambios en la lógica)
+    const LVO = peso * liquidos / 8;
+    const kcal = ((peso*liquidos * 0.7)/peso);
+    const fepp = ((peso*liquidos * 0.8)/peso);
+    const iv10 = liquidos * peso;
+    const vel10 = iv10 / 24;
+    const iv50 = liquidos * 0.5;
+    let agua50 = iv50 - gkm * peso; 
+    if (agua50 < 0) agua50 = 0;
+    const vel50 = iv50 / 24;
+
+    const sodiobasal = (peso*3*1)/3;
+    const kclbasal = (peso*2*1)/2;
+    const calciobasal = (peso*100*1)/100;
+    const mgbasal = (peso*50*1)/100;
+    const gkm10 = (peso*liquidos)-(sodiobasal+kclbasal+calciobasal+mgbasal);
+    const gkmrespuesta = (gkm10/14.4)/peso;
+           
+    const hiperton = (peso*sodio*1)/3;
+    const kcl = (peso*potasio*1)/2;
+    const gluconato = (peso*calcio*1)/100;
+    const mg = (peso*magnesio*1)/100;
+    const gkmesquema4 = (gkm*peso*1.44)*100/10;
+    const volumenesquema4 = peso*liquidos;
+    let abd = (volumenesquema4)-(gkmesquema4+hiperton+kcl+gluconato+mg); 
+    if (abd < 0) abd = 0 ;   
+    if (gkmesquema4+hiperton+kcl+gluconato+mg > volumenesquema4) { 
+      alert('Error en esquema 4, revise los aportes solicitados. La GKM solicitada es mayor al volumen total. Disminuya la GKM deseada o incremente el volumen de líquidos totales');
+    } 
+                  
+    const gkmesquema5 = (gkm*peso*1.44)*100/50;
+    let abd2 =(peso*liquidos)-(gkmesquema5+hiperton+kcl+gluconato+mg); 
+    if (abd2 < 0) abd2 = 0 ;   
+     if (gkmesquema5+hiperton+kcl+gluconato+mg > peso*liquidos) { 
+      alert('Error en esquema 5, revise los aportes solicitados. La suma de los componentes del esquema es mayor al volumen total del esquema solicitado. Disminuya la GKM deseada o incremente el volumen de líquidos totales');
+    } 
+     
+    const vol6 = liquidos * peso;
+    const gkmesquema6 = (gkm*peso*1.44)*100/10;
+    const bicarsol = (peso*bicarbonato*24);
+    let abd3 =(peso*liquidos)-(gkmesquema6+hiperton+kcl+bicarsol); 
+    if (abd3 < 0) abd3 = 0 ;   
+    const gluconatoiv = ((peso*calcio*1)/100)/3;
+    if (gkmesquema6+hiperton+kcl+bicarsol > peso*liquidos) { 
+      alert('Error en esquema 6, revise los aportes solicitados. La suma de los componentes del esquema es mayor al volumen total del esquema solicitado. Disminuya la GKM deseada o incremente el volumen de líquidos totales');
+    } 
+      
+    const gkmesquema7 = (gkm*peso*1.44)*100/50;
+    let abd4 =(peso*liquidos)-(gkmesquema7+hiperton+kcl+bicarsol); 
+    if (abd4 < 0) abd4 = 0 ;   
+    if (gkmesquema7+hiperton+kcl+bicarsol > peso*liquidos) { 
+      alert('Error en esquema 7, revise los aportes solicitados. La suma de los componentes del esquema es mayor al volumen total del esquema solicitado. Disminuya la GKM deseada o incremente el volumen de líquidos totales');
+    } 
+    
+    // Generar el texto de resultados
+    let r = '';
+    r += `1. Alimentar con       ${LVO.toFixed(2)}  ml cada 3 horas\n`;
+    r += `   El aporte calórico con Leche materna será de ${kcal.toFixed(0)}  kcal/kg/día\n`;
+    r += `   El aporte calórico con fórmula especial para prematuro de 21kcal/oz será de ${fepp.toFixed(0)}  kcal/kg/día\n`;
+    r += `   Al valorar el inicio de la vía oral recuerde dar preferencia a la alimentación por succión si su paciente es de término y no presenta datos de dificultad respiratoria; en caso de presentar una frecuencia respiratoria entre 60 y 80 rpm lo ideal es la alimentación por SOG de 8 Fr preferentemente y si la frecuencia respiratoria es mayor a 80 rpm lo correcto será mantener el ayuno.\n\n`;
+
+    r += `2. Esquema de Soluciones IV para 24 horas (LIV ${liquidos}, GKM ${gkmrespuesta.toFixed(2)}):\n`;
+    r += `  Solución Glucosada al 10%:       ${iv10.toFixed(2)}  ml \n`
+    r += `  Velocidad de infusión:                ${vel10.toFixed(2)} ml/hr\n\n`;
+    
+    r += `3. Esquema de soluciones IV para 24 horas (LIV=${liquidos}, Na=${3}, K=${2}, Ca=${100}, Mg=${50}, GKM=${gkmrespuesta.toFixed(2)}):\n`;
+    r += `   Solución Glucosada al 10%:       ${gkm10.toFixed(2)}  ml\n`;
+    r += `   Hipertón al 17.7%:              ${sodiobasal.toFixed(2)}  ml\n`;
+    r += `   KCL (2mEq/ml):                  ${kclbasal.toFixed(2)}  ml\n`;
+    r += `   Gluconato de calcio:            ${calciobasal.toFixed(2)}  ml\n`;
+    r += `   Sulfato de magnesio:            ${mgbasal.toFixed(2)}  ml\n`;
+    r += `     Volumen total:                  ${(peso*liquidos).toFixed(2)} ml\n`;
+    r += `   Velocidad de infusión:          ${(peso*liquidos/24).toFixed(2)} ml/hr\n\n`;
+
+    r += `4. Esquema de soluciones IV para 24 horas (LIV=${liquidos}, Na=${sodio}, K=${potasio}, Ca=${calcio}, Mg=${magnesio}, GKM=${gkm}):\n`;
+    r += `   Solución Glucosada al 10%:       ${gkmesquema4.toFixed(2)}  ml\n`;
+    r += `   Hipertón al 17.7%:              ${hiperton.toFixed(2)}  ml\n`;
+    r += `   KCL (2mEq/ml):                  ${kcl.toFixed(2)}  ml\n`;
+    r += `   Gluconato de calcio:            ${gluconato.toFixed(2)}  ml\n`;
+    r += `   Sulfato de magnesio:            ${mg.toFixed(2)}  ml\n`;
+    r += `   Agua Bidestilada:               ${abd.toFixed(2)}  ml\n`;
+    r += `   Volumen total:                  ${volumenesquema4.toFixed(2)} ml\n`;
+    r += `   Velocidad de infusión:          ${(peso*liquidos/24).toFixed(2)} ml/hr\n\n`;       
+   
+    r += `5. Esquema de soluciones IV para 24 horas (LIV=${liquidos}, Na=${sodio}, K=${potasio}, Ca=${calcio}, Mg=${magnesio}, GKM=${gkm}):\n`;
+    r += `   Solución Glucosada al 50%:       ${gkmesquema5.toFixed(2)}  ml\n`;
+    r += `   Hipertón 17.7%:                 ${hiperton.toFixed(2)}  ml\n`;
+    r += `   KCL:                            ${kcl.toFixed(2)}  ml\n`;
+    r += `   Gluconato de calcio:            ${gluconato.toFixed(2)}  ml\n`;
+    r += `   Sulfato de magnesio:            ${mg.toFixed(2)}  ml\n`;
+    r += `   Agua Bidestilada:               ${abd2.toFixed(2)}  ml\n`;
+    r += `   Volumen total:                  ${(peso*liquidos).toFixed(2)} ml\n`
+    r += `   Velocidad de infusión:          ${(peso*liquidos/24).toFixed(2)} ml/hr\n\n`;
+
+    r += `6. Esquema de soluciones IV para 24 horas  (LIV=${liquidos}, Na=${sodio}, K=${potasio}, HCO3=${bicarbonato}, GKM=${gkm}):\n`;
+    r += `   Solución Glucosada al 10%:       ${(gkmesquema6).toFixed(2)}  ml\n`;
+    r += `   Hipertón 17.7%:                 ${hiperton.toFixed(2)}  ml\n`;
+    r += `   KCL:                            ${kcl.toFixed(2)}  ml\n`;
+    r += `   Bicarsol:                       ${bicarsol.toFixed(2)}  ml\n`;
+    r += `   Agua Bidestilada:               ${abd3.toFixed(2)}  ml\n`;
+    r += `   Volumen total:                  ${(peso*liquidos).toFixed(2)} ml\n`;
+    r += `   Velocidad de infusión:          ${(peso*liquidos/24).toFixed(2)} ml/hr\n\n`;
+    r += `   *Administrar ${gluconatoiv.toFixed(2)} ml de Gluconato de calcio aforados en ${(gluconatoiv*5).toFixed(2)} ml de SG5% IV durante 10 min cada 8 hrs.\n\n`;
+
+    r += `7. Esquema de soluciones IV para 24 horas  (LIV=${liquidos}, Na=${sodio}, K=${potasio}, HCO3=${bicarbonato}, GKM=${gkm}):\n`;
+    r += `   Solución Glucosada al 50%:       ${(gkmesquema7).toFixed(2)}  ml\n`;
+    r += `   Hipertón 17.7%:                 ${hiperton.toFixed(2)}  ml\n`;
+    r += `   KCL:                            ${kcl.toFixed(2)}  ml\n`;
+    r += `   Bicarsol:                       ${bicarsol.toFixed(2)}  ml\n`;
+    r += `   Agua Bidestilada:               ${abd4.toFixed(2)}  ml\n`;
+    r += `   Volumen total:                  ${(peso*liquidos).toFixed(2)} ml\n`;
+    r += `   Velocidad de infusión:          ${(peso*liquidos/24).toFixed(2)} ml/hr\n\n`;
+    r += `   *Administrar ${gluconatoiv.toFixed(2)} ml de Gluconato de calcio aforados en ${(gluconatoiv*5).toFixed(2)} ml de SG5% IV durante 10 min cada 8 hrs.\n\n`;
+    
+    document.getElementById('resultado').textContent = r;
+  }
+
+  // --- 3. LÓGICA DE LA CALCULADORA DE HIPERNATREMIA ---
+
+  function setupHypernatremiaCalculator() {
+    const calcularBtn = document.getElementById('calcular-btn');
+    if (calcularBtn) {
+      calcularBtn.addEventListener('click', calcularHipernatremia);
+    }
+    setupHypernatremiaAccordions();
+    setupHypernatremiaRealtimeValidation();
+  }
+
+  function calcularHipernatremia() {
+    if (!validateHypernatremiaForm()) {
+      return;
+    }
+    
+    const pesoNacimientoGramos = parseInt(document.getElementById('peso-nacimiento').value) || 0;
+    const pesoActualGramos = parseInt(document.getElementById('peso-actual').value) || 0;
+    const edadDias = parseInt(document.getElementById('edad-actual').value) || 0;
+    const gkmDeseada = parseInt(document.getElementById('gkm-deseada').value) || 0;
+    const naSerico = parseInt(document.getElementById('na-serico').value) || 0;
+    const cargas = parseInt(document.getElementById('cargas').value) || 0;
+    
+    const proporcionAgua = 0.75;
+    const meqNaCorregir = 12;
+    const pesoperdido = (1 - (pesoActualGramos / pesoNacimientoGramos));
+    const diasdecorreccion = (naSerico - 146) / 12;
+    const pesokg = pesoNacimientoGramos/1000;
+    
+    let liquidosRequerimiento;
+    if (edadDias < 8) {
+      liquidosRequerimiento = 70 + (edadDias * 10);
+    } else {
+      liquidosRequerimiento = 150;
+    }
+    
+    let pesoModificado;
+    if (edadDias <= 7) {
+      pesoModificado = pesoNacimientoGramos - ((pesoNacimientoGramos * 10) / 100);
+    } else {
+      pesoModificado = pesoNacimientoGramos;
+    }
+  
+    let deficitprevio;
+    if (diasdecorreccion !== 0) {
+      if (edadDias <= 7) {
+        deficitprevio = (pesoModificado - pesoActualGramos) / diasdecorreccion;
+      } else {
+        deficitprevio = (pesoNacimientoGramos - pesoActualGramos) / diasdecorreccion;
+      }
+    } else {
+      deficitprevio = 0;
+    }
+  
+    let aguaLibre;
+    if (edadDias <= 7) {
+      aguaLibre = (meqNaCorregir * pesoModificado * (proporcionAgua - pesoperdido)) / naSerico;
+    } else {
+      aguaLibre = (meqNaCorregir * pesoModificado * (proporcionAgua - pesoperdido)) / naSerico;
+    }
+  
+    const liquidos24h = Math.round((liquidosRequerimiento*pesokg) + deficitprevio + cargas);
+    const porcentajeagualibre = ((aguaLibre*100)/liquidos24h).toFixed(2);  
+    const concentracionNa = ((naSerico*(100-porcentajeagualibre)/100)).toFixed(2);
+    
+    const GKM = (pesokg*gkmDeseada*1.44*100)/50;
+    const dextrosaVal = GKM;
+    const rhiperton = (concentracionNa*liquidos24h)/1000;
+    const hipertonVal = rhiperton/3;
+    const aguaBidestiladaVal = liquidos24h - dextrosaVal - hipertonVal;
+    
+    const volumenTotal = dextrosaVal + hipertonVal + aguaBidestiladaVal;
+    const velocidadInfusion = volumenTotal / 24;
+    
+    // Mostrar resultados
+    document.getElementById('agua-libre').textContent = aguaLibre.toFixed(2) + ' ml';
+    document.getElementById('liquidos-24h').textContent = liquidos24h + ' ml';
+    document.getElementById('concentracion-na').textContent = concentracionNa + ' meq/L';
+    document.getElementById('liquidos-base').textContent = (liquidosRequerimiento*pesokg).toFixed(2) + ' ml';
+    document.getElementById('deficit-previo').textContent = deficitprevio.toFixed(2) + ' ml';
+    document.getElementById('cargas-value').textContent = cargas + ' ml';
+    document.getElementById('dextrosa').textContent = dextrosaVal.toFixed(2) + ' ml';
+    document.getElementById('hiperton').textContent = hipertonVal.toFixed(2) + ' ml';
+    document.getElementById('agua-bidestilada').textContent = aguaBidestiladaVal.toFixed(2) + ' ml';
+    document.getElementById('volumen-total').textContent = volumenTotal.toFixed(2) + ' ml';
+    document.getElementById('velocidad-infusion').textContent = velocidadInfusion.toFixed(2) + ' ml/h';
+  }
+
+  function validateHypernatremiaForm() {
+    const requiredInputs = document.querySelectorAll('.hypernatremia-required');
+    let isValid = true;
+    
+    requiredInputs.forEach(input => {
+      const errorMessage = input.parentElement.querySelector('.hypernatremia-error-message');
+      if (!input.value) {
+        input.style.borderColor = '#e74c3c';
+        errorMessage.style.display = 'block';
+        isValid = false;
+      } else {
+        input.style.borderColor = '#ddd';
+        errorMessage.style.display = 'none';
+      }
+    });
+    
+    return isValid;
+  }
+
+  function setupHypernatremiaAccordions() {
+    const accordions = document.querySelectorAll('.hypernatremia-accordion');
+    accordions.forEach(accordion => {
+      const header = accordion.querySelector('.hypernatremia-accordion-header');
+      header.addEventListener('click', () => {
+        accordion.classList.toggle('active');
+      });
+    });
+  }
+
+  function setupHypernatremiaRealtimeValidation() {
+    const requiredInputs = document.querySelectorAll('.hypernatremia-required');
+    requiredInputs.forEach(input => {
+      input.addEventListener('input', function() {
+        const errorMessage = this.parentElement.querySelector('.hypernatremia-error-message');
+        if (this.value) {
+          this.style.borderColor = '#ddd';
+          if(errorMessage) errorMessage.style.display = 'none';
+        } else {
+          this.style.borderColor = '#e74c3c';
+          if(errorMessage) errorMessage.style.display = 'block';
+        }
+      });
+    });
+  }
+
+
+  // --- 4. INICIALIZACIÓN DE LA APLICACIÓN ---
+
+  function initializeApp() {
+    setupHamburgerMenu();
+    setupTabs();
+    setupCalculatorButtons();
+    setupActiveNavLink();
+    
+    // Asignar la función de cálculo al botón correspondiente
+    const calcularSolucionesBtn = document.getElementById('calcular');
+    if (calcularSolucionesBtn) {
+      calcularSolucionesBtn.addEventListener('click', calcularSolucionesNeonatales);
+    }
+
+    setupHypernatremiaCalculator();
+  }
+
+  // Llamar a la función principal para que todo se configure
+  initializeApp();
+});
+  </script>
+  
+</body>
+</html>
